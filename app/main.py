@@ -9,12 +9,28 @@ from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from app.advice import LANGS, build_advice
-from app.explainer import explain, llm_enabled
-from app.model import Satark
-from app.textutils import detect_lang
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_env_file():
+    # read .env when running on a laptop (on Render the keys come from the dashboard)
+    env = ROOT / ".env"
+    if not env.exists():
+        return
+    for line in env.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+load_env_file()
+
+from app.advice import LANGS, build_advice  # noqa: E402
+from app.explainer import explain, llm_enabled  # noqa: E402
+from app.model import Satark  # noqa: E402
+from app.textutils import detect_lang  # noqa: E402
 STATIC = Path(__file__).resolve().parent / "static"
 DATA = ROOT / "data"
 STATS_FILE = DATA / "stats.json"

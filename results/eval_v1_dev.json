@@ -31,11 +31,11 @@
     }
   },
   "satark_strict_scam_only": {
-    "scams_caught": 0.713,
+    "scams_caught": 0.725,
     "false_alarms": 0.022,
     "precision": 0.983,
-    "f1": 0.826,
-    "missed": 23,
+    "f1": 0.835,
+    "missed": 22,
     "false_alarm_count": 1
   },
   "scam_type_accuracy": 0.921,
@@ -96,5 +96,5 @@
       "n": 13
     }
   },
-  "ms_per_message": 2.62
+  "ms_per_message": 2.22
 }

@@ -83,7 +83,7 @@ RULES = [
     {
         "id": "prize",
         "weight": 0.25,
-        "any": [r"\b(won|winner|lottery|lucky draw|lucky winner|jackpot|kbc|bumper prize|prize|scratch card|inaam|jeete|jeeti)\b"
+        "any": [r"\b(win|won|winner|lottery|lucky draw|lucky winner|jackpot|kbc|bumper prize|prize|scratch card|inaam|jeete|jeeti)\b"
                 r"|जीत|इनाम|लकी ड्रॉ|ಗೆದ್ದ|ಬಹುಮಾನ|ಲಕ್ಕಿ ಡ್ರಾ|வென்ற|பரிசு|லக்கி|గెలుచు|బహుమతి|లక్కీ"],
     },
     {
