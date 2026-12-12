@@ -66,6 +66,12 @@ def home():
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/sw.js")
+def service_worker():
+    # has to be served from / so it can control the whole site
+    return FileResponse(STATIC / "sw.js", media_type="application/javascript")
+
+
 @app.get("/share")
 def share_target(text: str = "", title: str = "", url: str = ""):
     # android "share to Satark" lands here (see manifest.json)

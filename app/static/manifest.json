@@ -1,0 +1,19 @@
+{
+  "name": "Satark - Sach ya scam?",
+  "short_name": "Satark",
+  "description": "Check if a message is a scam, in your language.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e9eff5",
+  "theme_color": "#1b2a4a",
+  "icons": [
+    { "src": "/static/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}

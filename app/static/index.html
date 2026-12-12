@@ -1,1 +1,122 @@
-<html><body>temp</body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satark - Sach ya scam?</title>
+  <meta name="description" content="Paste a message you are not sure about. Satark tells you if it is a scam and what to do, in your language.">
+  <meta name="theme-color" content="#1B2A4A">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">स</span>
+        <span>Satark <span class="brand-hi">सतर्क</span></span>
+      </a>
+      <label class="lang-pick">
+        <span>Reply in</span>
+        <select id="lang">
+          <option value="auto">Same as message</option>
+          <option value="en">English</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="hi">हिंदी</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="ask">
+      <h1>Sach ya scam?</h1>
+      <p class="lead">Paste a message you are not sure about, or write what the caller said. Satark checks it in about a second.</p>
+
+      <form id="check-form">
+        <label for="msg" class="visually-hidden">Message to check</label>
+        <textarea id="msg" rows="6" maxlength="2000"
+          placeholder="Paste the SMS or WhatsApp message here..."></textarea>
+        <div class="examples">
+          <span>Try one:</span>
+          <button type="button" class="chip" data-example="arrest">Digital arrest (Hindi)</button>
+          <button type="button" class="chip" data-example="otp">Real bank OTP</button>
+          <button type="button" class="chip" data-example="power">Power cut (Kannada)</button>
+          <button type="button" class="chip" data-example="job">Part-time job</button>
+          <button type="button" class="chip" data-example="upi">UPI refund (Hinglish)</button>
+        </div>
+        <button id="check-btn" class="btn-main" type="submit">Check this message</button>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <div class="slip">
+        <div id="stamp" class="stamp"></div>
+        <p id="slip-text" class="slip-text"></p>
+      </div>
+
+      <div class="explain">
+        <p id="summary" class="summary"></p>
+        <p id="type-line" class="type-line"></p>
+
+        <div id="flags-box">
+          <h2 id="flags-title">Warning signs we found</h2>
+          <ul id="flags" class="flags"></ul>
+        </div>
+
+        <p id="tip" class="tip"></p>
+
+        <div id="steps-box">
+          <h2 id="steps-title">What to do now</h2>
+          <ol id="steps" class="steps"></ol>
+        </div>
+
+        <div class="after">
+          <button id="share-btn" class="btn-quiet" type="button">Share this result</button>
+          <button id="report-open" class="btn-quiet" type="button">Report this message</button>
+        </div>
+
+        <form id="report-form" class="report" hidden>
+          <h2>Help Satark learn new scams</h2>
+          <p>Your report is added to our training data, so Satark gets better at catching new tricks. Remove names or account numbers before sending.</p>
+          <label for="report-type">What kind of scam is it?</label>
+          <select id="report-type">
+            <option value="">Not sure</option>
+            <option value="digital_arrest">Digital arrest / fake police</option>
+            <option value="bank_kyc">Fake bank / KYC alert</option>
+            <option value="parcel_courier">Fake parcel / courier</option>
+            <option value="job_task">Fake job / online task</option>
+            <option value="investment">Investment / trading</option>
+            <option value="bill_payment">Fake bill or fine</option>
+            <option value="upi_refund">UPI refund trick</option>
+            <option value="lottery_prize">Lottery / prize</option>
+            <option value="loan_offer">Fake loan</option>
+            <option value="impersonation">Pretending to be family / friend</option>
+            <option value="other">Something new</option>
+          </select>
+          <label class="consent">
+            <input type="checkbox" id="consent">
+            <span>I agree to share this message with Satark to improve scam detection.</span>
+          </label>
+          <button class="btn-main small" type="submit">Send report</button>
+          <p id="report-status" class="report-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p id="counter"></p>
+      <p>Satark is a student project and can be wrong. When in doubt, don't pay, and call 1930.</p>
+      <p id="model-line" class="muted"></p>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
