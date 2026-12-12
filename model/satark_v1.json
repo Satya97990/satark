@@ -1,0 +1,24 @@
+{
+  "version": "v1",
+  "trained_at": "2026-12-12 13:54",
+  "rows": 479,
+  "rows_by_lang": {
+    "en": 235,
+    "hinglish": 74,
+    "hi": 58,
+    "kn": 38,
+    "ta": 37,
+    "te": 37
+  },
+  "files": [
+    "data/seed_messages.csv"
+  ],
+  "scam_model": {
+    "C": 3,
+    "cv_f1": 0.8988
+  },
+  "type_model": {
+    "C": 100,
+    "cv_acc": 0.592
+  }
+}
