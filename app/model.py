@@ -1,6 +1,7 @@
 import glob
 import os
 import re
+from pathlib import Path
 
 import joblib
 
@@ -17,7 +18,10 @@ SUSPICIOUS_AT = 0.40  # cv: catches ~96% of scams, ~6% false alarms
 TYPE_MIN_CONF = 0.25  # below this we just say "scam" without a type
 
 
-def latest_model_path(folder="model"):
+MODEL_DIR = Path(__file__).resolve().parent.parent / "model"
+
+
+def latest_model_path(folder=MODEL_DIR):
     wanted = os.environ.get("MODEL_VERSION")
     if wanted:
         return os.path.join(folder, f"satark_{wanted}.joblib")
