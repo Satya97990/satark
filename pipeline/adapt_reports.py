@@ -16,7 +16,7 @@ import urllib.request
 
 import pandas as pd
 
-from common import INDIAN_LANGS, download_rows, get_client, rows_to_labelled, save_extra, upload_csv, wait
+from common import INDIAN_LANGS, download_rows, get_client, rows_to_labelled, save_extra, translate_by_label, wait
 from train import LABELS
 
 
@@ -53,11 +53,8 @@ def main():
 
     client = get_client()
 
-    # 1. translate every report into the indian languages
-    dataset_id = upload_csv(client, reports, "satark_reports")
-    res = client.datasets.translate(dataset_id, sample_rate=1.0, languages=INDIAN_LANGS)
-    wait(client, res.dataset_id, "translation")
-    translated = rows_to_labelled(download_rows(client, res.dataset_id, "satark_reports_translated"))
+    # 1. translate every report into the indian languages (one dataset per label, labels stay right)
+    translated = translate_by_label(client, reports, "satark_reports", INDIAN_LANGS, 1.0)
 
     # 2. new variants of each reported scam, so one report teaches the model a whole pattern
     invented = []
@@ -70,7 +67,7 @@ def main():
                                      training_type="instruction_dataset", dataset_prompt=prompt)
         wait(client, inv.id, "invent")
         df = rows_to_labelled(download_rows(client, inv.id, f"satark_report_variants_{i}"),
-                              default_label=r["label"])
+                              force_label=r["label"])
         invented.append(df)
 
     all_new = pd.concat([reports.assign(lang="")] + [translated] + invented, ignore_index=True)

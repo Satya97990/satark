@@ -81,29 +81,88 @@ def _first(row, keys):
     return None
 
 
-def rows_to_labelled(rows, default_label=None):
+def rows_to_labelled(rows, default_label=None, force_label=None):
     """
     Turn adaption rows into our (label, lang, text) format.
-    Translated rows keep the source label in original_completion, generated rows
-    have it in enhanced_completion. Anything that is not one of our labels is dropped.
+    - force_label: every row gets this label (used when we translate one label at a time)
+    - otherwise the label comes from original_completion / enhanced_completion
+    - a translated row whose label came back translated (e.g. 'safe' in Hindi) gets the
+      label of its source row, if we can find the source row
     """
-    out = []
-    dropped = 0
-    for r in rows:
-        text = _first(r, ["enhanced_prompt", "prompt", "original_prompt", "text"])
-        label = None
+    def text_of(r):
+        return _first(r, ["enhanced_prompt", "prompt", "original_prompt", "text"])
+
+    def label_of(r):
         for key in ["original_completion", "enhanced_completion", "completion", "label"]:
             v = r.get(key)
             if isinstance(v, str) and v.strip().lower() in LABELS:
-                label = v.strip().lower()
-                break
+                return v.strip().lower()
+        return None
+
+    # map source text / ids -> label, to recover labels of translated rows
+    known = {}
+    for r in rows:
+        lab = label_of(r)
+        if lab:
+            for v in r.values():
+                if isinstance(v, (str, int)) and str(v).strip():
+                    known.setdefault(str(v).strip(), lab)
+
+    out, dropped, recovered, example = [], 0, 0, None
+    for r in rows:
+        text = text_of(r)
+        label = force_label or label_of(r)
+        if not label:
+            # look for any field that points at a labelled row (its text or its id)
+            for k, v in r.items():
+                if k in ("enhanced_prompt", "enhanced_completion"):
+                    continue
+                if isinstance(v, (str, int)) and str(v).strip() in known:
+                    label = known[str(v).strip()]
+                    recovered += 1
+                    break
         label = label or default_label
         if not text or not label or len(text) < 10:
             dropped += 1
+            if example is None:
+                example = r
             continue
         out.append({"label": label, "lang": detect_lang(text), "text": text})
-    print(f"kept {len(out)} rows, dropped {dropped} (no text or unknown label)")
+    print(f"kept {len(out)} rows (recovered {recovered} translated labels), dropped {dropped}")
+    if example is not None:
+        print("  fields in a dropped row:", sorted(example.keys()))
     return pd.DataFrame(out, columns=["label", "lang", "text"])
+
+
+def translate_by_label(client, df, name, languages, rate):
+    """
+    Upload one small dataset per label and translate each one.
+    Then every translated row surely keeps the right label, even if
+    adaption translates the label text too.
+    """
+    jobs = []
+    for label, group in df.groupby("label"):
+        ds = upload_csv(client, group, f"{name}_{label}")
+        res = client.datasets.translate(ds, sample_rate=rate, languages=languages)
+        print(f"  {label}: {len(group)} rows, translation started ({res.estimated_credits_consumed} credits)")
+        jobs.append((label, res.dataset_id))
+
+    frames = []
+    for label, ds in jobs:
+        status = wait(client, ds, f"translation of {label}")
+        if status.status != "succeeded":
+            continue
+        rows = download_rows(client, ds, f"{name}_{label}_translated")
+        frames.append(rows_to_labelled(rows, force_label=label))
+    out = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=["label", "lang", "text"])
+    # the translated dataset also has the original rows, keep only the new ones
+    return out[~out["text"].isin(df["text"])]
+
+
+def estimate_translation(client, df, name, languages, rate):
+    ds = upload_csv(client, df, name + "_estimate")
+    res = client.datasets.translate(ds, sample_rate=rate, languages=languages, estimate=True)
+    print(f"estimated credits: {res.estimated_credits_consumed}")
 
 
 def save_extra(df, path):
