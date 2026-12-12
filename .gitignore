@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+
+# runtime files (reports + counter are created by the server)
+data/reports.jsonl
+data/stats.json
+
+# raw downloads from adaption, we only keep the cleaned csv
+pipeline/downloads/
