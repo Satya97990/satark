@@ -16,7 +16,7 @@ import urllib.request
 
 import pandas as pd
 
-from common import INDIAN_LANGS, download_rows, get_client, rows_to_labelled, save_extra, translate_by_label, wait
+from common import INDIAN_LANGS, download_rows, get_client, launch, rows_to_labelled, save_extra, translate_by_label, wait
 from train import LABELS
 
 
@@ -63,8 +63,8 @@ def main():
                   f"Keep the same trick but change names, amounts, wording, and mix English/Hinglish/Hindi. "
                   f"Each prompt is one message, each completion is exactly: {r['label']}\n\n"
                   f"Original message:\n{r['text']}")
-        inv = client.datasets.invent(name=f"satark_report_variants_{i}", rows=args.variants,
-                                     training_type="instruction_dataset", dataset_prompt=prompt)
+        inv = launch(client.datasets.invent, name=f"satark_report_variants_{i}", rows=args.variants,
+                     training_type="instruction_dataset", dataset_prompt=prompt)
         wait(client, inv.id, "invent")
         df = rows_to_labelled(download_rows(client, inv.id, f"satark_report_variants_{i}"),
                               force_label=r["label"])

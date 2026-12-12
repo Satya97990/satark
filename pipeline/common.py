@@ -5,7 +5,9 @@ Needs ADAPTION_API_KEY in the environment (or in a .env file at repo root).
 import io
 import json
 import os
+import re
 import sys
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -134,18 +136,44 @@ def rows_to_labelled(rows, default_label=None, force_label=None):
     return pd.DataFrame(out, columns=["label", "lang", "text"])
 
 
+def launch(fn, *args, **kwargs):
+    """Start an adaption job. If we hit the rate limit (429), wait and try again."""
+    for attempt in range(12):
+        try:
+            return fn(*args, **kwargs)
+        except Exception as e:
+            if getattr(e, "status_code", None) != 429 and "429" not in str(e):
+                raise
+            m = re.search(r"[Rr]etry after (\d+)", str(e))
+            secs = int(m.group(1)) + 5 if m else 300
+            print(f"  rate limit, waiting {secs} s before trying again ...")
+            time.sleep(secs)
+    raise RuntimeError("still rate limited after many tries, run the script again later")
+
+
 def translate_by_label(client, df, name, languages, rate):
     """
     Upload one small dataset per label and translate each one.
     Then every translated row surely keeps the right label, even if
     adaption translates the label text too.
     """
+    # remember started jobs, so running the script again does not start them twice
+    state_file = DOWNLOADS / f"{name}_jobs.json"
+    state = json.loads(state_file.read_text()) if state_file.exists() else {}
+    run_key = f"{rate}|{','.join(languages)}"
+
     jobs = []
     for label, group in df.groupby("label"):
-        ds = upload_csv(client, group, f"{name}_{label}")
-        res = client.datasets.translate(ds, sample_rate=rate, languages=languages)
-        print(f"  {label}: {len(group)} rows, translation started ({res.estimated_credits_consumed} credits)")
-        jobs.append((label, res.dataset_id))
+        key = f"{label}|{run_key}"
+        if key in state:
+            print(f"  {label}: already started before ({state[key]})")
+        else:
+            ds = upload_csv(client, group, f"{name}_{label}")
+            res = launch(client.datasets.translate, ds, sample_rate=rate, languages=languages)
+            print(f"  {label}: {len(group)} rows, translation started ({res.estimated_credits_consumed} credits)")
+            state[key] = res.dataset_id
+            state_file.write_text(json.dumps(state, indent=2))
+        jobs.append((label, state[key]))
 
     frames = []
     for label, ds in jobs:
