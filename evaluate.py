@@ -167,9 +167,10 @@ def main():
             per_lang[lang] = r
 
     os.makedirs("results", exist_ok=True)
-    v = sat.version
+    split = os.path.basename(args.test).replace("_messages", "").replace(".csv", "")  # test / dev / test_real
+    v = f"{sat.version}_{split}"
     out = {
-        "model_version": v,
+        "model_version": sat.version,
         "test_file": args.test,
         "test_rows": int(len(test)),
         "scam_rows": int(is_scam.sum()),
@@ -190,7 +191,7 @@ def main():
     mistakes = test[(test["verdict"] != "safe") != is_scam]
     mistakes[["label", "lang", "verdict", "score", "text"]].to_csv(f"results/mistakes_{v}.csv", index=False)
 
-    print(f"model {v} on {args.test} ({len(test)} msgs, {is_scam.sum()} scams)")
+    print(f"model {sat.version} on {args.test} ({len(test)} msgs, {is_scam.sum()} scams)")
     for name, r in results.items():
         print(f"  {name:24s} caught {r['scams_caught']:.0%}  false alarms {r['false_alarms']:.0%}  F1 {r['f1']:.3f}")
     print(f"  scam type accuracy: {type_acc:.0%} (on {len(typed)} typed scams)")
