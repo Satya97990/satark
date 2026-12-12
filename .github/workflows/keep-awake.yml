@@ -1,0 +1,22 @@
+# Render free apps sleep after ~15 min with no visitors.
+# This job opens /health every 10 minutes so the app stays awake for the judges.
+# Set the app link once: GitHub repo -> Settings -> Secrets and variables -> Actions -> Variables
+#   name: SATARK_URL   value: https://your-app.onrender.com
+name: keep app awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: open /health
+        run: |
+          if [ -z "${{ vars.SATARK_URL }}" ]; then
+            echo "SATARK_URL is not set yet, nothing to do"
+            exit 0
+          fi
+          curl -sS --max-time 90 "${{ vars.SATARK_URL }}/health" || echo "app did not answer this time"
