@@ -61,6 +61,20 @@ Honest notes:
 - Next step: add real messages from our own phones to `data/test_real.csv` and run
   `python evaluate.py --test data/test_real.csv`.
 
+### Experiment: training with Adaption Invent data (v2)
+
+We asked Adaption Invent for 1,500 labelled messages (`pipeline/invent_scams.py`). It returned 2,850 rows
+(with translations). 1,712 had a usable label and were saved in `data/adaption_invented.csv`.
+
+| | v1 (our data only, live) | v2 (+ Adaption data) |
+|---|---|---|
+| Scams caught | 97% | 95% |
+| False alarms | 5% | 8% |
+| Scam type right | 98% | 91% |
+
+v2 was a little worse, so v1 stays live. 87% of the generated rows were English, and some labels did not fit
+our classes, so the model drifted. Next we will clean the generated labels and balance the languages before retraining.
+
 ## How we use Adaption
 
 1. **Explanations:** the app calls Adaption's chat completions (default model `gemma-4-26b-a4b-it`)
