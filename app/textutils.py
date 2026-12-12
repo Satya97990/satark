@@ -57,11 +57,13 @@ jayegi naya kal aaj raat ghar ghante baje tak kab kaisa ji le de dunga aaya hun
 
 
 def detect_lang(text):
-    counts = {"hi": 0, "kn": 0, "ta": 0, "te": 0, "latin": 0}
+    counts = {"hi": 0, "bn": 0, "kn": 0, "ta": 0, "te": 0, "latin": 0}
     for ch in str(text):
         o = ord(ch)
         if 0x0900 <= o <= 0x097F:
             counts["hi"] += 1
+        elif 0x0980 <= o <= 0x09FF:
+            counts["bn"] += 1
         elif 0x0C80 <= o <= 0x0CFF:
             counts["kn"] += 1
         elif 0x0B80 <= o <= 0x0BFF:
@@ -90,4 +92,5 @@ LANG_NAMES = {
     "kn": "Kannada",
     "ta": "Tamil",
     "te": "Telugu",
+    "bn": "Bengali",
 }
