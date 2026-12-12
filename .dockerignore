@@ -1,0 +1,7 @@
+.git
+.env
+__pycache__
+*.pyc
+pipeline/downloads
+data/reports.jsonl
+data/stats.json

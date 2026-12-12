@@ -1,0 +1,14 @@
+# One click deploy on Render: New -> Blueprint -> pick this repo
+services:
+  - type: web
+    name: satark
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ADAPTION_API_KEY
+        sync: false          # paste your key in the Render dashboard
+      - key: ADAPTION_MODEL
+        value: gemma-4-26b-a4b-it
+      - key: ADMIN_TOKEN
+        generateValue: true  # used to download user reports for retraining
