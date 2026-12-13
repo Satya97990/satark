@@ -1,0 +1,4 @@
+label,lang,verdict,score,text
+impersonation,en,safe,0.342,"Sir, this is your society secretary. Maintenance has to be paid today to this new account, the old account is closed."
+safe,en,suspicious,0.464,Got a call from my bank about a new credit card offer. I said not interested and they disconnected.
+safe,en,suspicious,0.382,"Mom, I won the inter-college quiz! Got a trophy and certificate."

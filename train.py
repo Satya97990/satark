@@ -67,6 +67,8 @@ def main():
     ap.add_argument("--data", default="data/seed_messages.csv")
     ap.add_argument("--extra", nargs="*", default=[], help="more csv files (label,lang,text)")
     ap.add_argument("--version", default="v1")
+    ap.add_argument("--suspicious-at", type=float, default=0.40,
+                    help="score above this = suspicious (pick it with experiments/combine_weights.py)")
     args = ap.parse_args()
 
     data = load_data([args.data] + args.extra)
@@ -74,7 +76,7 @@ def main():
 
     t0 = time.time()
     is_scam = (data["label"] != "safe").astype(int)
-    # C=3 is fixed on purpose: the 0.7 model / 0.3 rules mix in app/model.py was
+    # C=3 is fixed on purpose: the 0.6 model / 0.4 rules mix in app/model.py was
     # tuned with C=3 (experiments/combine_weights.py). Bigger C gives over-confident
     # probabilities and more false alarms on normal messages.
     scam_search = fit_with_cv(data["text"], is_scam, [3], "f1")
@@ -89,6 +91,7 @@ def main():
         "version": args.version,
         "scam": scam_search.best_estimator_,
         "type": type_search.best_estimator_,
+        "suspicious_at": args.suspicious_at,
     }
     out = f"model/satark_{args.version}.joblib"
     joblib.dump(bundle, out, compress=3)
@@ -99,6 +102,7 @@ def main():
         "rows": int(len(data)),
         "rows_by_lang": data["lang"].value_counts().to_dict(),
         "files": [args.data] + args.extra,
+        "suspicious_at": args.suspicious_at,
         "scam_model": {"C": scam_search.best_params_["clf__C"], "cv_f1": round(float(scam_search.best_score_), 4)},
         "type_model": {"C": type_search.best_params_["clf__C"], "cv_acc": round(float(type_search.best_score_), 4)},
     }

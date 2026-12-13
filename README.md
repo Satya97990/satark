@@ -61,31 +61,65 @@ Honest notes:
 - Next step: add real messages from our own phones to `data/test_real.csv` and run
   `python evaluate.py --test data/test_real.csv`.
 
-### Experiment: training with Adaption Invent data (v2)
+### Experiments: training with Adaption data
 
-We asked Adaption Invent for 1,500 labelled messages (`pipeline/invent_scams.py`). It returned 2,850 rows
-(with translations). 1,712 had a usable label and were saved in `data/adaption_invented.csv`.
+We made two kinds of extra training data with Adaption:
 
-| | v1 (our data only, live) | v2 (+ Adaption data) |
+- **Invent** (`pipeline/invent_scams.py`): new labelled messages from a plain description.
+  2,847 usable rows after we fixed translated labels. 1,500 of them are English.
+- **Translate** (`pipeline/translate_seed.py`): our own English and Hinglish training messages,
+  one label at a time, into Hindi, Marathi, Kannada, Tamil, Telugu and Bengali. 1,095 rows.
+  (Marathi rows show up as `hi` because both use Devanagari.)
+
+`pipeline/clean_extra.py` drops rows whose label clearly fights v1, caps English rows,
+and removes anything that is also in the dev or test set.
+
+Dev set (125 messages):
+
+| Training data | Scams caught | False alarms | Scam type right |
+|---|---|---|---|
+| **v1:** our 479 messages | 99% | 2% | 92% |
+| + all Adaption data, cleaned (2,929 rows) | 94% | 2% | 80% |
+| + translations and non-English Invent rows (2,429) | 94% | 2% | 85% |
+| **v3:** + translations only (1,094), suspicious at 0.35 | 99% | 4% | 96% |
+
+(Our first try, v2 with raw Invent data, got 95% caught, 8% false alarms and 91% scam type on the test set.)
+
+Why 0.35 for v3: cross validation on the training set picks it
+(`python experiments/combine_weights.py --extra data/adaption_clean_translated.csv`).
+At about 5% false alarms it catches 98.8% of our training scams. v1 catches 96.4% at 6%.
+
+We ran v3 once on the test set:
+
+| | v1 (live) | v3 |
 |---|---|---|
-| Scams caught | 97% | 95% |
-| False alarms | 5% | 8% |
-| Scam type right | 98% | 91% |
+| Scams caught | 97% | 100% |
+| False alarms | 5% | 12% |
+| F1 | 0.967 | 0.960 |
+| Scam type right | 98% | 97% |
 
-v2 was a little worse, so v1 stays live. 87% of the generated rows were English, and some labels did not fit
-our classes, so the model drifted. Next we will clean the generated labels and balance the languages before retraining.
+v3 catches every scam, but it flags 5 of 40 normal messages. Four of them are the same
+"parent sent Rs 3,000 for books" message in four languages, all just above 0.35.
+People stop trusting a checker that cries wolf, so **v1 stays live**.
+To rebuild v3: `python train.py --extra data/adaption_clean_translated.csv --version v3 --suspicious-at 0.35`.
+
+What we learned:
+- Generated data with uneven labels made the model worse. Invent gave 25% job scams and only 3% lottery scams.
+- Translating our own checked messages was the clean way to add languages. It improved scam type and recall.
+- Next: collect more normal Indian-language messages and tune v3's threshold on them,
+  to bring false alarms back near 5%.
 
 ## How we use Adaption
 
 1. **Explanations:** the app calls Adaption's chat completions (default model `gemma-4-26b-a4b-it`)
    to explain the warning signs in the user's own language, and to quote the exact risky words.
 2. **More languages:** `pipeline/translate_seed.py` uploads our labelled data to Adaption and uses
-   `datasets.translate` to add Hindi, Kannada, Tamil, Telugu, Marathi and Bengali rows.
+   `datasets.translate` to add Hindi, Kannada, Tamil, Telugu, Marathi and Bengali rows (1,095 so far).
 3. **New data from a description:** `pipeline/invent_scams.py` uses Adaption **Invent** to create
    new labelled scam and look-alike normal messages from a plain description.
 4. **Keeping up with new scams:** users can report a new scam in the app (only with consent).
    `pipeline/adapt_reports.py` translates each report into 6 languages and invents variants of it
-   with Adaption, then we retrain (`train.py --version v2`) and the app picks up the new model.
+   with Adaption, then we retrain (`train.py --version v4`) and the app picks up the new model.
 
 Scams change every month, so the model has to keep changing too. That is the whole idea behind this loop.
 
@@ -117,7 +151,10 @@ python pipeline/translate_seed.py --estimate   # check credits first
 python pipeline/translate_seed.py
 python pipeline/invent_scams.py --rows 1500
 python pipeline/adapt_reports.py --url https://<your-app> --token <ADMIN_TOKEN>
-python train.py --extra data/adaption_*.csv --version v2
+python pipeline/clean_extra.py --files data/adaption_translated.csv --out data/adaption_clean_translated.csv
+python experiments/combine_weights.py --extra data/adaption_clean_translated.csv   # pick the threshold
+python train.py --extra data/adaption_clean_translated.csv --version v3 --suspicious-at 0.35
+python evaluate.py --test data/dev_messages.csv   # compare with v1 on dev first
 python evaluate.py
 ```
 

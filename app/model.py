@@ -14,7 +14,8 @@ from app.textutils import detect_lang
 # on normal messages around 5%.
 MODEL_WEIGHT = 0.6
 SCAM_AT = 0.50        # cv false alarms ~1% at this level -> safe to say "scam"
-SUSPICIOUS_AT = 0.40  # cv: catches ~96% of scams, ~6% false alarms
+SUSPICIOUS_AT = 0.40  # v1 default. cv: catches ~96% of scams, ~6% false alarms
+                      # newer models save their own value (train.py --suspicious-at)
 TYPE_MIN_CONF = 0.25  # below this we just say "scam" without a type
 
 
@@ -39,6 +40,7 @@ class Satark:
         self.scam_model = bundle["scam"]
         self.type_model = bundle["type"]
         self.version = bundle["version"]
+        self.suspicious_at = bundle.get("suspicious_at", SUSPICIOUS_AT)
 
     def predict(self, text, lang=None):
         lang = lang or detect_lang(text)
@@ -50,7 +52,7 @@ class Satark:
 
         if score >= SCAM_AT:
             verdict = "scam"
-        elif score >= SUSPICIOUS_AT:
+        elif score >= self.suspicious_at:
             verdict = "suspicious"
         else:
             verdict = "safe"

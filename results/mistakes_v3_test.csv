@@ -1,0 +1,6 @@
+label,lang,verdict,score,text
+safe,en,suspicious,0.35,Your request to block your lost debit card has been processed. A new card will be sent to your address.
+safe,hi,suspicious,0.399,"बेटा, किताबों के लिए 3,000 रुपये भेजे हैं।"
+safe,kn,suspicious,0.385,"ಮಗ, ಪುಸ್ತಕಗಳಿಗೆ ₹3,000 ಕಳುಹಿಸಿದ್ದೇನೆ."
+safe,ta,suspicious,0.425,"மகனே, புத்தகங்களுக்கு ₹3,000 அனுப்பியுள்ளேன்."
+safe,te,suspicious,0.402,"బాబు, పుస్తకాల కోసం ₹3,000 పంపాను."

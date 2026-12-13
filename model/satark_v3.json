@@ -1,0 +1,27 @@
+{
+  "version": "v3",
+  "trained_at": "2026-12-13 13:53",
+  "rows": 1572,
+  "rows_by_lang": {
+    "hi": 429,
+    "en": 235,
+    "ta": 222,
+    "te": 217,
+    "kn": 215,
+    "bn": 180,
+    "hinglish": 74
+  },
+  "files": [
+    "data/seed_messages.csv",
+    "data/tmpA.csv"
+  ],
+  "suspicious_at": 0.35,
+  "scam_model": {
+    "C": 3,
+    "cv_f1": 0.9391
+  },
+  "type_model": {
+    "C": 100,
+    "cv_acc": 0.8347
+  }
+}

@@ -11,3 +11,6 @@ data/stats.json
 
 # raw downloads from adaption, we only keep the cleaned csv
 pipeline/downloads/
+
+# v3 is an experiment, not live (see README). rebuild with train.py
+model/satark_v3.joblib
