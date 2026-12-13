@@ -9,6 +9,8 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 
 **Live app:** https://satark-c3vi.onrender.com (free plan: the first load after a break can take ~30 s)
 
+**Demo video (3 min):** https://www.loom.com/share/44cb2fe691d145e18d2ed5cdf8b4c255
+
 <img src="docs/result_hindi.png" width="360" alt="Satark marks a Hindi digital arrest message as a scam">
 
 ## Why
