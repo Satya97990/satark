@@ -1,15 +1,29 @@
 # Satark - Sach ya scam?
 
-Satark checks if a message is a scam. Paste an SMS or WhatsApp message, or write what a caller said.
-In about a second you get a clear answer, the warning signs highlighted in the message,
-and what to do next. It answers in the language of the message: English, Hinglish, Hindi,
-Kannada, Tamil or Telugu.
+Satark checks if a message is a scam. Paste an SMS or WhatsApp message, upload a screenshot of it,
+or just say what a caller said. In about a second you get a clear answer, the warning signs
+highlighted in the message, a check of every link in it, and what to do next. It answers in the
+language of the message: English, Hinglish, Hindi, Kannada, Tamil or Telugu.
 
 Built for **Rack It Up 2026** (theme: AI for Everyday India).
 
 **Live app:** https://satark-c3vi.onrender.com (free plan: the first load after a break can take ~30 s)
 
-**Demo video (3 min):** https://www.loom.com/share/44cb2fe691d145e18d2ed5cdf8b4c255
+**Demo video (3 min, hackathon round):** https://www.loom.com/share/44cb2fe691d145e18d2ed5cdf8b4c255
+
+## What's new in the semi-final version (17 Dec)
+
+| | What changed | Why |
+|---|---|---|
+| New | **Check a screenshot.** Upload or paste a screenshot, the phone reads the text (tesseract.js) and checks it. The image never leaves the phone. | Most scams arrive on WhatsApp, and many people can't copy text from a chat. |
+| New | **Link check.** Every link gets *real / fake / risky / unknown* and a reason, e.g. "uses the name SBI, but the site is sbi-yono-update.live". Catches brand names on other sites, look-alike spellings (amaz0n, phonpe), short links, .apk files, IP addresses and cheap endings (.live, .top ...). | A fake link is the main trap in most SMS scams. |
+| New | **Speak and Listen.** Say what the caller said instead of typing, and hear the result read aloud in your language. | For elders and people who don't type much. |
+| Fix | v1 flagged **50% of normal messages that had a real link** (Amazon or Flipkart tracking, irctc.co.in ...). Cause: no normal message in our training data had a link, so the model learned "link = scam". Fixed with a list of real websites, a separate token for them, and 45 new training messages: **v4, 0% false alarms** on the link test set. | People stop trusting a checker that flags their Amazon delivery. |
+| Fix | Links ending in .live, .shop, .click and similar were not seen as links at all. | They are common in new scam SMS. |
+| Fix | Per-user limits on checks (30/min) and on Adaption calls (8/min, 1,500/day for the whole app). | So nobody can use up the Adaption credits with a script. |
+| Fix | Keep-awake job now really runs (one long run every 3 hours). | GitHub skipped most of the 10-minute runs. |
+
+New results: [link check](#link-check-test-43-messages-with-links), [screenshot reading](#screenshot-test-21-screenshots).
 
 <img src="docs/result_hindi.png" width="360" alt="Satark marks a Hindi digital arrest message as a scam">
 
@@ -23,28 +37,38 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 ## How it works
 
 ```
+screenshot ──► text read on the phone (tesseract.js, eng/hin/kan/tam/tel)  ─┐
+voice ───────► text from the browser's speech recognition                    ├─► message
+typed / pasted / shared from another app ─────────────────────────────────── ┘
+
 message ──► language detection (script based, 6 languages)
         ├─► ML model: tf-idf (char + word n-grams) + logistic regression  ──┐
-        └─► red flag rules (asks OTP/PIN, arrest threat, fee to get prize…) ─┴─► score = 0.6 model + 0.4 rules
+        ├─► red flag rules (asks OTP/PIN, arrest threat, fee to get prize…) ─┤
+        └─► link check (real / fake / risky / unknown, see app/linkcheck.py) ┴─► score = 0.6 model + 0.4 rules
                                                                                  │
-                       scam / suspicious / safe  +  scam type  +  highlighted words
+                       scam / suspicious / safe  +  scam type  +  highlighted words + link reasons
                                                                                  │
              Adaption LLM writes a 2-line explanation in the user's language (only for scam/suspicious)
              Fixed, hand-checked steps: don't pay, report on Chakshu, call 1930 if money is lost
+             Listen button reads it aloud (the phone's own voices)
 ```
 
 - Two small models: one decides scam vs safe, one guesses the scam type (10 types).
 - Char n-grams work for every script, so one model covers all languages. It runs on CPU in about 2 ms.
 - The LLM never writes phone numbers or links. Helpline steps are fixed text in `app/advice.py`.
 - If there is no Adaption key or the call fails, the app still works with rule based explanations.
+- Link check needs no internet call. It compares the link with the real websites of ~45 brands
+  (banks, UPI apps, shopping, couriers, telecom, government), and treats every `.gov.in` and
+  `.bank.in` site as real (since 2025 RBI lets only banks register `.bank.in`).
 
 ## Results
 
 Test set: 100 messages (60 scams, 40 normal) written after the model was built, never used for tuning.
+The live model is now **v4** (v1 + 45 messages with links). It scores the same as v1 here.
 
 | Method | Scams caught | False alarms on normal messages | F1 |
 |---|---|---|---|
-| Rules only | 33% | 0% | 0.50 |
+| Rules only | 35% | 0% | 0.52 |
 | Model only | 98% | 20% | 0.93 |
 | **Satark (model + rules)** | **97%** | **5%** | **0.97** |
 
@@ -52,7 +76,38 @@ Test set: 100 messages (60 scams, 40 normal) written after the model was built, 
 - About 2 ms per message on a normal CPU.
 - The model alone raises too many false alarms. Adding the rules cuts them from 20% to 5%.
 
-![results](results/compare_v1_test.png)
+![results](results/compare_v4_test.png)
+
+### Link check test (43 messages with links)
+
+`data/link_messages.csv`: 22 normal messages with real links (Amazon, Flipkart, IRCTC, Jio, Google Drive,
+gov.in sites, a blog, arXiv ...) and 21 scams with fake links, in all 6 languages. Written before the link
+check was built. None of them are in the training data (`data/link_train.csv` is separate).
+
+| | Scams caught | False alarms |
+|---|---|---|
+| v1, 13 Dec code | 100% | **50%** (11 of 22) |
+| v1 + new link check | 100% | 14% (3 of 22: unstop.com, arxiv.org, a github.io blog) |
+| **v4 + new link check (live)** | **100%** | **0%** |
+
+`python evaluate.py --test data/link_messages.csv`
+
+### Screenshot test (21 screenshots)
+
+`experiments/ocr/`: 21 messages from the test set drawn as phone chat screenshots, read with tesseract.js
+(same library and language files as the app), then checked by Satark.
+
+| Language | Screenshots | Wrong characters after reading | Same answer as typed text |
+|---|---|---|---|
+| English | 4 | 2% | 4 / 4 |
+| Hinglish | 4 | 5% | 4 / 4 |
+| Hindi | 4 | 7% | 4 / 4 |
+| Kannada | 3 | 7% | 3 / 3 |
+| Tamil | 3 | 7% | 3 / 3 |
+| Telugu | 3 | 63% | 1 / 3 |
+
+Telugu is not read well by tesseract's Telugu model, so the app tells Telugu users to check the
+text or paste it instead. Reading a screenshot takes about 0.5 s on a laptop, a few seconds on a phone.
 
 Honest notes:
 - All messages in `data/` were written by us, based on real scam patterns from news and bank advisories.
@@ -60,6 +115,8 @@ Honest notes:
   The test set (`data/test_messages.csv`) was written later and was not used to tune anything.
 - Numbers per language are small (9-41 messages each). Hindi and Tamil had 1 false alarm each
   (a parent sending money for books).
+- The link test set and the extra link training messages were also written by us.
+  Real messages are still the biggest gap.
 - Next step: add real messages from our own phones to `data/test_real.csv` and run
   `python evaluate.py --test data/test_real.csv`.
 
@@ -93,7 +150,7 @@ At about 5% false alarms it catches 98.8% of our training scams. v1 catches 96.4
 
 We ran v3 once on the test set:
 
-| | v1 (live) | v3 |
+| | v1 (live until 17 Dec) | v3 |
 |---|---|---|
 | Scams caught | 97% | 100% |
 | False alarms | 5% | 12% |
@@ -102,7 +159,8 @@ We ran v3 once on the test set:
 
 v3 catches every scam, but it flags 5 of 40 normal messages. Four of them are the same
 "parent sent Rs 3,000 for books" message in four languages, all just above 0.35.
-People stop trusting a checker that cries wolf, so **v1 stays live**.
+People stop trusting a checker that cries wolf, so v3 did not go live. v1 stayed live, and on 17 Dec
+it was replaced by **v4** (v1 data + `data/link_train.csv`), which keeps v1's numbers and fixes links.
 To rebuild v3: `python train.py --extra data/adaption_clean_translated.csv --version v3 --suspicious-at 0.35`.
 
 What we learned:
@@ -130,7 +188,7 @@ Scams change every month, so the model has to keep changing too. That is the who
 ```bash
 pip install -r requirements.txt
 cp .env.example .env              # add your ADAPTION_API_KEY (optional)
-python train.py                   # trains model/satark_v1.joblib (~10 s)
+python train.py --extra data/link_train.csv --version v4   # the live model (~10 s)
 python evaluate.py                # results on the test set -> results/
 uvicorn app.main:app --reload     # open http://localhost:8000
 pytest -q                         # basic tests
@@ -163,23 +221,30 @@ python evaluate.py
 ## Project layout
 
 ```
-app/          FastAPI server, model wrapper, rules, advice text, Adaption explainer, frontend
-data/         seed (train), dev and test messages
+app/          FastAPI server, model wrapper, rules, link check, advice text, Adaption explainer, frontend
+data/         seed (train), dev and test messages, link test set and link training messages
 model/        trained models (joblib) + info json
 pipeline/     Adaption data scripts (translate, invent, adapt from reports)
-experiments/  how the 0.6 / 0.4 mix and thresholds were picked (cross validation)
+experiments/  how the 0.6 / 0.4 mix and thresholds were picked (cross validation), OCR test
 results/      evaluation json + charts
 tests/        pytest
+docs/         screenshots and sample chat screenshots to try
 ```
 
 ## Privacy
 
 - Messages are not stored when you check them. Only a counter goes up.
+- Screenshots are read inside the browser. Only the text is sent to the server, same as pasting.
+- Voice typing uses the browser's own speech service (Google in Chrome). Satark only gets the text.
 - A message is saved only if you press "Report" and tick the consent box.
 
 ## Limits
 
 - It is a second opinion, not a guarantee. When in doubt, don't pay and call 1930.
-- Text only for now. Screenshots, voice notes and a WhatsApp bot are next.
+- Telugu screenshots are not read well yet (see the screenshot test).
+- The link check only reads the link. It does not open it, so a brand new scam site with a
+  plain name shows as "unknown", not "fake".
+- On the free Render plan the report file and the counter reset when the app is redeployed.
+- Next: a WhatsApp bot, reading voice notes, and more real messages for testing.
 
 Made by Satyajeet Kumar, IISc Bengaluru.
