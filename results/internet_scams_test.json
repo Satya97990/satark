@@ -1,0 +1,226 @@
+{
+ "what": "real scam screenshots posted online by news sites, Microsoft's security blog and CyberPeace Foundation, read with tesseract.js like the app, then checked by Satark",
+ "version": "app 1.2, model v5 (live on 17 Dec 2026)",
+ "note": "tested once, after all fixes; nothing was changed after this run. Images are not in the repo, see data/internet_scams.csv for the text and the source links.",
+ "caught_screenshot": "8/9",
+ "caught_typed": "9/9",
+ "screenshot_verdicts": {
+  "Likely scam": 6,
+  "Suspicious": 2,
+  "Safe": 0,
+  "no text read": 1
+ },
+ "typed_verdicts": {
+  "Likely scam": 8,
+  "Suspicious": 1,
+  "Safe": 0
+ },
+ "per_screenshot": [
+  {
+   "screenshot": "i01_electricity_bill",
+   "type": "bill_payment",
+   "lang": "en",
+   "app": "iPhone SMS",
+   "site": "The Tech Outlook (Nov 2022)",
+   "source": "https://www.thetechoutlook.com/wp-content/uploads/2022/11/eba41287-d558-442b-8588-33f89f33b688.jpg",
+   "screenshot_verdict": "Likely scam",
+   "screenshot_score": 0.67,
+   "screenshot_flags": [
+    "personal_number",
+    "block_threat",
+    "urgency"
+   ],
+   "screenshot_links": [],
+   "typed_verdict": "Likely scam",
+   "typed_score": 0.68,
+   "typed_flags": [
+    "personal_number",
+    "block_threat",
+    "urgency"
+   ],
+   "typed_links": []
+  },
+  {
+   "screenshot": "i02_echallan",
+   "type": "bill_payment",
+   "lang": "en",
+   "app": "iPhone SMS (dark)",
+   "site": "91mobiles (Jan 2026)",
+   "source": "https://static.hub.91mobiles.com/wp-content/uploads/sites/9/2026/01/IMG_1721.jpg",
+   "screenshot_verdict": "Likely scam",
+   "screenshot_score": 0.56,
+   "screenshot_flags": [
+    "urgency",
+    "unknown_link"
+   ],
+   "screenshot_links": [
+    "echallze.cc (unknown)"
+   ],
+   "typed_verdict": "Likely scam",
+   "typed_score": 0.56,
+   "typed_flags": [
+    "urgency",
+    "unknown_link"
+   ],
+   "typed_links": [
+    "echallze.cc (unknown)"
+   ]
+  },
+  {
+   "screenshot": "i03_indiapost_imessage",
+   "type": "parcel_courier",
+   "lang": "en",
+   "app": "iMessage from an email id",
+   "site": "CyberPeace Foundation",
+   "source": "https://cyberpeace.org/resources/blogs/factcheck-beware-fake-india-post-delivery-scam-alert",
+   "screenshot_verdict": "Suspicious",
+   "screenshot_score": 0.47,
+   "screenshot_flags": [
+    "urgency"
+   ],
+   "screenshot_links": [],
+   "typed_verdict": "Likely scam",
+   "typed_score": 0.59,
+   "typed_flags": [
+    "urgency",
+    "unknown_link"
+   ],
+   "typed_links": [
+    "iydc.in (unknown)"
+   ]
+  },
+  {
+   "screenshot": "i04_indiapost_address",
+   "type": "parcel_courier",
+   "lang": "en",
+   "app": "iPhone SMS (dark)",
+   "site": "Business Today (Jul 2024)",
+   "source": "https://www.businesstoday.in/tech-today/trending/story/your-package-has-arrived-at-the-warehouse-iphone-user-gets-a-fake-india-post-message-heres-what-he-did-next-437195-2024-07-15",
+   "screenshot_verdict": "Likely scam",
+   "screenshot_score": 0.71,
+   "screenshot_flags": [
+    "bad_link",
+    "urgency"
+   ],
+   "screenshot_links": [
+    "poinda.top (risky)"
+   ],
+   "typed_verdict": "Likely scam",
+   "typed_score": 0.71,
+   "typed_flags": [
+    "bad_link",
+    "urgency"
+   ],
+   "typed_links": [
+    "poinda.top (risky)"
+   ]
+  },
+  {
+   "screenshot": "i05_kbc_lottery_hinglish",
+   "type": "lottery_prize",
+   "lang": "hinglish",
+   "app": "WhatsApp",
+   "site": "IBTimes India",
+   "source": "https://data1.ibtimes.co.in/en/full/747758/fake-kbc-lottery-message-doing-rounds-whatsapp.jpg",
+   "screenshot_verdict": "Likely scam",
+   "screenshot_score": 0.52,
+   "screenshot_flags": [
+    "prize"
+   ],
+   "screenshot_links": [],
+   "typed_verdict": "Likely scam",
+   "typed_score": 0.55,
+   "typed_flags": [
+    "prize"
+   ],
+   "typed_links": []
+  },
+  {
+   "screenshot": "i06_icici_points",
+   "type": "bank_kyc",
+   "lang": "en",
+   "app": "Android SMS (VM-iCASHB)",
+   "site": "Microsoft Security blog (Sep 2022), link hidden by them",
+   "source": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2022/09/Fig2-Text-message-with-malicious-link.jpg",
+   "screenshot_verdict": "Suspicious",
+   "screenshot_score": 0.41,
+   "screenshot_flags": [],
+   "screenshot_links": [],
+   "typed_verdict": "Suspicious",
+   "typed_score": 0.44,
+   "typed_flags": [],
+   "typed_links": []
+  },
+  {
+   "screenshot": "i07_sbi_yono_pan",
+   "type": "bank_kyc",
+   "lang": "en",
+   "app": "Android SMS",
+   "site": "The PC Insider (Feb 2023)",
+   "source": "https://www.thepcinsider.com/phishing-attack-case-study-protect-yourself/",
+   "screenshot_verdict": "Likely scam",
+   "screenshot_score": 0.52,
+   "screenshot_flags": [
+    "block_threat"
+   ],
+   "screenshot_links": [],
+   "typed_verdict": "Likely scam",
+   "typed_score": 0.63,
+   "typed_flags": [
+    "block_threat",
+    "unknown_link"
+   ],
+   "typed_links": [
+    "s44-fhvb.web.app (unknown)"
+   ]
+  },
+  {
+   "screenshot": "i08_pancard_apk",
+   "type": "bank_kyc",
+   "lang": "en",
+   "app": "WhatsApp image + APK file",
+   "site": "Microsoft Security blog (Nov 2023), bank name blurred by them",
+   "source": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2023/11/Figure-1.-A-fake-WhatsApp-message-sent-to-user-to-update-KYC-using-shared-APK-file-1-768x1428.jpg",
+   "screenshot_verdict": "no text read",
+   "screenshot_score": null,
+   "screenshot_flags": [],
+   "screenshot_links": [],
+   "typed_verdict": "Likely scam",
+   "typed_score": 0.9,
+   "typed_flags": [
+    "remote_app",
+    "bad_link",
+    "block_threat",
+    "urgency"
+   ],
+   "typed_links": [
+    "bank.apk (risky)",
+    "bank.apk (risky)"
+   ]
+  },
+  {
+   "screenshot": "i09_job_whatsapp",
+   "type": "job_task",
+   "lang": "en",
+   "app": "WhatsApp",
+   "site": "Times of India (Dec 2020)",
+   "source": "https://static.toiimg.com/photo/imgsize-70536,msid-79775053/79775053.jpg",
+   "screenshot_verdict": "Likely scam",
+   "screenshot_score": 0.6,
+   "screenshot_flags": [
+    "bad_link"
+   ],
+   "screenshot_links": [
+    "fwww.hkj.buzz (risky)"
+   ],
+   "typed_verdict": "Likely scam",
+   "typed_score": 0.61,
+   "typed_flags": [
+    "bad_link"
+   ],
+   "typed_links": [
+    "hkj.buzz (risky)"
+   ]
+  }
+ ]
+}

@@ -25,9 +25,11 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 | Fix | **Ads were flagged as scams.** On real ads from my phone (Jio, Meesho, JioPC, Megashop ...) v4 flagged 7 of 13, because our training data had no ads, so "offer, cashback, free" meant scam. Wrote 75 training messages (58 ads, 14 scams that look like offers, 3 normal; `data/promo_train.csv`) and added 52 normal messages: **v5**. | Most of a real inbox is ads. |
 | Fix | Company SMS links with the sender code in them (`0kb.in/PWALLA/...`, `gs.im/PUREIT/...`) are no longer a warning sign. Email addresses are not read as links. Text from company chats (RCS) and Google's spam box is removed from screenshots. | Found on real SMS. |
 | Tested | **69 different real SMS from my own phone (75 screenshots).** First 20: 10 of 11 normal messages flagged at first, 1 of 11 after the fixes. The other 49 were split at random: 31 to find more problems, 18 kept aside as a clean test. Clean test: the scam caught, ads flagged 1 of 11 (old version 5 of 11). | Hand-written test sets are not enough. |
+| Tested | **9 real scam screenshots from the internet** (news sites, Microsoft's security blog, CyberPeace): electricity bill, e-challan, India Post x2, KBC lottery in Hinglish, ICICI points, SBI YONO, PAN card APK, WhatsApp job. Tested once with the live app, nothing changed after it: **8 of 9 caught from the screenshot, 9 of 9 when typed.** | My phone had only 6 real scams. |
 
 New results: [link check](#link-check-test-43-messages-with-links), [screenshot reading](#screenshot-test-21-screenshots),
-[real SMS screenshots](#real-sms-test-69-messages-from-my-own-phone).
+[real SMS screenshots](#real-sms-test-69-messages-from-my-own-phone),
+[real scam screenshots from the internet](#real-scam-screenshots-from-the-internet-9).
 
 <img src="docs/result_hindi.png" width="360" alt="Satark marks a Hindi digital arrest message as a scam">
 
@@ -135,6 +137,8 @@ member's number, a port code), so they are counted but not in the file.
 | Fix set: 31 new, after the fixes (v5) | - | 1 / 18 | 0 / 13 |
 | **Clean test: 18 new (v5)** | **1 / 1** | **3 / 6** | **1 / 11** |
 | Clean test with the old version (v4), only to compare | 1 / 1 | 4 / 6 | 5 / 11 |
+| All 49 new after the fixes (fix set + clean test, v5) | 1 / 1 | 4 / 24 | 1 / 24 |
+| All 49 new with the old version (v4) | 1 / 1 | 7 / 24 | 12 / 24 |
 
 All numbers are for the screenshots, read with tesseract.js like the app does.
 
@@ -178,6 +182,39 @@ its own spam warning on two of these PhonePe chats too. I did not change anythin
 For plain SMS screenshots, reading had about 2% wrong characters in English, 4% in Hindi and 6% in
 Kannada. Company chats with banner images add some junk words from the images.
 
+### Real scam screenshots from the internet (9)
+
+My phone had only 6 real scams, so I collected 9 more real scam screenshots that were posted online by
+news sites, Microsoft's security blog and CyberPeace Foundation. I ran them once with the live version
+(app 1.2, model v5) and did not change anything after that. The images are not in this repo, they
+belong to those sites. `data/internet_scams.csv` has the text, the link to where each one came from,
+and the scammer's numbers and link codes masked.
+
+| Scam | Where | Screenshot | Typed |
+|---|---|---|---|
+| Electricity will be cut tonight, call the officer | iPhone SMS, [The Tech Outlook](https://www.thetechoutlook.com/wp-content/uploads/2022/11/eba41287-d558-442b-8588-33f89f33b688.jpg) | Likely scam | Likely scam |
+| E-challan for speeding, pay at echallze.cc | iPhone SMS, [91mobiles](https://static.hub.91mobiles.com/wp-content/uploads/sites/9/2026/01/IMG_1721.jpg) | Likely scam | Likely scam |
+| India Post: confirm your address in 12 hours | iMessage from an email id, [CyberPeace](https://cyberpeace.org/resources/blogs/factcheck-beware-fake-india-post-delivery-scam-alert) | Suspicious | Likely scam |
+| India Post: update address at poinda.top | iPhone SMS, [Business Today](https://www.businesstoday.in/tech-today/trending/story/your-package-has-arrived-at-the-warehouse-iphone-user-gets-a-fake-india-post-message-heres-what-he-did-next-437195-2024-07-15) | Likely scam | Likely scam |
+| KBC lottery: 25 lakh, call the "bank manager" (Hinglish) | WhatsApp, [IBTimes](https://data1.ibtimes.co.in/en/full/747758/fake-kbc-lottery-message-doing-rounds-whatsapp.jpg) | Likely scam | Likely scam |
+| ICICI card points expire tomorrow (link hidden by Microsoft) | SMS, [Microsoft](https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2022/09/Fig2-Text-message-with-malicious-link.jpg) | Suspicious | Suspicious |
+| SBI YONO will be suspended, update PAN | SMS, [The PC Insider](https://www.thepcinsider.com/phishing-attack-case-study-protect-yourself/) | Likely scam | Likely scam |
+| PAN card expired, open BANK.apk | WhatsApp image + APK file, [Microsoft](https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2023/11/Figure-1.-A-fake-WhatsApp-message-sent-to-user-to-update-KYC-using-shared-APK-file-1-768x1428.jpg) | **no text read** | Likely scam |
+| Earn 5000 rupees every day, hkj.buzz link | WhatsApp, [Times of India](https://static.toiimg.com/photo/imgsize-70536,msid-79775053/79775053.jpg) | Likely scam | Likely scam |
+
+**8 of 9 caught from the screenshot, 9 of 9 when typed** (`results/internet_scams_test.json`;
+typed: `python evaluate.py --test data/internet_scams.csv`).
+
+What went wrong:
+- The PAN card one is a blurry WhatsApp forward with small text on WhatsApp's pattern background.
+  tesseract.js read no text at all, so there was nothing to check. Typed, it is caught (APK file,
+  account block threat).
+- In the first India Post screenshot the link was read as `http:/fiydc.infu/...` (the slashes became
+  "f"), so the link check did not see it and the result dropped to Suspicious.
+- In the SBI YONO screenshot the blue underlined link was not read at all. The text alone still made
+  it Likely scam.
+- The ICICI one has its link hidden by Microsoft, so only the text is left. Suspicious both ways.
+
 Honest notes:
 - All messages in `data/` were written by us, based on real scam patterns from news and bank advisories.
   The dev set (`data/dev_messages.csv`) was used for error analysis, so its numbers are optimistic.
@@ -185,8 +222,8 @@ Honest notes:
 - Numbers per language are small (9-41 messages each). Hindi and Tamil had 1 false alarm each
   (a parent sending money for books).
 - The link test set and the extra link / ad training messages were also written by us. The only real
-  messages are the 69 from my phone. Only 18 of them are a clean test, and only 6 of the 69 are scams,
-  so the scam side is still mostly tested on written messages.
+  messages are the 69 from my phone and the 9 scam screenshots from the internet. Only 18 of the 69
+  are a clean test, and only 6 of the 69 are scams, so there are 15 real scams in total. Still small.
 - Next step: add real messages from our own phones to `data/test_real.csv` and run
   `python evaluate.py --test data/test_real.csv`.
 
@@ -313,6 +350,7 @@ docs/         screenshots and sample chat screenshots to try
 
 - It is a second opinion, not a guarantee. When in doubt, don't pay and call 1930.
 - Telugu screenshots are not read well yet (see the screenshot test).
+- A blurry screenshot (forwarded many times on WhatsApp) may not be read at all. Then paste the text.
 - The link check only reads the link. It does not open it, so a brand new scam site with a
   plain name shows as "unknown", not "fake".
 - A real bank SMS that says "pay immediately" and uses a payment link I don't know (BillDesk,
