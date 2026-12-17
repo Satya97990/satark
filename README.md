@@ -22,10 +22,10 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 | Fix | Links ending in .live, .shop, .click and similar were not seen as links at all. | They are common in new scam SMS. |
 | Fix | Per-user limits on checks (30/min) and on Adaption calls (8/min, 1,500/day for the whole app). | So nobody can use up the Adaption credits with a script. |
 | Fix | Keep-awake job now really runs (one long run every 3 hours). | GitHub skipped most of the 10-minute runs. |
-| Tested | **20 real SMS screenshots from my own phone.** First run: 5/5 scams caught, but 10 of 11 normal messages flagged. Fixed the two causes (see below): now 1 of 11. | Hand-written test sets are not enough. |
+| Tested | **35 real SMS screenshots from my own phone.** First 20: 5/5 scams caught, but 10 of 11 normal messages flagged. Fixed the two causes (see below): now 1 of 11. Then 13 new normal messages as a clean test: 12 of 13 right. | Hand-written test sets are not enough. |
 
 New results: [link check](#link-check-test-43-messages-with-links), [screenshot reading](#screenshot-test-21-screenshots),
-[real SMS screenshots](#real-sms-test-20-screenshots-from-my-own-phone).
+[real SMS screenshots](#real-sms-test-35-screenshots-from-my-own-phone).
 
 <img src="docs/result_hindi.png" width="360" alt="Satark marks a Hindi digital arrest message as a scam">
 
@@ -111,16 +111,17 @@ check was built. None of them are in the training data (`data/link_train.csv` is
 Telugu is not read well by tesseract's Telugu model, so the app tells Telugu users to check the
 text or paste it instead. Reading a screenshot takes about 0.5 s on a laptop, a few seconds on a phone.
 
-### Real SMS test (20 screenshots from my own phone)
+### Real SMS test (35 screenshots from my own phone)
 
-`data/real_sms.csv` (names, numbers and tracking codes replaced): 5 scams (4 fake job offers, 1 fake
-"money received" rummy message), 11 normal messages (OTP, NSE, deliveries, bank, CRED bill,
-TRAI/DoT alerts, Election Commission) and 4 ads from real companies.
+`data/real_sms.csv` (names, numbers, amounts and tracking codes replaced). First batch of 20: 5 scams
+(4 fake job offers, 1 fake "money received" rummy message), 11 normal messages (OTP, NSE, deliveries,
+bank, CRED bill, TRAI/DoT alerts, Election Commission) and 4 ads from real companies.
 
 | | Scams caught | Normal messages flagged | Ads flagged |
 |---|---|---|---|
-| First run, live app, screenshots | 5 / 5 | **10 / 11** | 4 / 4 |
-| After the fix, screenshots | 5 / 5 | 1 / 11 | 3 / 4 |
+| First 20, first run, live app, screenshots | 5 / 5 | **10 / 11** | 4 / 4 |
+| First 20, after the fix, screenshots | 5 / 5 | 1 / 11 | 3 / 4 |
+| **13 new normal messages (clean test)**, screenshots | - | **1 / 13** | - |
 
 The first run found two problems:
 1. The phone's own text was read from the screenshot. "Sender can't accept replies" matched the
@@ -134,8 +135,20 @@ the same result here and one more false alarm on the test set, so v4 stays.
 
 Honest note: the fixes were made after looking at these screenshots, so the second row is not a
 clean test. Still wrong: a DoT/Airtel alert in Kannada with a bit.ly link, and 3 ads that use
-scam-like words (bonus cash, pre-approved credit, "register free" + bit.ly). Reading the real
-screenshots had about 1% wrong characters in English and 6% in Kannada.
+scam-like words (bonus cash, pre-approved credit, "register free" + bit.ly).
+
+**Clean test.** After the fixes I took 15 more screenshots (CIBIL, Airtel, SBI, SBI Card, HDFC OTP,
+Google code, IndusInd card, Netmeds and a few more). Two of them repeat messages from the first 20, so
+13 are new. I did not change the model, the rules or the link list after seeing them. 12 of 13 were
+marked safe. The one mistake is a real IndusInd credit card due SMS: it says "pay online immediately"
+and has two links that are not in my list (pay.billdesk.com and a onelink.me app link), so it gets
+"Likely scam" (0.56). Adding billdesk.com alone still gives Suspicious (0.45). It only turns safe if
+onelink.me is also called a real site, but any app company can make onelink.me links, so I left it.
+One of the 13 is not in `data/real_sms.csv` because it has my full name and a private link.
+
+Reading the real screenshots had about 2% wrong characters in English, 4% in Hindi and 6% in Kannada.
+Google Messages adds its own text (spam banner, "Copy" button under an OTP, link preview title); the
+app now removes that too.
 
 Honest notes:
 - All messages in `data/` were written by us, based on real scam patterns from news and bank advisories.
@@ -144,7 +157,9 @@ Honest notes:
 - Numbers per language are small (9-41 messages each). Hindi and Tamil had 1 false alarm each
   (a parent sending money for books).
 - The link test set and the extra link training messages were also written by us. The only real
-  messages so far are the 20 screenshots from my phone, and they were used to find and fix bugs.
+  messages so far are the 35 screenshots from my phone. The first 20 were used to find and fix bugs,
+  the other 15 were only used for testing. Real scams are only 5 of them, so the scam side is not
+  really tested on real data yet.
 - Next step: add real messages from our own phones to `data/test_real.csv` and run
   `python evaluate.py --test data/test_real.csv`.
 
@@ -272,6 +287,8 @@ docs/         screenshots and sample chat screenshots to try
 - Telugu screenshots are not read well yet (see the screenshot test).
 - The link check only reads the link. It does not open it, so a brand new scam site with a
   plain name shows as "unknown", not "fake".
+- A real bank SMS that says "pay immediately" and uses a payment link I don't know (BillDesk,
+  app links) can still be flagged, like the IndusInd one in the real SMS test.
 - On the free Render plan the report file and the counter reset when the app is redeployed.
 - Next: a WhatsApp bot, reading voice notes, and more real messages for testing.
 
