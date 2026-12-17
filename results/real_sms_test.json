@@ -1,338 +1,507 @@
 {
- "what": "35 real SMS screenshots from my phone, read with tesseract.js like the app, then checked by Satark v4",
- "batch1": {
-  "screenshots": 20,
-  "labels": {
-   "scam": 5,
-   "normal": 11,
-   "ad": 4
+ "what": "real SMS screenshots from my phone, read with tesseract.js like the app, then checked by Satark",
+ "screenshots": {
+  "sent": 75,
+  "same_file_sent_twice": 2,
+  "repeated_messages": 4,
+  "different_messages": 69
+ },
+ "first20": {
+  "note": "first run found the bugs, so these were used for fixing",
+  "first_run_v4": {
+   "scam": "5/5",
+   "normal": "10/11",
+   "ad": "4/4"
   },
-  "note": "the fixes were made after looking at these screenshots, so 'now' is not a clean test",
-  "flagged": {
-   "first_run_typed": {
-    "scam": "5/5",
-    "normal": "5/11",
-    "ad": "4/4"
-   },
-   "first_run_screenshot": {
-    "scam": "5/5",
-    "normal": "10/11",
-    "ad": "4/4"
-   },
-   "now_typed": {
-    "scam": "5/5",
-    "normal": "1/11",
-    "ad": "3/4"
-   },
-   "now_screenshot": {
-    "scam": "5/5",
-    "normal": "1/11",
-    "ad": "3/4"
-   }
+  "now_v5": {
+   "scam": "5/5",
+   "normal": "1/11",
+   "ad": "3/4"
   }
  },
- "batch2": {
-  "screenshots": 15,
-  "labels": {
-   "normal": 13
+ "fix_set": {
+  "note": "31 new messages I looked at to find more problems (second batch + random half of the last two batches)",
+  "first_run_v4": {
+   "normal": "3/18",
+   "ad": "7/13"
   },
-  "note": "clean test: 13 new normal messages (screenshots 24 and 27 repeat messages from batch 1). Nothing in the model, rules or link list was changed after seeing them, only more phone text (spam banner, RCS line, copy button, link preview title) is removed from screenshots now. One screenshot is not in data/real_sms.csv because it has my full name and a private link.",
-  "flagged": {
-   "first_run_typed": {
-    "normal": "1/13"
-   },
-   "first_run_screenshot": {
-    "normal": "1/13"
-   },
-   "now_typed": {
-    "normal": "1/13"
-   },
-   "now_screenshot": {
-    "normal": "1/13"
-   }
-  },
-  "wrong": "32_indusind_card_due: real IndusInd card due SMS. 'pay online immediately' plus two links not in my list (pay.billdesk.com, indieapp-prod.onelink.me). Adding billdesk.com alone still gives Suspicious (0.45). It only turns safe if onelink.me is also called a real site, but any app company can make onelink.me links, so I did not add it."
+  "after_fix_v5": {
+   "normal": "1/18",
+   "ad": "0/13"
+  }
  },
- "ocr_char_errors_mean": {
-  "en": 0.022,
-  "hi": 0.036,
-  "hinglish": 0.003,
-  "kn": 0.056
+ "clean_test": {
+  "note": "18 new messages kept aside and run once after the fixes were final. The old version was run on them at the same time, only to compare.",
+  "old_version_v4": {
+   "scam": "1/1",
+   "normal": "4/6",
+   "ad": "5/11"
+  },
+  "new_version_v5": {
+   "scam": "1/1",
+   "normal": "3/6",
+   "ad": "1/11"
+  },
+  "still_wrong": [
+   "3 PhonePe wallet SMS (phone.pe / phon.pe links, 'Important update on your Wallet ... Click to know more') -> Suspicious",
+   "BHIM cashback ad ('Pay Rs 20+ ... get cashback', 'Hurry!') -> Suspicious"
+  ]
  },
  "per_screenshot": [
   {
    "screenshot": "01_laundrymate_otp",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "suspicious",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "suspicious",
+   "new_version": "safe"
   },
   {
    "screenshot": "02_job_whatsapp_mobile_number",
-   "batch": 1,
+   "set": "first20",
    "kind": "scam",
-   "first_run_screenshot": "suspicious",
-   "now_screenshot": "suspicious",
-   "now_typed": "suspicious"
+   "old_version": "suspicious",
+   "new_version": "suspicious"
   },
   {
    "screenshot": "03_nse_balance_and_sebi",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "suspicious",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "suspicious",
+   "new_version": "safe"
   },
   {
    "screenshot": "04_rummy_money_bait",
-   "batch": 1,
+   "set": "first20",
    "kind": "scam",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "scam"
   },
   {
    "screenshot": "05_my11circle_bonus",
-   "batch": 1,
+   "set": "first20",
    "kind": "ad",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "scam"
   },
   {
    "screenshot": "06_tataneu_promo",
-   "batch": 1,
+   "set": "first20",
    "kind": "ad",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "scam",
+   "new_version": "safe"
   },
   {
    "screenshot": "07_careers360_promo",
-   "batch": 1,
+   "set": "first20",
    "kind": "ad",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "scam"
   },
   {
    "screenshot": "08_job_sloka_whatsapp",
-   "batch": 1,
+   "set": "first20",
    "kind": "scam",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "scam"
   },
   {
    "screenshot": "09_job_rtanak_bitly",
-   "batch": 1,
+   "set": "first20",
    "kind": "scam",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "scam"
   },
   {
    "screenshot": "10_eci_electoral_roll",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "suspicious",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "suspicious",
+   "new_version": "safe"
   },
   {
    "screenshot": "11_job_srk_bitly",
-   "batch": 1,
+   "set": "first20",
    "kind": "scam",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "scam"
   },
   {
    "screenshot": "12_flipkart_pay_later",
-   "batch": 1,
+   "set": "first20",
    "kind": "ad",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "suspicious"
   },
   {
    "screenshot": "13_netmeds_order",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "scam",
+   "new_version": "safe"
   },
   {
    "screenshot": "14_shadowfax_delivery_code",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "scam",
+   "new_version": "safe"
   },
   {
    "screenshot": "15_cred_card_bill",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "scam",
+   "new_version": "safe"
   },
   {
    "screenshot": "16_trai_kannada",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "scam",
+   "new_version": "safe"
   },
   {
    "screenshot": "17_bluedart_delivered_arriving",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "scam",
+   "new_version": "safe"
   },
   {
    "screenshot": "18_bluedart_delivered",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "19_dot_airtel_kannada",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "scam"
   },
   {
    "screenshot": "20_indusind_emi_safety",
-   "batch": 1,
+   "set": "first20",
    "kind": "normal",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "scam",
+   "new_version": "safe"
   },
   {
    "screenshot": "21_cibil_score_checked",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "22_airtel_esim_and_safety",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "23_sbi_qr_code_alert",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
-  },
-  {
-   "screenshot": "24_netmeds_order_same_as_13",
-   "batch": 2,
-   "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe",
-   "same_as": "13"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "25_airtel_call_alert",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "26_sbi_branch_open_hindi",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
-  },
-  {
-   "screenshot": "27_shadowfax_same_as_14",
-   "batch": 2,
-   "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe",
-   "same_as": "14"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "29_hdfc_offer_otp",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "30_google_code_rcs",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "31_sbicard_bt_emi",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "32_indusind_card_due",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "scam",
-   "now_screenshot": "scam",
-   "now_typed": "scam"
+   "old_version": "scam",
+   "new_version": "scam"
   },
   {
    "screenshot": "33_sbicard_payment_credit",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "34_netmeds_delivered",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
   },
   {
    "screenshot": "35_netmeds_spam_banner",
-   "batch": 2,
+   "set": "fix",
    "kind": "normal",
-   "first_run_screenshot": "safe",
-   "now_screenshot": "safe",
-   "now_typed": "safe"
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "36_gofresh_sale",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "37_swiggy_flat200",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "38_jiokrishi_hindi",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "39_jio_5g_hattrick",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "40_physicswallah_gate",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "41_croma_ac_offer",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "42_tanishq_soulmate",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "43_flipkart_minutes_valentine",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "44_cred_daily_sip",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "45_bhim_cashback",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "scam",
+   "new_version": "suspicious"
+  },
+  {
+   "screenshot": "46_jiopc_offer",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "47_myntra_birthday_blast",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "48_instamart_holi",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "49_megashop_hindi",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "50_levis_sale",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "51_netmeds_sale_ad",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "52_zepto_gujiya",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "53_titan_womens_day",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "54_axis_card_offer",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "55_zepto_holi_party",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "57_meesho_sale",
+   "set": "fix",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "59_pw_order_invoice",
+   "set": "fix",
+   "kind": "normal",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "61_phonepe_wallet_update",
+   "set": "clean",
+   "kind": "normal",
+   "old_version": "scam",
+   "new_version": "suspicious"
+  },
+  {
+   "screenshot": "62_pureit_delivery_payment",
+   "set": "fix",
+   "kind": "normal",
+   "old_version": "scam",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "63_amazon_pay_balance",
+   "set": "clean",
+   "kind": "normal",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "64_tatacliq_puma_cash",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "65_tatacliq_cliq_cash",
+   "set": "clean",
+   "kind": "ad",
+   "old_version": "suspicious",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "67_phonepe_collect_request",
+   "set": "clean",
+   "kind": "normal",
+   "old_version": "scam",
+   "new_version": "suspicious"
+  },
+  {
+   "screenshot": "68_pi_network_kyc_scam",
+   "set": "clean",
+   "kind": "scam",
+   "old_version": "scam",
+   "new_version": "scam"
+  },
+  {
+   "screenshot": "69_phonepe_wallet_inactive",
+   "set": "clean",
+   "kind": "normal",
+   "old_version": "scam",
+   "new_version": "suspicious"
+  },
+  {
+   "screenshot": "70_dot_sim_fraud_warning",
+   "set": "fix",
+   "kind": "normal",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "72_amex_smishing_warning",
+   "set": "clean",
+   "kind": "normal",
+   "old_version": "safe",
+   "new_version": "safe"
+  },
+  {
+   "screenshot": "73_dot_kannada_and_csk",
+   "set": "fix",
+   "kind": "normal",
+   "old_version": "safe",
+   "new_version": "safe"
   }
  ]
 }

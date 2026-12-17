@@ -22,10 +22,12 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 | Fix | Links ending in .live, .shop, .click and similar were not seen as links at all. | They are common in new scam SMS. |
 | Fix | Per-user limits on checks (30/min) and on Adaption calls (8/min, 1,500/day for the whole app). | So nobody can use up the Adaption credits with a script. |
 | Fix | Keep-awake job now really runs (one long run every 3 hours). | GitHub skipped most of the 10-minute runs. |
-| Tested | **35 real SMS screenshots from my own phone.** First 20: 5/5 scams caught, but 10 of 11 normal messages flagged. Fixed the two causes (see below): now 1 of 11. Then 13 new normal messages as a clean test: 12 of 13 right. | Hand-written test sets are not enough. |
+| Fix | **Ads were flagged as scams.** On real ads from my phone (Jio, Meesho, JioPC, Megashop ...) v4 flagged 7 of 13, because our training data had no ads, so "offer, cashback, free" meant scam. Added 61 ads/offers and 14 offer-style scams (`data/promo_train.csv`) and 52 normal messages: **v5**. | Most of a real inbox is ads. |
+| Fix | Company SMS links with the sender code in them (`0kb.in/PWALLA/...`, `gs.im/PUREIT/...`) are no longer a warning sign. Email addresses are not read as links. Text from company chats (RCS) and Google's spam box is removed from screenshots. | Found on real SMS. |
+| Tested | **69 different real SMS from my own phone (75 screenshots).** First 20: 10 of 11 normal messages flagged at first, 1 of 11 after the fixes. The other 49 were split at random: 31 to find more problems, 18 kept aside as a clean test. Clean test: the scam caught, ads flagged 1 of 11 (old version 5 of 11). | Hand-written test sets are not enough. |
 
 New results: [link check](#link-check-test-43-messages-with-links), [screenshot reading](#screenshot-test-21-screenshots),
-[real SMS screenshots](#real-sms-test-35-screenshots-from-my-own-phone).
+[real SMS screenshots](#real-sms-test-69-messages-from-my-own-phone).
 
 <img src="docs/result_hindi.png" width="360" alt="Satark marks a Hindi digital arrest message as a scam">
 
@@ -61,24 +63,31 @@ message ──► language detection (script based, 6 languages)
 - If there is no Adaption key or the call fails, the app still works with rule based explanations.
 - Link check needs no internet call. It compares the link with the real websites of ~45 brands
   (banks, UPI apps, shopping, couriers, telecom, government), and treats every `.gov.in` and
-  `.bank.in` site as real (since 2025 RBI lets only banks register `.bank.in`).
+  `.bank.in` site as real (since 2025 RBI lets only banks register `.bank.in`). A link with a company
+  SMS code in it (`0kb.in/PWALLA/...`) stays "unknown" but is not counted as a warning sign.
 
 ## Results
 
 Test set: 100 messages (60 scams, 40 normal) written after the model was built, never used for tuning.
-The live model is now **v4** (v1 + 45 messages with links). It scores the same as v1 here.
+The live model is now **v5** (v1 data + 45 messages with links + 75 ads/offers + 52 normal messages).
 
 | Method | Scams caught | False alarms on normal messages | F1 |
 |---|---|---|---|
 | Rules only | 35% | 0% | 0.52 |
-| Model only | 98% | 20% | 0.93 |
-| **Satark (model + rules)** | **97%** | **5%** | **0.97** |
+| Model only | 97% | 22% | 0.91 |
+| **Satark v5 (model + rules)** | **95%** | **8%** | **0.95** |
+| Satark v4 (before the ads fix) | 97% | 5% | 0.97 |
 
-- Scam type correct for 98% of flagged scams.
-- About 2 ms per message on a normal CPU.
-- The model alone raises too many false alarms. Adding the rules cuts them from 20% to 5%.
+- v5 is a bit worse on this written set. It misses 3 of 60 scams instead of 2: it now misses a fake
+  "bank fraud team" asking for the 6 digit code (score 0.37) and a Hindi "guaranteed profit, limited
+  seats, join now" message (0.36), and it now catches a Hinglish trading scam that v4 missed. It also
+  has one more false alarm (a lost card confirmation). I did not tune anything on this set to fix that.
+- I still made v5 live, because on real messages from my phone it cut false alarms on ads from
+  7 of 13 to 0 of 13, and on the clean test from 5 of 11 to 1 of 11 (see the real SMS test).
+- About 3 ms per message on a normal CPU.
+- The model alone raises too many false alarms. Adding the rules cuts them from 22% to 8%.
 
-![results](results/compare_v4_test.png)
+![results](results/compare_v5_test.png)
 
 ### Link check test (43 messages with links)
 
@@ -90,7 +99,8 @@ check was built. None of them are in the training data (`data/link_train.csv` is
 |---|---|---|
 | v1, 13 Dec code | 100% | **50%** (11 of 22) |
 | v1 + new link check | 100% | 14% (3 of 22: unstop.com, arxiv.org, a github.io blog) |
-| **v4 + new link check (live)** | **100%** | **0%** |
+| v4 + new link check | 100% | 0% |
+| **v5 + link check (live)** | **100%** | **0%** |
 
 `python evaluate.py --test data/link_messages.csv`
 
@@ -111,44 +121,62 @@ check was built. None of them are in the training data (`data/link_train.csv` is
 Telugu is not read well by tesseract's Telugu model, so the app tells Telugu users to check the
 text or paste it instead. Reading a screenshot takes about 0.5 s on a laptop, a few seconds on a phone.
 
-### Real SMS test (35 screenshots from my own phone)
+### Real SMS test (69 messages from my own phone)
 
-`data/real_sms.csv` (names, numbers, amounts and tracking codes replaced). First batch of 20: 5 scams
-(4 fake job offers, 1 fake "money received" rummy message), 11 normal messages (OTP, NSE, deliveries,
-bank, CRED bill, TRAI/DoT alerts, Election Commission) and 4 ads from real companies.
+I sent 75 screenshots of my own SMS and company chats (RCS). Two files were sent twice and four show a
+message that is already in another screenshot, so there are 69 different messages: 6 real scams,
+35 normal messages and 28 ads from real companies. The text is in `data/real_sms.csv` with names,
+numbers, amounts and link codes replaced. 4 screenshots have private details (my full name, a family
+member's number, a port code), so they are counted but not in the file.
 
 | | Scams caught | Normal messages flagged | Ads flagged |
 |---|---|---|---|
-| First 20, first run, live app, screenshots | 5 / 5 | **10 / 11** | 4 / 4 |
-| First 20, after the fix, screenshots | 5 / 5 | 1 / 11 | 3 / 4 |
-| **13 new normal messages (clean test)**, screenshots | - | **1 / 13** | - |
+| First 20, first run (live app, v4) | 5 / 5 | **10 / 11** | 4 / 4 |
+| Fix set: 31 new, after the fixes (v5) | - | 1 / 18 | 0 / 13 |
+| **Clean test: 18 new (v5)** | **1 / 1** | **3 / 6** | **1 / 11** |
+| Clean test with the old version (v4), only to compare | 1 / 1 | 4 / 6 | 5 / 11 |
 
-The first run found two problems:
+All numbers are for the screenshots, read with tesseract.js like the app does.
+
+**First 20.** The first run found two problems:
 1. The phone's own text was read from the screenshot. "Sender can't accept replies" matched the
    rule for "accept a request to receive money". The app now removes the phone's text (status bar,
    dates, sender ID, "Tap to load preview", "Sending with Jio" ...).
 2. Real company links (acl.cc for Blue Dart, cred.club, nms.care for Netmeds, sdfx.in for
    Shadowfax, indusbk.in, tneu.in) were marked risky or unknown. They are now in the list.
 
-The model was not retrained. A v5 with 52 more normal messages (`data/normal_train_extra.csv`) gave
-the same result here and one more false alarm on the test set, so v4 stays.
+After these two fixes: 5/5 scams, 1 of 11 normal and 3 of 4 ads flagged.
 
-Honest note: the fixes were made after looking at these screenshots, so the second row is not a
-clean test. Still wrong: a DoT/Airtel alert in Kannada with a bit.ly link, and 3 ads that use
-scam-like words (bonus cash, pre-approved credit, "register free" + bit.ly).
+**How I split the rest.** The other 49 messages came later. Before running anything on the last two
+batches, I split them at random (`results/real_sms_split.json`, seed 1712): half of them, plus the
+13 from the second batch, went to a **fix set** that I looked at to find problems. The other half is
+the **clean test**: I did not look at its results until all fixes were final, and then I ran it once.
+The only new real scam (a Pi Network "verify your identity" message) was put in the clean test on
+purpose, so that it has at least one scam. Ads and normal messages were split in equal shares and
+messages from the same company were kept together.
 
-**Clean test.** After the fixes I took 15 more screenshots (CIBIL, Airtel, SBI, SBI Card, HDFC OTP,
-Google code, IndusInd card, Netmeds and a few more). Two of them repeat messages from the first 20, so
-13 are new. I did not change the model, the rules or the link list after seeing them. 12 of 13 were
-marked safe. The one mistake is a real IndusInd credit card due SMS: it says "pay online immediately"
-and has two links that are not in my list (pay.billdesk.com and a onelink.me app link), so it gets
-"Likely scam" (0.56). Adding billdesk.com alone still gives Suspicious (0.45). It only turns safe if
-onelink.me is also called a real site, but any app company can make onelink.me links, so I left it.
-One of the 13 is not in `data/real_sms.csv` because it has my full name and a private link.
+**What the fix set showed** (first run with v4: 3 of 18 normal and 7 of 13 ads flagged):
+1. Ads were the biggest problem. The model had never seen an ad, so "offer", "cashback", "free",
+   "hurry" pointed to scam. I wrote 61 ads/offers and 14 scams that look like offers
+   (`data/promo_train.csv`, written from scratch, not copied from any screenshot) and trained v5 with
+   them and the 52 normal messages from `data/normal_train_extra.csv`.
+2. "pureit@aosmith.com" was read as a link to an unknown site. Email addresses are not links now.
+3. Company SMS links often carry the sender code: `0kb.in/PWALLA/...`, `gs.im/PUREIT/...`, and in the
+   first 20 `acl.cc/BLUDRT/...`, `nms.care/NTMED/...`. In the first 20 and the fix set, all 20 links
+   like this were from real companies and none of the real scams had one. Such a link is still "unknown", but it is not
+   counted as a warning sign any more. A bad link with a code is still bad (`sbi-kyc.top/SBIBNK/..`
+   is fake).
+4. Company chats (RCS) add "Unsubscribe to stop receiving messages", "Tap here to open file" and
+   Google's own "Why this looks like spam" box. The app removes them.
 
-Reading the real screenshots had about 2% wrong characters in English, 4% in Hindi and 6% in Kannada.
-Google Messages adds its own text (spam banner, "Copy" button under an OTP, link preview title); the
-app now removes that too.
+**Clean test.** The scam was caught (Likely scam: risky link pi-kyc.net and an account block threat).
+1 of 11 ads was flagged (BHIM cashback: "Hurry! ... start paying & start earning"). 3 of 6 normal
+messages were flagged as Suspicious. All three are PhonePe SMS with "Important update on your Wallet ...
+Click to know more" and links on phone.pe and phon.pe, which are not in my list. Google Messages showed
+its own spam warning on two of these PhonePe chats too. I did not change anything after this run.
+
+For plain SMS screenshots, reading had about 2% wrong characters in English, 4% in Hindi and 6% in
+Kannada. Company chats with banner images add some junk words from the images.
 
 Honest notes:
 - All messages in `data/` were written by us, based on real scam patterns from news and bank advisories.
@@ -156,10 +184,9 @@ Honest notes:
   The test set (`data/test_messages.csv`) was written later and was not used to tune anything.
 - Numbers per language are small (9-41 messages each). Hindi and Tamil had 1 false alarm each
   (a parent sending money for books).
-- The link test set and the extra link training messages were also written by us. The only real
-  messages so far are the 35 screenshots from my phone. The first 20 were used to find and fix bugs,
-  the other 15 were only used for testing. Real scams are only 5 of them, so the scam side is not
-  really tested on real data yet.
+- The link test set and the extra link / ad training messages were also written by us. The only real
+  messages are the 69 from my phone. Only 18 of them are a clean test, and only 6 of the 69 are scams,
+  so the scam side is still mostly tested on written messages.
 - Next step: add real messages from our own phones to `data/test_real.csv` and run
   `python evaluate.py --test data/test_real.csv`.
 
@@ -203,7 +230,8 @@ We ran v3 once on the test set:
 v3 catches every scam, but it flags 5 of 40 normal messages. Four of them are the same
 "parent sent Rs 3,000 for books" message in four languages, all just above 0.35.
 People stop trusting a checker that cries wolf, so v3 did not go live. v1 stayed live, and on 17 Dec
-it was replaced by **v4** (v1 data + `data/link_train.csv`), which keeps v1's numbers and fixes links.
+it was replaced by **v4** (v1 data + `data/link_train.csv`), which keeps v1's numbers and fixes links,
+and later that day by **v5** (+ ads and normal messages, see the real SMS test).
 To rebuild v3: `python train.py --extra data/adaption_clean_translated.csv --version v3 --suspicious-at 0.35`.
 
 What we learned:
@@ -222,7 +250,7 @@ What we learned:
    new labelled scam and look-alike normal messages from a plain description.
 4. **Keeping up with new scams:** users can report a new scam in the app (only with consent).
    `pipeline/adapt_reports.py` translates each report into 6 languages and invents variants of it
-   with Adaption, then we retrain (`train.py --version v4`) and the app picks up the new model.
+   with Adaption, then we retrain (`train.py --version v6` ...) and the app picks up the newest model.
 
 Scams change every month, so the model has to keep changing too. That is the whole idea behind this loop.
 
@@ -231,7 +259,7 @@ Scams change every month, so the model has to keep changing too. That is the who
 ```bash
 pip install -r requirements.txt
 cp .env.example .env              # add your ADAPTION_API_KEY (optional)
-python train.py --extra data/link_train.csv --version v4   # the live model (~10 s)
+python train.py --extra data/link_train.csv data/promo_train.csv data/normal_train_extra.csv --version v5   # the live model (~10 s)
 python evaluate.py                # results on the test set -> results/
 uvicorn app.main:app --reload     # open http://localhost:8000
 pytest -q                         # basic tests
@@ -288,7 +316,10 @@ docs/         screenshots and sample chat screenshots to try
 - The link check only reads the link. It does not open it, so a brand new scam site with a
   plain name shows as "unknown", not "fake".
 - A real bank SMS that says "pay immediately" and uses a payment link I don't know (BillDesk,
-  app links) can still be flagged, like the IndusInd one in the real SMS test.
+  app links) can still be flagged, like the IndusInd one in the real SMS test. Same for PhonePe's
+  wallet SMS and some cashback ads.
+- v5 misses a few more short written scams than v4 (95% vs 97% on the test set), because some scams
+  use the same words as ads. Next step is more real scams for training, not more written ones.
 - On the free Render plan the report file and the counter reset when the app is redeployed.
 - Next: a WhatsApp bot, reading voice notes, and more real messages for testing.
 

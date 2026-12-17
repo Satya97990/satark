@@ -38,7 +38,7 @@ DATA = ROOT / "data"
 STATS_FILE = DATA / "stats.json"
 REPORTS_FILE = DATA / "reports.jsonl"
 MAX_LEN = 2000
-APP_VERSION = "1.1"  # 1.0 = hackathon (13 Dec), 1.1 = semi-final (17 Dec)
+APP_VERSION = "1.2"  # 1.0 = hackathon (13 Dec), 1.1 = semi-final (17 Dec), 1.2 = fixes from real sms (17 Dec evening)
 
 # limits so one person (or a script) can't use up our Adaption credits.
 # normal use is one check every few seconds, so these are never hit by real users
