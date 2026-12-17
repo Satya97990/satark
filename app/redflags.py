@@ -285,7 +285,7 @@ LINK_WEIGHTS = {"fake": ("fake_link", 0.45), "risky": ("bad_link", 0.3), "unknow
 def link_flags(links):
     flags = []
     for status in ["fake", "risky", "unknown"]:
-        spans = [l["span"] for l in links if l["status"] == status]
+        spans = [l["span"] for l in links if l["status"] == status and not (status == "unknown" and l.get("code"))]
         if spans:
             fid, weight = LINK_WEIGHTS[status]
             flags.append({"id": fid, "weight": weight, "spans": spans})

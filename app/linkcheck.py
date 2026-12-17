@@ -88,6 +88,18 @@ def real_site(key):
     return next(d for d in BRANDS[key][1] if "." in d)
 
 
+# company sms links often carry the sender code (header) in the path:
+# nms.care/NTMED/..., acl.cc/BLUDRT/..., 0kb.in/PWALLA/... In all my real sms every link
+# like this was from a real company, and no scam link had it. Not a proof, so the link
+# stays "unknown", it just doesn't count as a warning sign.
+CODE_RE = re.compile(r"^[A-Z]{5,6}$")
+
+
+def sender_code(url):
+    path = re.sub(r"^(?i:https?://)", "", url).split("/")[1:]
+    return next((p for p in path if CODE_RE.match(p)), None)
+
+
 def check_link(url):
     host = host_of(url)
     low = url.lower()
@@ -148,7 +160,12 @@ def check_link(url):
         if hits:
             add("risky", "scam_words", words=", ".join(hits[:2]))
     if not out["reasons"]:
-        out["reasons"].append(["unknown", {}])
+        code = sender_code(url)
+        if code:
+            out["code"] = code
+            out["reasons"].append(["sender_code", {"code": code}])
+        else:
+            out["reasons"].append(["unknown", {}])
     return out
 
 
@@ -298,6 +315,14 @@ REASONS = {
         "kn": "ಈ ವೆಬ್‌ಸೈಟ್ ನಮಗೆ ಗೊತ್ತಿಲ್ಲ. ಕಳುಹಿಸಿದವರ ಮೇಲೆ ನಂಬಿಕೆ ಇದ್ದರೆ ಮಾತ್ರ ತೆರೆಯಿರಿ.",
         "ta": "இந்த இணையதளம் எங்களுக்குத் தெரியாது. அனுப்பியவரை நம்பினால் மட்டும் திறக்கவும்.",
         "te": "ఈ వెబ్‌సైట్ మాకు తెలియదు. పంపినవారిని నమ్మితేనే తెరవండి.",
+    },
+    "sender_code": {
+        "en": "We don't know this website, but the link has a company SMS code ({code}), like most real company SMS. Still check who sent it.",
+        "hinglish": "Ye website hum nahi jaante, par link mein company ka SMS code ({code}) hai, jaise asli company SMS mein hota hai. Phir bhi sender check karo.",
+        "hi": "हम इस वेबसाइट को नहीं जानते, पर लिंक में कंपनी का SMS कोड ({code}) है, जैसा असली कंपनी SMS में होता है। फिर भी भेजने वाले को जाँचें।",
+        "kn": "ಈ ವೆಬ್‌ಸೈಟ್ ನಮಗೆ ಗೊತ್ತಿಲ್ಲ, ಆದರೆ ಲಿಂಕ್‌ನಲ್ಲಿ ಕಂಪನಿಯ SMS ಕೋಡ್ ({code}) ಇದೆ. ಆದರೂ ಕಳುಹಿಸಿದವರನ್ನು ಪರಿಶೀಲಿಸಿ.",
+        "ta": "இந்த இணையதளம் எங்களுக்குத் தெரியாது, ஆனால் இணைப்பில் நிறுவனத்தின் SMS குறியீடு ({code}) உள்ளது. இருந்தாலும் அனுப்பியவரைச் சரிபார்க்கவும்.",
+        "te": "ఈ వెబ్‌సైట్ మాకు తెలియదు, కానీ లింక్‌లో కంపెనీ SMS కోడ్ ({code}) ఉంది. అయినా పంపినవారిని తనిఖీ చేయండి.",
     },
 }
 

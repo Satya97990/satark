@@ -85,3 +85,20 @@ def test_real_company_sms_links():
         assert status(url) == "official", url
     # the ending is not checked for scam words, the name still is
     assert status("customer-care-help.in") == "risky"
+
+
+def test_email_address_is_not_a_link():
+    # "pureit@aosmith.com" was read as a link to aosmith.com (unknown site)
+    assert check_links("please write to pureit@aosmith.com or call us") == []
+    assert [l["status"] for l in check_links("visit www.csk.gov.in")] == ["official"]
+
+
+def test_company_sms_code_in_link():
+    from app.redflags import find_flags
+    link = check_link("https://0kb.in/PWALLA/TrfF5h")
+    assert link["status"] == "unknown" and link["code"] == "PWALLA"
+    flags = find_flags("Kindly download your order invoice here:- https://0kb.in/PWALLA/TrfF5h")
+    assert "unknown_link" not in [f["id"] for f in flags]
+    # the code does not make a bad link look good
+    assert status("https://sbi-kyc.top/SBIBNK/abc") == "fake"
+    assert status("https://bit.ly/ABCDEF") == "risky"

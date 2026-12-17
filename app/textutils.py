@@ -9,7 +9,8 @@ from app.domains import host_of, is_known
 # links with http/www, or bare names like sbi-kyc.live. The ending has to be lower case,
 # so "Hi.In the morning" is not taken as a link. More endings added on 17 Dec
 # (.live .shop .click ... were missed before, and real short links like fkrt.it, youtu.be)
-URL_RE = re.compile(r"((?i:https?://\S+|www\.\S+)|\b[\w-]+(?:\.[\w-]+)*\.(?:com|in|co|net|org|xyz|top|info|online|site|apk|me|ly|gov"
+# (?<!@): "pureit@aosmith.com" is an email address, not a link to aosmith.com
+URL_RE = re.compile(r"((?i:https?://\S+|www\.\S+)|(?<!@)\b[\w-]+(?:\.[\w-]+)*\.(?:com|in|co|net|org|xyz|top|info|online|site|apk|me|ly|gov"
                     r"|live|shop|click|icu|vip|buzz|cc|link|club|rest|cfd|sbs|work|app|io|biz|store|tech|sbi|gy|it|to|be|gl|gle)\b(?:/\S*)?)")
 PHONE_RE = re.compile(r"(?:\+?91[\s-]?)?\b[6-9][0-9X]{4}[\s-]?[0-9X]{5}\b", re.I)
 TOLLFREE_RE = re.compile(r"\b1800[\s-]?[0-9X]{3}[\s-]?[0-9X]{3,4}\b", re.I)
@@ -22,11 +23,18 @@ SHORTENERS = ("bit.ly", "tinyurl", "t.me", "wa.me", "cutt.ly", "is.gd", "rb.gy")
 
 
 def link_tokens(url):
+    original = url
     url = url.lower()
     host = host_of(url)
     # real websites (amazon.in, irctc.co.in, *.gov.in ...) get their own token.
     # v1 had no normal messages with links, so it learned "any link = scam"
-    words = " officiallink " if is_known(host) and ".apk" not in url else " linktoken "
+    if is_known(host) and ".apk" not in url:
+        words = " officiallink "
+    else:
+        from app.linkcheck import check_link  # not at the top: linkcheck imports this file
+        link = check_link(original)
+        # company sms link with the sender code in it (nms.care/NTMED/...), nothing else wrong with it
+        words = " smscode " if link["status"] == "unknown" and link.get("code") else " linktoken "
     if any(s in url for s in SHORTENERS):
         words += " shortlink "
     if ".apk" in url:
