@@ -22,7 +22,7 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 | Fix | Links ending in .live, .shop, .click and similar were not seen as links at all. | They are common in new scam SMS. |
 | Fix | Per-user limits on checks (30/min) and on Adaption calls (8/min, 1,500/day for the whole app). | So nobody can use up the Adaption credits with a script. |
 | Fix | Keep-awake job now really runs (one long run every 3 hours). | GitHub skipped most of the 10-minute runs. |
-| Fix | **Ads were flagged as scams.** On real ads from my phone (Jio, Meesho, JioPC, Megashop ...) v4 flagged 7 of 13, because our training data had no ads, so "offer, cashback, free" meant scam. Added 61 ads/offers and 14 offer-style scams (`data/promo_train.csv`) and 52 normal messages: **v5**. | Most of a real inbox is ads. |
+| Fix | **Ads were flagged as scams.** On real ads from my phone (Jio, Meesho, JioPC, Megashop ...) v4 flagged 7 of 13, because our training data had no ads, so "offer, cashback, free" meant scam. Wrote 75 training messages (58 ads, 14 scams that look like offers, 3 normal; `data/promo_train.csv`) and added 52 normal messages: **v5**. | Most of a real inbox is ads. |
 | Fix | Company SMS links with the sender code in them (`0kb.in/PWALLA/...`, `gs.im/PUREIT/...`) are no longer a warning sign. Email addresses are not read as links. Text from company chats (RCS) and Google's spam box is removed from screenshots. | Found on real SMS. |
 | Tested | **69 different real SMS from my own phone (75 screenshots).** First 20: 10 of 11 normal messages flagged at first, 1 of 11 after the fixes. The other 49 were split at random: 31 to find more problems, 18 kept aside as a clean test. Clean test: the scam caught, ads flagged 1 of 11 (old version 5 of 11). | Hand-written test sets are not enough. |
 
@@ -69,7 +69,7 @@ message ──► language detection (script based, 6 languages)
 ## Results
 
 Test set: 100 messages (60 scams, 40 normal) written after the model was built, never used for tuning.
-The live model is now **v5** (v1 data + 45 messages with links + 75 ads/offers + 52 normal messages).
+The live model is now **v5** (v1 data + 45 messages with links + 75 messages that are mostly ads + 52 normal messages).
 
 | Method | Scams caught | False alarms on normal messages | F1 |
 |---|---|---|---|
@@ -157,7 +157,7 @@ messages from the same company were kept together.
 
 **What the fix set showed** (first run with v4: 3 of 18 normal and 7 of 13 ads flagged):
 1. Ads were the biggest problem. The model had never seen an ad, so "offer", "cashback", "free",
-   "hurry" pointed to scam. I wrote 61 ads/offers and 14 scams that look like offers
+   "hurry" pointed to scam. I wrote 58 ads, 14 scams that look like offers and 3 normal messages
    (`data/promo_train.csv`, written from scratch, not copied from any screenshot) and trained v5 with
    them and the 52 normal messages from `data/normal_train_extra.csv`.
 2. "pureit@aosmith.com" was read as a link to an unknown site. Email addresses are not links now.
