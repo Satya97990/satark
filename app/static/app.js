@@ -311,6 +311,10 @@ const PHONE_UI = [
   /^\W*report suspected spam|your report helps to protect|detecting spam and unwanted|^\W*report as safe\b/i,
   /this is an authentic notification from|^\W*(\w{1,2}\W+)?copy\s+\W?\d{4,8}\W*$/i, // "Copy 589958" chip under an OTP (icon read as "IJ")
   /^\W*hold on!? you are being( redirected)?\W*$|^\W*redirected\W*$/i, // link preview title, it comes on two lines
+  // rcs chats from companies (shop offers etc.) and google's own spam box
+  /unsubscribe to stop receiving messages|tap\s+her\S*\s+to\W*open\s+file|^\W*\d+(\.\d+)?\s*[km]b\W*$/i,
+  /why this looks like spam|similar messages that you received|identified as spam\.? google keeps|personal information private, safe and|^\W*secure\.\W*$/i,
+  /^\W*(\S{1,2}\s+){0,2}incoming call\W*$|^\W*send message\W*$/i, // a call came while taking the screenshot
 ];
 
 function cleanOcrText(raw) {
