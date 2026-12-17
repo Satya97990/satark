@@ -1,6 +1,7 @@
 import re
 
-from app.textutils import URL_RE, PHONE_RE
+from app.linkcheck import check_links
+from app.textutils import PHONE_RE
 
 # Simple rules that look for the classic warning signs.
 # Each rule gives a weight, and the matched words are sent to the
@@ -30,12 +31,6 @@ GET_WORDS = (r"\b(claim|receive|release|withdraw|get|unlock|disburs\w*|confirm|a
              r"|पाने|जारी|मिलेगा|तभी|ऑफर लेटर|डिलीवरी|ಡೆಲಿವರಿ|ವಿತರಣೆ|டெலிவரி|డెలివరీ|ಪಡೆ|ಬಿಡುಗಡೆ|ಸಿಗುತ್ತದೆ|ಆಫರ್|பெற|விடுவிக்க|கிடைக்கும்|ஆஃபர்|పొంద|విడుదల|ఇస్తాము|ఆఫర్")
 
 MONEY_ASK = r"\b(send|transfer|bhejo|bhej de|pay|jama)\b|भेज|ಕಳುಹಿಸ|அனுப்ப|పంపు|పంపండి"
-
-OFFICIAL_DOMAINS = (
-    "gov.in", "nic.in", "sbi.co.in", "onlinesbi.sbi", "hdfcbank.com", "icicibank.com", "axisbank.com",
-    "kotak.com", "amazon.in", "amazon.com", "flipkart.com", "irctc.co.in", "indiapost.gov.in",
-    "paytm.com", "phonepe.com", "npci.org.in", "rbi.org.in", "sebi.gov.in", "google.com",
-)
 
 RULES = [
     {
@@ -243,6 +238,22 @@ TITLES = {
         "ta": "இணைப்பு அதிகாரப்பூர்வ இணையதளம் அல்ல",
         "te": "లింక్ అధికారిక వెబ్‌సైట్‌ది కాదు",
     },
+    "fake_link": {
+        "en": "Has a fake link that copies a real company or bank",
+        "hinglish": "Nakli link hai jo asli company ya bank ki nakal karta hai",
+        "hi": "नकली लिंक है जो असली कंपनी या बैंक की नकल करता है",
+        "kn": "ನಿಜವಾದ ಕಂಪನಿ ಅಥವಾ ಬ್ಯಾಂಕ್ ಅನ್ನು ನಕಲು ಮಾಡುವ ನಕಲಿ ಲಿಂಕ್ ಇದೆ",
+        "ta": "உண்மையான நிறுவனம் அல்லது வங்கியைப் போல நடிக்கும் போலி இணைப்பு உள்ளது",
+        "te": "అసలైన కంపెనీ లేదా బ్యాంక్‌ను కాపీ చేసే నకిలీ లింక్ ఉంది",
+    },
+    "unknown_link": {
+        "en": "Has a link to a website we don't know",
+        "hinglish": "Aisi website ka link hai jise hum nahi jaante",
+        "hi": "ऐसी वेबसाइट का लिंक है जिसे हम नहीं जानते",
+        "kn": "ನಮಗೆ ಗೊತ್ತಿಲ್ಲದ ವೆಬ್‌ಸೈಟ್‌ನ ಲಿಂಕ್ ಇದೆ",
+        "ta": "எங்களுக்குத் தெரியாத இணையதளத்தின் இணைப்பு உள்ளது",
+        "te": "మాకు తెలియని వెబ్‌సైట్ లింక్ ఉంది",
+    },
     "personal_number": {
         "en": "An 'officer' or 'customer care' gives a personal mobile number",
         "hinglish": "'Officer' ya 'customer care' personal mobile number de raha hai",
@@ -258,16 +269,6 @@ def _spans(pattern, text):
     return [[m.start(), m.end()] for m in re.finditer(pattern, text, I) if m.end() > m.start()]
 
 
-def check_links(text):
-    spans = []
-    for m in URL_RE.finditer(text):
-        url = m.group(0).lower()
-        domain = re.sub(r"^https?://", "", url).split("/")[0]
-        if not any(domain == d or domain.endswith("." + d) for d in OFFICIAL_DOMAINS):
-            spans.append([m.start(), m.end()])
-    return spans
-
-
 def check_personal_number(text):
     official = r"officer|executive|customer care|manager|helpline|cyber cell|अधिकारी|ಅಧಿಕಾರಿ|அதிகாரி|అధికారి"
     if not re.search(official, text, I):
@@ -275,7 +276,24 @@ def check_personal_number(text):
     return [[m.start(), m.end()] for m in PHONE_RE.finditer(text)]
 
 
-def find_flags(text, lang="en"):
+# how much each kind of link adds to the rule score (see app/linkcheck.py).
+# before 17 Dec every link that was not in a short list got 0.3, so normal
+# Amazon / Flipkart tracking links were counted as a warning sign
+LINK_WEIGHTS = {"fake": ("fake_link", 0.45), "risky": ("bad_link", 0.3), "unknown": ("unknown_link", 0.15)}
+
+
+def link_flags(links):
+    flags = []
+    for status in ["fake", "risky", "unknown"]:
+        spans = [l["span"] for l in links if l["status"] == status]
+        if spans:
+            fid, weight = LINK_WEIGHTS[status]
+            flags.append({"id": fid, "weight": weight, "spans": spans})
+            break  # only the worst kind of link counts
+    return flags
+
+
+def find_flags(text, lang="en", links=None):
     found = []
     for rule in RULES:
         if rule.get("unless") and re.search(rule["unless"], text, I):
@@ -292,9 +310,9 @@ def find_flags(text, lang="en"):
         if spans:
             found.append({"id": rule["id"], "weight": rule["weight"], "spans": spans})
 
-    link_spans = check_links(text)
-    if link_spans:
-        found.append({"id": "bad_link", "weight": 0.3, "spans": link_spans})
+    if links is None:
+        links = check_links(text)
+    found += link_flags(links)
     num_spans = check_personal_number(text)
     if num_spans:
         found.append({"id": "personal_number", "weight": 0.25, "spans": num_spans})

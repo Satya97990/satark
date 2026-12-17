@@ -1,10 +1,16 @@
 import re
 
+from app.domains import host_of, is_known
+
 # Text cleaning shared by train.py and the server.
 # Numbers, links and phone numbers change in every scam message, so we replace
 # them with fixed tokens. Otherwise the model just memorises the numbers.
 
-URL_RE = re.compile(r"(https?://\S+|www\.\S+|\b[\w-]+(?:\.[\w-]+)*\.(?:com|in|co|net|org|xyz|top|info|online|site|apk|me|ly|gov)\b(?:/\S*)?)", re.I)
+# links with http/www, or bare names like sbi-kyc.live. The ending has to be lower case,
+# so "Hi.In the morning" is not taken as a link. More endings added on 17 Dec
+# (.live .shop .click ... were missed before, and real short links like fkrt.it, youtu.be)
+URL_RE = re.compile(r"((?i:https?://\S+|www\.\S+)|\b[\w-]+(?:\.[\w-]+)*\.(?:com|in|co|net|org|xyz|top|info|online|site|apk|me|ly|gov"
+                    r"|live|shop|click|icu|vip|buzz|cc|link|club|rest|cfd|sbs|work|app|io|biz|store|tech|sbi|gy|it|to|be|gl|gle)\b(?:/\S*)?)")
 PHONE_RE = re.compile(r"(?:\+?91[\s-]?)?\b[6-9][0-9X]{4}[\s-]?[0-9X]{5}\b", re.I)
 TOLLFREE_RE = re.compile(r"\b1800[\s-]?[0-9X]{3}[\s-]?[0-9X]{3,4}\b", re.I)
 MASKED_AC_RE = re.compile(r"\bX{2,}\d{3,4}\b", re.I)
@@ -17,14 +23,16 @@ SHORTENERS = ("bit.ly", "tinyurl", "t.me", "wa.me", "cutt.ly", "is.gd", "rb.gy")
 
 def link_tokens(url):
     url = url.lower()
-    words = " linktoken "
+    host = host_of(url)
+    # real websites (amazon.in, irctc.co.in, *.gov.in ...) get their own token.
+    # v1 had no normal messages with links, so it learned "any link = scam"
+    words = " officiallink " if is_known(host) and ".apk" not in url else " linktoken "
     if any(s in url for s in SHORTENERS):
         words += " shortlink "
     if ".apk" in url:
         words += " apkfile "
     # keep the domain words, they matter (sbi-kyc-update vs amazon)
-    domain = re.sub(r"^https?://", "", url).split("/")[0]
-    words += " " + re.sub(r"[.\-_]", " ", domain) + " "
+    words += " " + re.sub(r"[.\-_]", " ", host) + " "
     return words
 
 

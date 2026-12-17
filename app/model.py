@@ -5,6 +5,7 @@ from pathlib import Path
 
 import joblib
 
+from app.linkcheck import check_links
 from app.redflags import find_flags, rule_score
 from app.textutils import detect_lang
 
@@ -46,7 +47,8 @@ class Satark:
         lang = lang or detect_lang(text)
 
         p_model = float(self.scam_model.predict_proba([text])[0][1])
-        flags = find_flags(text, lang)
+        links = check_links(text)
+        flags = find_flags(text, lang, links)
         p_rules = rule_score(flags)
         score = MODEL_WEIGHT * p_model + (1 - MODEL_WEIGHT) * p_rules
 
@@ -73,6 +75,7 @@ class Satark:
             "scam_type": scam_type,
             "type_confidence": round(type_conf, 3),
             "flags": flags,
+            "links": links,
             "lang": lang,
             "model_version": self.version,
         }
