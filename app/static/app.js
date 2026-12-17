@@ -297,9 +297,23 @@ async function getOcrWorker(langs) {
 
 // screenshots have extra text around the message: time, battery, "Type a message",
 // ticks, the contact name... keep the lines that look like real sentences.
+// The phone's own text has to go too. In my real SMS screenshots "Sender can't accept
+// replies" was read as "accept a request" and almost every normal message got flagged.
+const PHONE_UI = [
+  /sender can.?t accept replies|contact them directly|learn more$/i,
+  /tap to load preview|results? found|rcs for business|^unread\b|^sending with\b/i,
+  /\b(jio|airtel|vi|bsnl)\s*\W?\s*(text|rcs) ?message/i,
+  /^\W*(airtel|jio|vi|bsnl)\W*$/i,
+  /^\W*((mon|tues|wednes|thurs|fri|satur|sun)day|yesterday|today)\b[\s,]*(\d{1,2}\s+[a-z]{3,9}\.?)?[\s\d,]*\W*(\d{1,2}[:.]\d{2})?\s*$/i,
+  /^\W*\d{1,2}:\d{2}\b.{0,12}$/, // status bar "17:32 5G 69"
+  /\b[A-Z]{2}-[A-Z0-9]{5,6}(-[SPTG])?\b/, // sender id line like VM-NETMED-S
+  /^\W*[A-Z]{6,9}\W*$/, // older sender ids like JXTATANU
+];
+
 function cleanOcrText(raw) {
   const junk = /^(today|yesterday|message|forwarded|text message|sms|online|typing\.*)$|^type a message/i;
   return raw.split("\n")
+    .filter((line) => !PHONE_UI.some((re) => re.test(line.trim())))
     .map((line) => line
       .replace(/\s+\d{1,2}[:.]\d{2}\s*(am|pm)?\s*[✓✔vV/]*\s*$/i, "") // time at the end of a bubble
       .replace(/[|©®]/g, " ")
