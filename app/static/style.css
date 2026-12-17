@@ -128,6 +128,48 @@ textarea {
 
 textarea:focus { border-color: var(--ink); outline: none; }
 
+/* screenshot + voice row */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--slip);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+.tool:hover { border-color: var(--ink-2); }
+.tool svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.tool.on { color: #fff; background: var(--scam); border-color: var(--scam); }
+
+.in-lang {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.in-lang select { padding: 4px 8px; font-size: 0.9rem; }
+
+.tool-status { min-height: 1.2em; margin: 6px 0 0; font-size: 0.92rem; color: var(--ink-2); }
+.tool-status.error { color: var(--scam); }
+
 .examples {
   display: flex;
   flex-wrap: wrap;
@@ -274,6 +316,39 @@ textarea:focus { border-color: var(--ink); outline: none; }
   background: var(--scam);
   transform: translateY(-1px);
 }
+
+/* link check */
+.links { list-style: none; padding: 0; margin: 0; }
+
+.link {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--slip);
+  border: 1.5px solid var(--line);
+  border-left-width: 5px;
+  border-radius: 8px;
+}
+
+.link code { font-size: 0.92rem; word-break: break-all; }
+.link p { margin: 4px 0 0; font-size: 0.95rem; color: var(--ink-2); }
+
+.link .badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-right: 4px;
+}
+
+.link.fake { border-left-color: var(--scam); }
+.link.fake .badge { color: #fff; background: var(--scam); }
+.link.risky { border-left-color: var(--warn); }
+.link.risky .badge { color: var(--warn); background: var(--warn-wash); }
+.link.unknown { border-left-color: var(--line); }
+.link.unknown .badge { color: var(--ink-2); background: var(--paper); }
+.link.official { border-left-color: var(--safe); }
+.link.official .badge { color: var(--safe); background: var(--safe-wash); }
 
 .tip {
   margin: 20px 0 0;

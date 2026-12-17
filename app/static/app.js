@@ -12,12 +12,18 @@ const EXAMPLES = {
 
 // headings in the result, in the language of the message
 const LABELS = {
-  en: { flags: "Warning signs we found", steps: "What to do now", share: "Share this result", report: "Report this message", type: "Type" },
-  hinglish: { flags: "Ye khatre ke nishaan mile", steps: "Ab kya karein", share: "Result share karein", report: "Is message ko report karein", type: "Type" },
-  hi: { flags: "हमें ये खतरे के संकेत मिले", steps: "अब क्या करें", share: "नतीजा शेयर करें", report: "इस संदेश की रिपोर्ट करें", type: "प्रकार" },
-  kn: { flags: "ನಾವು ಕಂಡ ಎಚ್ಚರಿಕೆ ಸೂಚನೆಗಳು", steps: "ಈಗ ಏನು ಮಾಡಬೇಕು", share: "ಫಲಿತಾಂಶ ಹಂಚಿಕೊಳ್ಳಿ", report: "ಈ ಸಂದೇಶವನ್ನು ವರದಿ ಮಾಡಿ", type: "ಪ್ರಕಾರ" },
-  ta: { flags: "நாங்கள் கண்ட எச்சரிக்கை அறிகுறிகள்", steps: "இப்போது என்ன செய்ய வேண்டும்", share: "முடிவைப் பகிரவும்", report: "இந்த செய்தியைப் புகாரளிக்கவும்", type: "வகை" },
-  te: { flags: "మేము గుర్తించిన హెచ్చరిక సంకేతాలు", steps: "ఇప్పుడు ఏమి చేయాలి", share: "ఫలితాన్ని షేర్ చేయండి", report: "ఈ సందేశాన్ని రిపోర్ట్ చేయండి", type: "రకం" },
+  en: { flags: "Warning signs we found", steps: "What to do now", share: "Share this result", report: "Report this message", type: "Type",
+        links: "Link check", listen: "Listen", stop: "Stop" },
+  hinglish: { flags: "Ye khatre ke nishaan mile", steps: "Ab kya karein", share: "Result share karein", report: "Is message ko report karein", type: "Type",
+              links: "Link check", listen: "Sunein", stop: "Band karein" },
+  hi: { flags: "हमें ये खतरे के संकेत मिले", steps: "अब क्या करें", share: "नतीजा शेयर करें", report: "इस संदेश की रिपोर्ट करें", type: "प्रकार",
+        links: "लिंक की जाँच", listen: "सुनें", stop: "रोकें" },
+  kn: { flags: "ನಾವು ಕಂಡ ಎಚ್ಚರಿಕೆ ಸೂಚನೆಗಳು", steps: "ಈಗ ಏನು ಮಾಡಬೇಕು", share: "ಫಲಿತಾಂಶ ಹಂಚಿಕೊಳ್ಳಿ", report: "ಈ ಸಂದೇಶವನ್ನು ವರದಿ ಮಾಡಿ", type: "ಪ್ರಕಾರ",
+        links: "ಲಿಂಕ್ ಪರಿಶೀಲನೆ", listen: "ಕೇಳಿ", stop: "ನಿಲ್ಲಿಸಿ" },
+  ta: { flags: "நாங்கள் கண்ட எச்சரிக்கை அறிகுறிகள்", steps: "இப்போது என்ன செய்ய வேண்டும்", share: "முடிவைப் பகிரவும்", report: "இந்த செய்தியைப் புகாரளிக்கவும்", type: "வகை",
+        links: "இணைப்பு சோதனை", listen: "கேளுங்கள்", stop: "நிறுத்து" },
+  te: { flags: "మేము గుర్తించిన హెచ్చరిక సంకేతాలు", steps: "ఇప్పుడు ఏమి చేయాలి", share: "ఫలితాన్ని షేర్ చేయండి", report: "ఈ సందేశాన్ని రిపోర్ట్ చేయండి", type: "రకం",
+        links: "లింక్ తనిఖీ", listen: "వినండి", stop: "ఆపండి" },
 };
 
 let lastText = "";
@@ -70,6 +76,7 @@ async function checkMessage(text) {
   $("form-error").textContent = "";
   btn.disabled = true;
   btn.textContent = "Checking...";
+  stopSpeaking();
 
   try {
     const res = await fetch("/api/check", {
@@ -77,6 +84,10 @@ async function checkMessage(text) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: text, lang: $("lang").value }),
     });
+    if (res.status === 429) {
+      $("form-error").textContent = "Too many checks in a minute. Please wait a little and try again.";
+      return;
+    }
     if (!res.ok) throw new Error("server said " + res.status);
     const data = await res.json();
     lastText = text;
@@ -112,8 +123,11 @@ function showResult(text, data) {
   labels = LABELS[data.lang] || LABELS.en;
   $("flags-title").textContent = labels.flags;
   $("steps-title").textContent = labels.steps;
+  $("links-title").textContent = labels.links;
   $("share-btn").textContent = labels.share;
   $("report-open").textContent = labels.report;
+  $("listen-btn").textContent = labels.listen;
+  $("listen-btn").hidden = !("speechSynthesis" in window);
 
   $("summary").textContent = data.summary;
   // the rule based summary already says the type, don't repeat it
@@ -129,6 +143,29 @@ function showResult(text, data) {
     flags.appendChild(li);
   });
   $("flags-box").hidden = data.flags.length === 0;
+
+  // link check: every link with fake / risky / unknown / real, and why
+  const links = $("links");
+  links.innerHTML = "";
+  (data.links || []).forEach((l) => {
+    const li = document.createElement("li");
+    li.className = "link " + l.status;
+    const top = document.createElement("div");
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = l.label;
+    const host = document.createElement("code");
+    host.textContent = l.host;
+    top.append(badge, " ", host);
+    li.appendChild(top);
+    l.reasons.forEach((r) => {
+      const p = document.createElement("p");
+      p.textContent = r;
+      li.appendChild(p);
+    });
+    links.appendChild(li);
+  });
+  $("links-box").hidden = !data.links || data.links.length === 0;
 
   const tip = $("tip");
   tip.textContent = data.tip || "";
@@ -217,6 +254,164 @@ async function shareResult() {
   }
 }
 
+// ---------- screenshot (read on the phone with tesseract.js) ----------
+// The image never leaves the phone. tesseract.js reads the text in the browser
+// and we send only the text, same as pasting it. The OCR files (~5-8 MB) load
+// from a CDN the first time and then stay cached.
+
+const TESSERACT_JS = "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js";
+const OCR_LANGS = { en: ["eng", "hin"], hi: ["hin", "eng"], kn: ["kan", "eng"], ta: ["tam", "eng"], te: ["tel", "eng"] };
+let ocrWorker = null;
+let ocrWorkerLangs = "";
+let ocrBusy = false;
+
+function toolStatus(msg, isError) {
+  const el = $("tool-status");
+  el.textContent = msg || "";
+  el.classList.toggle("error", !!isError);
+}
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("could not load " + src));
+    document.head.appendChild(s);
+  });
+}
+
+async function getOcrWorker(langs) {
+  if (!window.Tesseract) await loadScript(TESSERACT_JS);
+  if (ocrWorker && ocrWorkerLangs === langs.join("+")) return ocrWorker;
+  if (ocrWorker) await ocrWorker.terminate();
+  ocrWorker = await Tesseract.createWorker(langs, 1, {
+    logger: (m) => {
+      if (m.status === "recognizing text") toolStatus("Reading the screenshot... " + Math.round(m.progress * 100) + "%");
+      else if (m.status && m.status.startsWith("loading")) toolStatus("Getting the reader ready (only slow the first time)...");
+    },
+  });
+  ocrWorkerLangs = langs.join("+");
+  return ocrWorker;
+}
+
+// screenshots have extra text around the message: time, battery, "Type a message",
+// ticks, the contact name... keep the lines that look like real sentences.
+function cleanOcrText(raw) {
+  const junk = /^(today|yesterday|message|forwarded|text message|sms|online|typing\.*)$|^type a message/i;
+  return raw.split("\n")
+    .map((line) => line
+      .replace(/\s+\d{1,2}[:.]\d{2}\s*(am|pm)?\s*[✓✔vV/]*\s*$/i, "") // time at the end of a bubble
+      .replace(/[|©®]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim())
+    .filter((line) => !junk.test(line) && !/^[\d\s:.%]+(am|pm)?$/i.test(line))
+    .filter((line) => !/contact info|last seen/i.test(line) && !/^\+?[\dxX\s-]{8,}$/.test(line)) // chat header
+    .filter((line) => (line.replace(/[xX]/g, "").match(/\p{L}/gu) || []).length >= 3) // "+91 98XXX X1234" is not a sentence
+    .join("\n");
+}
+
+async function readScreenshot(image) {
+  if (ocrBusy) return;
+  ocrBusy = true;
+  $("form-error").textContent = "";
+  toolStatus("Reading the screenshot...");
+  try {
+    const worker = await getOcrWorker(OCR_LANGS[$("in-lang").value] || OCR_LANGS.en);
+    const { data } = await worker.recognize(image);
+    const text = cleanOcrText(data.text || "");
+    if (text.length < 10) {
+      toolStatus("Could not read any message in this image. Try a clearer screenshot, or pick the right language.", true);
+      return;
+    }
+    $("msg").value = text;
+    // tesseract's telugu model is weak (our test: about 60% of letters wrong)
+    toolStatus($("in-lang").value === "te"
+      ? "Telugu screenshots are not read well yet. Please check the text above, or paste the message instead."
+      : "Text read from the screenshot. You can fix any wrong word above and check again.", $("in-lang").value === "te");
+    await checkMessage(text);
+  } catch (err) {
+    console.log(err);
+    toolStatus("Could not read the screenshot. Check your internet and try again.", true);
+  } finally {
+    ocrBusy = false;
+  }
+}
+
+// ---------- voice ----------
+// Speak: the browser turns speech into text (Chrome on Android and desktop).
+// Listen: reads the result aloud with the phone's own voices.
+
+const SPEECH_IN = { en: "en-IN", hi: "hi-IN", kn: "kn-IN", ta: "ta-IN", te: "te-IN" };
+const SPEECH_OUT = { en: "en-IN", hinglish: "en-IN", hi: "hi-IN", kn: "kn-IN", ta: "ta-IN", te: "te-IN" };
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognizer = null;
+
+function toggleMic() {
+  if (recognizer) {
+    recognizer.stop();
+    return;
+  }
+  recognizer = new Recognition();
+  recognizer.lang = SPEECH_IN[$("in-lang").value] || "en-IN";
+  recognizer.interimResults = true;
+  const before = $("msg").value.trim();
+  let heard = "";
+
+  recognizer.onresult = (e) => {
+    let interim = "";
+    heard = "";
+    for (let i = 0; i < e.results.length; i++) {
+      if (e.results[i].isFinal) heard += e.results[i][0].transcript + " ";
+      else interim += e.results[i][0].transcript;
+    }
+    $("msg").value = (before ? before + " " : "") + heard + interim;
+  };
+  recognizer.onerror = (e) => {
+    const msg = e.error === "not-allowed" ? "Allow the microphone to use voice." : "Could not hear clearly, please try again.";
+    toolStatus(msg, true);
+  };
+  recognizer.onend = () => {
+    recognizer = null;
+    $("mic-btn").classList.remove("on");
+    $("mic-label").textContent = "Speak";
+    const text = $("msg").value.trim();
+    if (heard.trim() && text.length >= 10) {
+      toolStatus("");
+      checkMessage(text);
+    }
+  };
+  recognizer.start();
+  $("mic-btn").classList.add("on");
+  $("mic-label").textContent = "Stop";
+  toolStatus("Listening... say what the message or the caller said.");
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  $("listen-btn").textContent = labels.listen;
+}
+
+function listenResult() {
+  if (!lastResult) return;
+  if (speechSynthesis.speaking) {
+    stopSpeaking();
+    return;
+  }
+  const d = lastResult;
+  const parts = [d.verdict_text, d.summary, d.tip];
+  if (d.steps.length) parts.push(d.steps[0].text);
+  const say = new SpeechSynthesisUtterance(parts.filter(Boolean).join(". "));
+  say.lang = SPEECH_OUT[d.lang] || "en-IN";
+  const voice = speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(say.lang.slice(0, 2)));
+  if (voice) say.voice = voice;
+  else toolStatus("This phone has no voice for this language, so it may sound wrong.", true);
+  say.rate = 0.9; // a little slower, easier for elders
+  say.onend = () => ($("listen-btn").textContent = labels.listen);
+  speechSynthesis.speak(say);
+  $("listen-btn").textContent = labels.stop;
+}
+
 // ---------- stats ----------
 
 async function loadStats() {
@@ -242,11 +437,45 @@ $("check-form").addEventListener("submit", (e) => {
   checkMessage(text);
 });
 
-document.querySelectorAll(".chip").forEach((chip) => {
+document.querySelectorAll(".chip[data-example]").forEach((chip) => {
   chip.addEventListener("click", () => {
     $("msg").value = EXAMPLES[chip.dataset.example];
     checkMessage($("msg").value);
   });
+});
+
+$("shot-input").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (file) readScreenshot(file);
+  e.target.value = ""; // so the same file can be picked again
+});
+
+// on a laptop you can also paste a screenshot (Ctrl+V) straight into the page
+document.addEventListener("paste", (e) => {
+  const item = [...(e.clipboardData ? e.clipboardData.items : [])].find((i) => i.type.startsWith("image/"));
+  if (item) {
+    e.preventDefault();
+    readScreenshot(item.getAsFile());
+  }
+});
+
+$("sample-shot").addEventListener("click", async () => {
+  $("in-lang").value = "en";
+  const res = await fetch("/static/samples/fake_challan.png");
+  readScreenshot(await res.blob());
+});
+
+if (Recognition) {
+  $("mic-btn").hidden = false;
+  $("mic-btn").addEventListener("click", toggleMic);
+}
+$("listen-btn").addEventListener("click", listenResult);
+
+// if someone picks a reply language, use it for screenshots and voice too
+$("lang").addEventListener("change", () => {
+  const l = $("lang").value;
+  if (SPEECH_IN[l]) $("in-lang").value = l;
+  if (l === "hinglish") $("in-lang").value = "en";
 });
 
 $("report-open").addEventListener("click", () => {

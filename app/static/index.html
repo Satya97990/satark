@@ -36,12 +36,34 @@
 
     <section class="ask">
       <h1>Sach ya scam?</h1>
-      <p class="lead">Paste a message you are not sure about, or write what the caller said. Satark checks it in about a second.</p>
+      <p class="lead">Paste a message you are not sure about, upload a screenshot, or say what the caller said. Satark checks it in about a second.</p>
 
       <form id="check-form">
         <label for="msg" class="visually-hidden">Message to check</label>
         <textarea id="msg" rows="6" maxlength="2000"
           placeholder="Paste the SMS or WhatsApp message here..."></textarea>
+        <div class="tools">
+          <label class="tool" for="shot-input">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>
+            Check a screenshot
+          </label>
+          <input id="shot-input" type="file" accept="image/*" hidden>
+          <button id="mic-btn" class="tool" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+            <span id="mic-label">Speak</span>
+          </button>
+          <label class="in-lang">
+            <span>Language</span>
+            <select id="in-lang" aria-label="Language of the screenshot or voice">
+              <option value="en">English / Hinglish</option>
+              <option value="hi">हिंदी</option>
+              <option value="kn">ಕನ್ನಡ</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+            </select>
+          </label>
+        </div>
+        <p id="tool-status" class="tool-status" role="status"></p>
         <div class="examples">
           <span>Try one:</span>
           <button type="button" class="chip" data-example="arrest">Digital arrest (Hindi)</button>
@@ -49,6 +71,7 @@
           <button type="button" class="chip" data-example="power">Power cut (Kannada)</button>
           <button type="button" class="chip" data-example="job">Part-time job</button>
           <button type="button" class="chip" data-example="upi">UPI refund (Hinglish)</button>
+          <button type="button" class="chip" id="sample-shot">Sample screenshot</button>
         </div>
         <button id="check-btn" class="btn-main" type="submit">Check this message</button>
         <p id="form-error" class="form-error" role="alert"></p>
@@ -70,6 +93,11 @@
           <ul id="flags" class="flags"></ul>
         </div>
 
+        <div id="links-box" hidden>
+          <h2 id="links-title">Link check</h2>
+          <ul id="links" class="links"></ul>
+        </div>
+
         <p id="tip" class="tip"></p>
 
         <div id="steps-box">
@@ -78,6 +106,7 @@
         </div>
 
         <div class="after">
+          <button id="listen-btn" class="btn-quiet" type="button" hidden>Listen</button>
           <button id="share-btn" class="btn-quiet" type="button">Share this result</button>
           <button id="report-open" class="btn-quiet" type="button">Report this message</button>
         </div>
@@ -113,6 +142,7 @@
     <footer class="foot">
       <p id="counter"></p>
       <p>Satark is a student project and can be wrong. When in doubt, don't pay, and call 1930.</p>
+      <p class="muted">Screenshots are read on your phone, the image is never uploaded. Voice typing uses your browser's speech service.</p>
       <p id="model-line" class="muted"></p>
     </footer>
   </main>
