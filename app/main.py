@@ -2,9 +2,10 @@ import json
 import os
 import threading
 import time
+from collections import defaultdict, deque
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -29,6 +30,7 @@ load_env_file()
 
 from app.advice import LANGS, build_advice  # noqa: E402
 from app.explainer import explain, llm_enabled  # noqa: E402
+from app.linkcheck import describe  # noqa: E402
 from app.model import Satark  # noqa: E402
 from app.textutils import detect_lang  # noqa: E402
 STATIC = Path(__file__).resolve().parent / "static"
@@ -36,6 +38,13 @@ DATA = ROOT / "data"
 STATS_FILE = DATA / "stats.json"
 REPORTS_FILE = DATA / "reports.jsonl"
 MAX_LEN = 2000
+APP_VERSION = "1.1"  # 1.0 = hackathon (13 Dec), 1.1 = semi-final (17 Dec)
+
+# limits so one person (or a script) can't use up our Adaption credits.
+# normal use is one check every few seconds, so these are never hit by real users
+CHECKS_PER_MIN = int(os.environ.get("CHECKS_PER_MIN", "30"))
+AI_PER_MIN = int(os.environ.get("AI_PER_MIN", "8"))
+AI_PER_DAY = int(os.environ.get("AI_PER_DAY", "1500"))  # whole app, all users together
 
 app = FastAPI(title="Satark - Sach ya scam?")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -53,6 +62,43 @@ def load_stats():
 
 
 stats = load_stats()
+
+hits = defaultdict(deque)  # (what, ip) -> times of recent requests
+ai_day = {"day": "", "count": 0}
+
+
+def allowed(key, limit, window=60):
+    now = time.time()
+    with lock:
+        q = hits[key]
+        while q and q[0] < now - window:
+            q.popleft()
+        if len(q) >= limit:
+            return False
+        q.append(now)
+        if len(hits) > 5000:  # don't let the dict grow forever
+            for k in [k for k, v in hits.items() if not v]:
+                del hits[k]
+        return True
+
+
+def ai_budget_left():
+    today = time.strftime("%Y-%m-%d")
+    with lock:
+        if ai_day["day"] != today:
+            ai_day["day"], ai_day["count"] = today, 0
+        if ai_day["count"] >= AI_PER_DAY:
+            return False
+        ai_day["count"] += 1
+        return True
+
+
+def client_ip(request):
+    # Render sits behind a proxy, the real address is the first one in x-forwarded-for
+    fwd = request.headers.get("x-forwarded-for", "")
+    if fwd:
+        return fwd.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
 
 
 def bump(**kw):
@@ -98,14 +144,17 @@ def share_target(text: str = "", title: str = "", url: str = ""):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "model": model.version, "llm": llm_enabled()}
+    return {"ok": True, "app": APP_VERSION, "model": model.version, "llm": llm_enabled()}
 
 
 @app.post("/api/check")
-def check(body: CheckIn):
+def check(body: CheckIn, request: Request):
     text = body.text.strip()
     if not text:
         raise HTTPException(400, "empty message")
+    ip = client_ip(request)
+    if not allowed(("check", ip), CHECKS_PER_MIN):
+        raise HTTPException(429, "too many checks, please wait a minute")
     text = text[:MAX_LEN]
     t0 = time.time()
 
@@ -115,12 +164,14 @@ def check(body: CheckIn):
 
     explained_by = "rules"
     summary = advice["summary"]
-    llm = explain(text, result["verdict"], result["scam_type"], lang)
     extra_spans = []
-    if llm:
-        summary = llm["summary"]
-        extra_spans = llm["spans"]
-        explained_by = "adaption"
+    # the AI explanation is only for risky messages, and only within the limits
+    if result["verdict"] != "safe" and allowed(("ai", ip), AI_PER_MIN) and ai_budget_left():
+        llm = explain(text, result["verdict"], result["scam_type"], lang)
+        if llm:
+            summary = llm["summary"]
+            extra_spans = llm["spans"]
+            explained_by = "adaption"
 
     bump(checked=1, flagged=int(result["verdict"] != "safe"))
 
@@ -134,6 +185,7 @@ def check(body: CheckIn):
         "tip": advice["tip"],
         "steps": advice["steps"],
         "flags": [{"id": f["id"], "title": f["title"], "spans": f["spans"]} for f in result["flags"]],
+        "links": [describe(link, lang) for link in result["links"]],
         "ai_spans": extra_spans,
         "lang": lang,
         "explained_by": explained_by,
@@ -143,9 +195,11 @@ def check(body: CheckIn):
 
 
 @app.post("/api/report")
-def report(body: ReportIn):
+def report(body: ReportIn, request: Request):
     if not body.consent:
         raise HTTPException(400, "consent needed to save the message")
+    if not allowed(("report", client_ip(request)), 5):
+        raise HTTPException(429, "too many reports, please wait a minute")
     text = body.text.strip()[:MAX_LEN]
     if len(text) < 10:
         raise HTTPException(400, "message too short")
