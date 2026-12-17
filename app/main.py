@@ -49,6 +49,16 @@ AI_PER_DAY = int(os.environ.get("AI_PER_DAY", "1500"))  # whole app, all users t
 app = FastAPI(title="Satark - Sach ya scam?")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
+
+@app.middleware("http")
+async def always_check_for_new_files(request, call_next):
+    # without this, browsers kept the old style.css for hours after a deploy
+    # (lab PC showed a giant black camera icon with the new page)
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
 model = Satark()  # loads the newest model/satark_vN.joblib (or MODEL_VERSION from env)
 
 lock = threading.Lock()
