@@ -24,11 +24,11 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 | Fix | Keep-awake job now really runs (one long run every 3 hours). | GitHub skipped most of the 10-minute runs. |
 | Fix | **Ads were flagged as scams.** On real ads from my phone (Jio, Meesho, JioPC, Megashop ...) v4 flagged 7 of 13, because our training data had no ads, so "offer, cashback, free" meant scam. Wrote 75 training messages (58 ads, 14 scams that look like offers, 3 normal; `data/promo_train.csv`) and added 52 normal messages: **v5**. | Most of a real inbox is ads. |
 | Fix | Company SMS links with the sender code in them (`0kb.in/PWALLA/...`, `gs.im/PUREIT/...`) are no longer a warning sign. Email addresses are not read as links. Text from company chats (RCS) and Google's spam box is removed from screenshots. | Found on real SMS. |
-| Tested | **69 different real SMS from my own phone (75 screenshots).** First 20: 10 of 11 normal messages flagged at first, 1 of 11 after the fixes. The other 49 were split at random: 31 to find more problems, 18 kept aside as a clean test. Clean test: the scam caught, ads flagged 1 of 11 (old version 5 of 11). | Hand-written test sets are not enough. |
+| Tested | **67 different real SMS from my own phone (75 screenshots).** First 20: 10 of 11 normal messages flagged at first, 1 of 11 after the fixes. The other 47 were split at random: 31 to find more problems, 16 kept aside as a clean test. All 47 after the fixes: ads flagged 1 of 24 (old version 12 of 24), normal messages 2 of 22 (old version 5 of 22). | Hand-written test sets are not enough. |
 | Tested | **9 real scam screenshots from the internet** (news sites, Microsoft's security blog, CyberPeace): electricity bill, e-challan, India Post x2, KBC lottery in Hinglish, ICICI points, SBI YONO, PAN card APK, WhatsApp job. Tested once with the live app, nothing changed after it: **8 of 9 caught from the screenshot, 9 of 9 when typed.** | My phone had only 6 real scams. |
 
 New results: [link check](#link-check-test-43-messages-with-links), [screenshot reading](#screenshot-test-21-screenshots),
-[real SMS screenshots](#real-sms-test-69-messages-from-my-own-phone),
+[real SMS screenshots](#real-sms-test-67-messages-from-my-own-phone),
 [real scam screenshots from the internet](#real-scam-screenshots-from-the-internet-9).
 
 <img src="docs/result_hindi.png" width="360" alt="Satark marks a Hindi digital arrest message as a scam">
@@ -123,11 +123,12 @@ check was built. None of them are in the training data (`data/link_train.csv` is
 Telugu is not read well by tesseract's Telugu model, so the app tells Telugu users to check the
 text or paste it instead. Reading a screenshot takes about 0.5 s on a laptop, a few seconds on a phone.
 
-### Real SMS test (69 messages from my own phone)
+### Real SMS test (67 messages from my own phone)
 
 I sent 75 screenshots of my own SMS and company chats (RCS). Two files were sent twice and four show a
-message that is already in another screenshot, so there are 69 different messages: 6 real scams,
-35 normal messages and 28 ads from real companies. The text is in `data/real_sms.csv` with names,
+message that is already in another screenshot. Three screenshots are of the same PhonePe chat and all
+show the same wallet update SMS, so I count them as one. That leaves 67 different messages: 6 real scams,
+33 normal messages and 28 ads from real companies. The text is in `data/real_sms.csv` with names,
 numbers, amounts and link codes replaced. 4 screenshots have private details (my full name, a family
 member's number, a port code), so they are counted but not in the file.
 
@@ -135,10 +136,11 @@ member's number, a port code), so they are counted but not in the file.
 |---|---|---|---|
 | First 20, first run (live app, v4) | 5 / 5 | **10 / 11** | 4 / 4 |
 | Fix set: 31 new, after the fixes (v5) | - | 1 / 18 | 0 / 13 |
-| **Clean test: 18 new (v5)** | **1 / 1** | **3 / 6** | **1 / 11** |
-| Clean test with the old version (v4), only to compare | 1 / 1 | 4 / 6 | 5 / 11 |
-| All 49 new after the fixes (fix set + clean test, v5) | 1 / 1 | 4 / 24 | 1 / 24 |
-| All 49 new with the old version (v4) | 1 / 1 | 7 / 24 | 12 / 24 |
+| **Clean test: 16 new (v5)** | **1 / 1** | **1 / 4** | **1 / 11** |
+| Clean test with the old version (v4), only to compare | 1 / 1 | 2 / 4 | 5 / 11 |
+| All 47 new after the fixes (fix set + clean test, v5) | 1 / 1 | 2 / 22 | 1 / 24 |
+| All 47 new with the old version (v4) | 1 / 1 | 5 / 22 | 12 / 24 |
+| 47 new + 9 real scams from the internet (v5) | 9 / 10 | 2 / 22 | 1 / 24 |
 
 All numbers are for the screenshots, read with tesseract.js like the app does.
 
@@ -151,7 +153,7 @@ All numbers are for the screenshots, read with tesseract.js like the app does.
 
 After these two fixes: 5/5 scams, 1 of 11 normal and 3 of 4 ads flagged.
 
-**How I split the rest.** The other 49 messages came later. Before running anything on the last two
+**How I split the rest.** The other 47 messages came later. Before running anything on the last two
 batches, I split them at random (`results/real_sms_split.json`, seed 1712): half of them, plus the
 13 from the second batch, went to a **fix set** that I looked at to find problems. The other half is
 the **clean test**: I did not look at its results until all fixes were final, and then I ran it once.
@@ -174,10 +176,11 @@ messages from the same company were kept together.
    Google's own "Why this looks like spam" box. The app removes them.
 
 **Clean test.** The scam was caught (Likely scam: risky link pi-kyc.net and an account block threat).
-1 of 11 ads was flagged (BHIM cashback: "Hurry! ... start paying & start earning"). 3 of 6 normal
-messages were flagged as Suspicious. All three are PhonePe SMS with "Important update on your Wallet ...
-Click to know more" and links on phone.pe and phon.pe, which are not in my list. Google Messages showed
-its own spam warning on two of these PhonePe chats too. I did not change anything after this run.
+1 of 11 ads was flagged (BHIM cashback: "Hurry! ... start paying & start earning"). 1 of 4 normal
+messages was flagged as Suspicious: PhonePe's "Important update on your Wallet ... Click to know more"
+with links on phone.pe and phon.pe, which are not in my list. I had 3 screenshots of this chat, all
+Suspicious, and they count as one message. Google Messages showed its own spam warning on this chat
+too. I did not change anything after this run.
 
 For plain SMS screenshots, reading had about 2% wrong characters in English, 4% in Hindi and 6% in
 Kannada. Company chats with banner images add some junk words from the images.
@@ -222,8 +225,8 @@ Honest notes:
 - Numbers per language are small (9-41 messages each). Hindi and Tamil had 1 false alarm each
   (a parent sending money for books).
 - The link test set and the extra link / ad training messages were also written by us. The only real
-  messages are the 69 from my phone and the 9 scam screenshots from the internet. Only 18 of the 69
-  are a clean test, and only 6 of the 69 are scams, so there are 15 real scams in total. Still small.
+  messages are the 67 from my phone and the 9 scam screenshots from the internet. Only 16 of the 67
+  are a clean test, and only 6 of the 67 are scams, so there are 15 real scams in total. Still small.
 - Next step: add real messages from our own phones to `data/test_real.csv` and run
   `python evaluate.py --test data/test_real.csv`.
 

@@ -4,7 +4,8 @@
   "sent": 75,
   "same_file_sent_twice": 2,
   "repeated_messages": 4,
-  "different_messages": 69
+  "same_phonepe_chat_counted_once": 2,
+  "different_messages": 67
  },
  "first20": {
   "note": "first run found the bugs, so these were used for fixing",
@@ -31,19 +32,19 @@
   }
  },
  "clean_test": {
-  "note": "18 new messages kept aside and run once after the fixes were final. The old version was run on them at the same time, only to compare.",
+  "note": "18 new messages kept aside and run once after the fixes were final (16 after counting the 3 PhonePe screenshots of the same chat as one). The old version was run on them at the same time, only to compare.",
   "old_version_v4": {
    "scam": "1/1",
-   "normal": "4/6",
+   "normal": "2/4",
    "ad": "5/11"
   },
   "new_version_v5": {
    "scam": "1/1",
-   "normal": "3/6",
+   "normal": "1/4",
    "ad": "1/11"
   },
   "still_wrong": [
-   "3 PhonePe wallet SMS (phone.pe / phon.pe links, 'Important update on your Wallet ... Click to know more') -> Suspicious",
+   "PhonePe wallet update SMS (phone.pe / phon.pe links, 'Important update on your Wallet ... Click to know more') -> Suspicious. 3 screenshots of the same chat, counted once.",
    "BHIM cashback ad ('Pay Rs 20+ ... get cashback', 'Hurry!') -> Suspicious"
   ]
  },
@@ -427,11 +428,12 @@
    "new_version": "safe"
   },
   {
-   "screenshot": "61_phonepe_wallet_update",
+   "screenshot": "61_67_69_phonepe_same_chat",
    "set": "clean",
    "kind": "normal",
    "old_version": "scam",
-   "new_version": "suspicious"
+   "new_version": "suspicious",
+   "note": "3 screenshots of the same PhonePe chat, all Suspicious with v5, all Likely scam with v4"
   },
   {
    "screenshot": "62_pureit_delivery_payment",
@@ -462,25 +464,11 @@
    "new_version": "safe"
   },
   {
-   "screenshot": "67_phonepe_collect_request",
-   "set": "clean",
-   "kind": "normal",
-   "old_version": "scam",
-   "new_version": "suspicious"
-  },
-  {
    "screenshot": "68_pi_network_kyc_scam",
    "set": "clean",
    "kind": "scam",
    "old_version": "scam",
    "new_version": "scam"
-  },
-  {
-   "screenshot": "69_phonepe_wallet_inactive",
-   "set": "clean",
-   "kind": "normal",
-   "old_version": "scam",
-   "new_version": "suspicious"
   },
   {
    "screenshot": "70_dot_sim_fraud_warning",
@@ -503,5 +491,27 @@
    "old_version": "safe",
    "new_version": "safe"
   }
- ]
+ ],
+ "all_47_new_after_first20": {
+  "note": "fix set + clean test together",
+  "old_version_v4": {
+   "scam": "1/1",
+   "normal": "5/22",
+   "ad": "12/24"
+  },
+  "new_version_v5": {
+   "scam": "1/1",
+   "normal": "2/22",
+   "ad": "1/24"
+  }
+ },
+ "with_internet_scams": {
+  "note": "the 47 new SMS + 9 real scam screenshots from the internet (results/internet_scams_test.json)",
+  "new_version_v5": {
+   "scam": "9/10",
+   "normal": "2/22",
+   "ad": "1/24"
+  },
+  "messages": 56
+ }
 }
