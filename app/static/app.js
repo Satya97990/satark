@@ -308,7 +308,7 @@ function cleanOcrText(raw) {
     .filter((line) => !junk.test(line) && !/^[\d\s:.%]+(am|pm)?$/i.test(line))
     .filter((line) => !/contact info|last seen/i.test(line) && !/^\+?[\dxX\s-]{8,}$/.test(line)) // chat header
     .filter((line) => (line.replace(/[xX]/g, "").match(/\p{L}/gu) || []).length >= 3) // "+91 98XXX X1234" is not a sentence
-    .join("\n");
+    .join(" "); // line breaks in a chat bubble are just wrapping, not real new lines
 }
 
 async function readScreenshot(image) {
