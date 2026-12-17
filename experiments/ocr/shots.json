@@ -1,0 +1,149 @@
+[
+ {
+  "file": "test_00_en.png",
+  "sender": "+91 98XXX X4521",
+  "text": "Your Aadhaar has been used to open 6 bank accounts linked to a hawala racket. The case is with the CBI. You must cooperate over video call and transfer your funds for RBI audit.",
+  "label": "digital_arrest",
+  "lang": "en"
+ },
+ {
+  "file": "test_01_en.png",
+  "sender": "VM-ALERTS",
+  "text": "Your consignment from Amazon Global is detained at customs. A duty payment of Rs 2,750 is required within 12 hours: customs-duty-india.net/pay",
+  "label": "parcel_courier",
+  "lang": "en"
+ },
+ {
+  "file": "test_02_en.png",
+  "sender": "Unknown",
+  "text": "Your OTP for Aadhaar authentication is 830129. This OTP is valid for 10 minutes. - UIDAI",
+  "label": "safe",
+  "lang": "en"
+ },
+ {
+  "file": "test_03_en.png",
+  "sender": "+91 70XXX X1180",
+  "text": "Your gold loan interest of Rs 840 is due this month. Pay at the branch or through the app.",
+  "label": "safe",
+  "lang": "en"
+ },
+ {
+  "file": "test_04_hinglish.png",
+  "sender": "Ramesh",
+  "text": "Sir aapke liye 3 lakh ka loan ready hai, bas 2500 GST pehle bhejna hoga, phir paisa turant.",
+  "label": "loan_offer",
+  "lang": "hinglish"
+ },
+ {
+  "file": "test_05_hinglish.png",
+  "sender": "AD-INFORM",
+  "text": "Aapka e-challan pending hai 1500 ka, aaj nahi bhara to court jana padega, link pe pay karo.",
+  "label": "bill_payment",
+  "lang": "hinglish"
+ },
+ {
+  "file": "test_06_hinglish.png",
+  "sender": "+91 98XXX X4521",
+  "text": "Sir payment aa gaya, receipt bhej raha hun.",
+  "label": "safe",
+  "lang": "hinglish"
+ },
+ {
+  "file": "test_07_hinglish.png",
+  "sender": "VM-ALERTS",
+  "text": "Mausi aaj ghar aa rahi hain, jaldi aa jana.",
+  "label": "safe",
+  "lang": "hinglish"
+ },
+ {
+  "file": "test_08_hi.png",
+  "sender": "Unknown",
+  "text": "आपका 3 लाख का लोन तैयार है। पहले 2,500 रुपये जीएसटी भेजें, फिर तुरंत पैसा मिलेगा।",
+  "label": "loan_offer",
+  "lang": "hi"
+ },
+ {
+  "file": "test_09_hi.png",
+  "sender": "+91 70XXX X1180",
+  "text": "आपके पानी के बिल का भुगतान बाकी है। कनेक्शन कल काट दिया जाएगा। तुरंत इस लिंक से भुगतान करें।",
+  "label": "bill_payment",
+  "lang": "hi"
+ },
+ {
+  "file": "test_10_hi.png",
+  "sender": "Ramesh",
+  "text": "बेटा, किताबों के लिए 3,000 रुपये भेजे हैं।",
+  "label": "safe",
+  "lang": "hi"
+ },
+ {
+  "file": "test_11_hi.png",
+  "sender": "AD-INFORM",
+  "text": "कल सुबह 10 से 2 बजे तक बिजली रखरखाव के लिए बंद रहेगी।",
+  "label": "safe",
+  "lang": "hi"
+ },
+ {
+  "file": "test_12_kn.png",
+  "sender": "+91 98XXX X4521",
+  "text": "ವಿದೇಶದಲ್ಲಿ ಕೆಲಸದ ಅವಕಾಶ. ವೀಸಾ ಮತ್ತು ಟಿಕೆಟ್‌ಗಾಗಿ ₹40,000 ಈಗಲೇ ಕಟ್ಟಿ.",
+  "label": "job_task",
+  "lang": "kn"
+ },
+ {
+  "file": "test_13_kn.png",
+  "sender": "VM-ALERTS",
+  "text": "ನಿಮಗೆ ₹3 ಲಕ್ಷ ಸಾಲ ಸಿದ್ಧವಾಗಿದೆ. ಮೊದಲು ₹2500 GST ಕಳುಹಿಸಿ, ನಂತರ ತಕ್ಷಣ ಹಣ.",
+  "label": "loan_offer",
+  "lang": "kn"
+ },
+ {
+  "file": "test_14_kn.png",
+  "sender": "Unknown",
+  "text": "ನಿಮ್ಮ ಟಿಕೆಟ್ ಬುಕ್ ಆಗಿದೆ, ಸೀಟ್ ಸಂಖ್ಯೆ 21.",
+  "label": "safe",
+  "lang": "kn"
+ },
+ {
+  "file": "test_15_ta.png",
+  "sender": "+91 70XXX X1180",
+  "text": "என் மகன் தவறுதலாக உங்களுக்கு ₹4000 அனுப்பிவிட்டான். தயவுசெய்து திருப்பி அனுப்புங்கள்.",
+  "label": "upi_refund",
+  "lang": "ta"
+ },
+ {
+  "file": "test_16_ta.png",
+  "sender": "Ramesh",
+  "text": "அப்பா, என் போன் ரிப்பேர், இது நண்பனோட நம்பர். காலேஜ்ல அவசரமா ₹7000 கட்டணும், இதுக்கு அனுப்புங்க.",
+  "label": "impersonation",
+  "lang": "ta"
+ },
+ {
+  "file": "test_17_ta.png",
+  "sender": "AD-INFORM",
+  "text": "உங்கள் டிக்கெட் பதிவு செய்யப்பட்டது, இருக்கை எண் 21.",
+  "label": "safe",
+  "lang": "ta"
+ },
+ {
+  "file": "test_18_te.png",
+  "sender": "+91 98XXX X4521",
+  "text": "మీ నీటి బిల్లు బాకీ ఉంది. రేపు కనెక్షన్ కట్ అవుతుంది. వెంటనే ఈ లింక్‌లో చెల్లించండి.",
+  "label": "bill_payment",
+  "lang": "te"
+ },
+ {
+  "file": "test_19_te.png",
+  "sender": "VM-ALERTS",
+  "text": "మీకు ₹3 లక్షల లోన్ సిద్ధంగా ఉంది. ముందుగా ₹2500 GST పంపండి, తర్వాత వెంటనే డబ్బు.",
+  "label": "loan_offer",
+  "lang": "te"
+ },
+ {
+  "file": "test_20_te.png",
+  "sender": "Unknown",
+  "text": "మీ టికెట్ బుక్ అయింది, సీట్ నంబర్ 21.",
+  "label": "safe",
+  "lang": "te"
+ }
+]

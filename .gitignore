@@ -14,3 +14,10 @@ pipeline/downloads/
 
 # v3 is an experiment, not live (see README). rebuild with train.py
 model/satark_v3.joblib
+
+# ocr experiment (npm install inside experiments/ocr)
+experiments/ocr/node_modules/
+experiments/ocr/tessdata/
+experiments/ocr/tcache/
+experiments/ocr/shots/
+experiments/ocr/package-lock.json

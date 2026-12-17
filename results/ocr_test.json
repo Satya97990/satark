@@ -1,0 +1,49 @@
+{
+  "model_version": "v4",
+  "screenshots": 21,
+  "per_language": {
+    "en": {
+      "n": 4,
+      "cer": 0.019,
+      "same_answer": 4,
+      "right_after_ocr": 4,
+      "right_typed": 4
+    },
+    "hinglish": {
+      "n": 4,
+      "cer": 0.048,
+      "same_answer": 4,
+      "right_after_ocr": 4,
+      "right_typed": 4
+    },
+    "hi": {
+      "n": 4,
+      "cer": 0.067,
+      "same_answer": 4,
+      "right_after_ocr": 2,
+      "right_typed": 2
+    },
+    "kn": {
+      "n": 3,
+      "cer": 0.072,
+      "same_answer": 3,
+      "right_after_ocr": 3,
+      "right_typed": 3
+    },
+    "ta": {
+      "n": 3,
+      "cer": 0.066,
+      "same_answer": 3,
+      "right_after_ocr": 3,
+      "right_typed": 3
+    },
+    "te": {
+      "n": 3,
+      "cer": 0.627,
+      "same_answer": 1,
+      "right_after_ocr": 1,
+      "right_typed": 3
+    }
+  },
+  "ms_per_screenshot_node": 402
+}

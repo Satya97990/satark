@@ -1,0 +1,21 @@
+{
+  "name": "satark-ocr-test",
+  "private": true,
+  "description": "Checks how well tesseract.js (the library the app uses) reads chat screenshots in each language",
+  "scripts": {
+    "test": "node ocr_test.js shots.json shots ocr_out.json"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-devanagari": "^5.3.0",
+    "@fontsource/noto-sans-kannada": "^5.3.0",
+    "@fontsource/noto-sans-tamil": "^5.3.0",
+    "@fontsource/noto-sans-telugu": "^5.3.0",
+    "@fontsource/roboto": "^5.3.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/hin": "^1.0.0",
+    "@tesseract.js-data/kan": "^1.0.0",
+    "@tesseract.js-data/tam": "^1.0.0",
+    "@tesseract.js-data/tel": "^1.0.0",
+    "tesseract.js": "7.0.0"
+  }
+}

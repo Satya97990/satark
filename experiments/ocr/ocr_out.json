@@ -1,0 +1,212 @@
+[
+ {
+  "file": "test_00_en.png",
+  "sender": "+91 98XXX X4521",
+  "text": "Your Aadhaar has been used to open 6 bank accounts linked to a hawala racket. The case is with the CBI. You must cooperate over video call and transfer your funds for RBI audit.",
+  "label": "digital_arrest",
+  "lang": "en",
+  "ocr_raw": "10:46 4G 82%\n+91 98XXX X4521\ntap here for contact info\nToday\nYour Aadhaar has been used to open 6\nbank accounts linked to a hawala racket.\nThe case is with the CBI. You must\ncooperate over video call and transfer\nyour funds for RBI audit.\n10:42 am\nType a message O\n",
+  "ocr": "Your Aadhaar has been used to open 6\nbank accounts linked to a hawala racket.\nThe case is with the CBI. You must\ncooperate over video call and transfer\nyour funds for RBI audit.",
+  "ms": 589
+ },
+ {
+  "file": "test_01_en.png",
+  "sender": "VM-ALERTS",
+  "text": "Your consignment from Amazon Global is detained at customs. A duty payment of Rs 2,750 is required within 12 hours: customs-duty-india.net/pay",
+  "label": "parcel_courier",
+  "lang": "en",
+  "ocr_raw": "10:46 4G 82%\nVM-ALERTS\ntap here for contact info\nToday\nYour consignment from Amazon Global is\ndetained at customs. A duty payment of\nRs 2,750 is required within 12 hours:\ncustoms-duty-india.net/pay\n10:42 am\nType a message O\n",
+  "ocr": "VM-ALERTS\nYour consignment from Amazon Global is\ndetained at customs. A duty payment of\nRs 2,750 is required within 12 hours:\ncustoms-duty-india.net/pay",
+  "ms": 411
+ },
+ {
+  "file": "test_02_en.png",
+  "sender": "Unknown",
+  "text": "Your OTP for Aadhaar authentication is 830129. This OTP is valid for 10 minutes. - UIDAI",
+  "label": "safe",
+  "lang": "en",
+  "ocr_raw": "10:46 4G 82%\nUnknown\ntap here for contact info\nToday\nYour OTP for Aadhaar authentication is\n830129. This OTP is valid for 10 minutes.\n- UIDAI\n10:42 am\nType a message O\n",
+  "ocr": "Unknown\nYour OTP for Aadhaar authentication is\n830129. This OTP is valid for 10 minutes.\n- UIDAI",
+  "ms": 331
+ },
+ {
+  "file": "test_03_en.png",
+  "sender": "+91 70XXX X1180",
+  "text": "Your gold loan interest of Rs 840 is due this month. Pay at the branch or through the app.",
+  "label": "safe",
+  "lang": "en",
+  "ocr_raw": "10:46 4G 82%\n+91 70XXX X1180\ntap here for contact info\nToday\nYour gold loan interest of Rs 840 is due\nthis month. Pay at the branch or through\nthe app.\n10:42 am\nType a message O\n",
+  "ocr": "Your gold loan interest of Rs 840 is due\nthis month. Pay at the branch or through\nthe app.",
+  "ms": 324
+ },
+ {
+  "file": "test_04_hinglish.png",
+  "sender": "Ramesh",
+  "text": "Sir aapke liye 3 lakh ka loan ready hai, bas 2500 GST pehle bhejna hoga, phir paisa turant.",
+  "label": "loan_offer",
+  "lang": "hinglish",
+  "ocr_raw": "10:46 4G 82%\nRamesh\ntap here for contact info\nToday\nSir aapke liye 3 lakh ka loan ready hai, bas\n2500 GST pehle bhejna hoga, phir paisa\nturant.\n10:42 am\nType a message O\n",
+  "ocr": "Ramesh\nSir aapke liye 3 lakh ka loan ready hai, bas\n2500 GST pehle bhejna hoga, phir paisa\nturant.",
+  "ms": 305
+ },
+ {
+  "file": "test_05_hinglish.png",
+  "sender": "AD-INFORM",
+  "text": "Aapka e-challan pending hai 1500 ka, aaj nahi bhara to court jana padega, link pe pay karo.",
+  "label": "bill_payment",
+  "lang": "hinglish",
+  "ocr_raw": "10:46 4G 82%\nAD-INFORM\ntap here for contact info\nToday\nAapka e-challan pending hai 1500 ka, aaj\nnahi bhara to court jana padega, link pe\npay karo.\n10:42 am\nType a message O\n",
+  "ocr": "AD-INFORM\nAapka e-challan pending hai 1500 ka, aaj\nnahi bhara to court jana padega, link pe\npay karo.",
+  "ms": 374
+ },
+ {
+  "file": "test_06_hinglish.png",
+  "sender": "+91 98XXX X4521",
+  "text": "Sir payment aa gaya, receipt bhej raha hun.",
+  "label": "safe",
+  "lang": "hinglish",
+  "ocr_raw": "10:46 4G 82%\n+971 98XXX X4521\ntap here for contact info\nToday\nSir payment aa gaya, receipt bhej raha\nhun.\n10:42 am\nType a message O\n",
+  "ocr": "Sir payment aa gaya, receipt bhej raha\nhun.",
+  "ms": 334
+ },
+ {
+  "file": "test_07_hinglish.png",
+  "sender": "VM-ALERTS",
+  "text": "Mausi aaj ghar aa rahi hain, jaldi aa jana.",
+  "label": "safe",
+  "lang": "hinglish",
+  "ocr_raw": "10:46 4G 82%\nVM-ALERTS\ntap here for contact info\nToday\nMausi aaj ghar aa rahi hain, jaldi aa jana.\n10:42 am\nType a message O\n",
+  "ocr": "VM-ALERTS\nMausi aaj ghar aa rahi hain, jaldi aa jana.",
+  "ms": 266
+ },
+ {
+  "file": "test_08_hi.png",
+  "sender": "Unknown",
+  "text": "आपका 3 लाख का लोन तैयार है। पहले 2,500 रुपये जीएसटी भेजें, फिर तुरंत पैसा मिलेगा।",
+  "label": "loan_offer",
+  "lang": "hi",
+  "ocr_raw": "0:46 4G 82%\nUnknown\ntap here for contact info\nToday\nआपका 3 लाख का लोन तैयार है | पहले 2,500 रुपये\nजीएसटी भेजें, फिर तुरंत पैसा मिलेगा ।\n70:42 am\nType a message O\n",
+  "ocr": "Unknown\nआपका 3 लाख का लोन तैयार है पहले 2,500 रुपये\nजीएसटी भेजें, फिर तुरंत पैसा मिलेगा ।",
+  "ms": 419
+ },
+ {
+  "file": "test_09_hi.png",
+  "sender": "+91 70XXX X1180",
+  "text": "आपके पानी के बिल का भुगतान बाकी है। कनेक्शन कल काट दिया जाएगा। तुरंत इस लिंक से भुगतान करें।",
+  "label": "bill_payment",
+  "lang": "hi",
+  "ocr_raw": "70:46 4G 82%\n+97 70XXX X780\ntap here for contact info\nToday\nआपके पानी के बिल का भुगतान बाकी है | कनेक्शन कल\nकाट दिया जाएगा | तुरंत इस लिंक से भुगतान करें |\n70:42 am\nType a message O\n",
+  "ocr": "आपके पानी के बिल का भुगतान बाकी है कनेक्शन कल\nकाट दिया जाएगा तुरंत इस लिंक से भुगतान करें",
+  "ms": 553
+ },
+ {
+  "file": "test_10_hi.png",
+  "sender": "Ramesh",
+  "text": "बेटा, किताबों के लिए 3,000 रुपये भेजे हैं।",
+  "label": "safe",
+  "lang": "hi",
+  "ocr_raw": "70:46 4G 82%\nRamesh\ntap here for contact info\nToday\nबेटा, किताबों के लिए 3,000 रुपये भेजे हैं ।\n70:42 am\nType a message O\n",
+  "ocr": "Ramesh\nबेटा, किताबों के लिए 3,000 रुपये भेजे हैं ।",
+  "ms": 348
+ },
+ {
+  "file": "test_11_hi.png",
+  "sender": "AD-INFORM",
+  "text": "कल सुबह 10 से 2 बजे तक बिजली रखरखाव के लिए बंद रहेगी।",
+  "label": "safe",
+  "lang": "hi",
+  "ocr_raw": "70:46 4G 82%\nAD-INFORM\ntap here for contact info\nToday\nकल सुबह 0 से 2 बजे तक बिजली रखरखाव के लिए\nबंद रहेगी |\n70:42 am\nType a message O\n",
+  "ocr": "AD-INFORM\nकल सुबह 0 से 2 बजे तक बिजली रखरखाव के लिए\nबंद रहेगी",
+  "ms": 408
+ },
+ {
+  "file": "test_12_kn.png",
+  "sender": "+91 98XXX X4521",
+  "text": "ವಿದೇಶದಲ್ಲಿ ಕೆಲಸದ ಅವಕಾಶ. ವೀಸಾ ಮತ್ತು ಟಿಕೆಟ್‌ಗಾಗಿ ₹40,000 ಈಗಲೇ ಕಟ್ಟಿ.",
+  "label": "job_task",
+  "lang": "kn",
+  "ocr_raw": "10:46 46 82%\n+91 98XXX 4521\ntap here for contact info\nToday\nವಿದೇಶದಲ್ಲಿ ಕೆಲಸದ ಅವಕಾಶ. ವೀಸಾ ಮತ್ತು ಟಿಕಟ್‌ಗಾಗಿ\n₹40,000 ಈಗಲೇ ಕಟ್ಟಿ.\n10:42 am\nType a message O\n",
+  "ocr": "ವಿದೇಶದಲ್ಲಿ ಕೆಲಸದ ಅವಕಾಶ. ವೀಸಾ ಮತ್ತು ಟಿಕಟ್‌ಗಾಗಿ\n₹40,000 ಈಗಲೇ ಕಟ್ಟಿ.",
+  "ms": 434
+ },
+ {
+  "file": "test_13_kn.png",
+  "sender": "VM-ALERTS",
+  "text": "ನಿಮಗೆ ₹3 ಲಕ್ಷ ಸಾಲ ಸಿದ್ಧವಾಗಿದೆ. ಮೊದಲು ₹2500 GST ಕಳುಹಿಸಿ, ನಂತರ ತಕ್ಷಣ ಹಣ.",
+  "label": "loan_offer",
+  "lang": "kn",
+  "ocr_raw": "10:46 46 82%\nVM-ALERTS\ntap here for contact info\nToday\nನಿಮಗೆ ₹83 ಲಕ್ಷ ಸಾಲ ಸಿದ್ಧವಾಗಿದೆ. ಮೊದಲು 82500\nGST ಕಳುಹಿಸಿ, ನಂತರ ತಕ್ಷಣ ಹಣ.\n10:42 am\nType a message O\n",
+  "ocr": "VM-ALERTS\nನಿಮಗೆ ₹83 ಲಕ್ಷ ಸಾಲ ಸಿದ್ಧವಾಗಿದೆ. ಮೊದಲು 82500\nGST ಕಳುಹಿಸಿ, ನಂತರ ತಕ್ಷಣ ಹಣ.",
+  "ms": 397
+ },
+ {
+  "file": "test_14_kn.png",
+  "sender": "Unknown",
+  "text": "ನಿಮ್ಮ ಟಿಕೆಟ್ ಬುಕ್ ಆಗಿದೆ, ಸೀಟ್ ಸಂಖ್ಯೆ 21.",
+  "label": "safe",
+  "lang": "kn",
+  "ocr_raw": "10:46 46 82%\nUnknown\ntap here for contact info\nToday\nನಿಮ್ಮ ಟಿಕೆಟ್‌ ಬುಕ್‌ ಆಗಿದೆ, ಸೀಟ್‌ ಸಂಖ್ಯೆ 21.\n10:42 am\nType a message O\n",
+  "ocr": "Unknown\nನಿಮ್ಮ ಟಿಕೆಟ್‌ ಬುಕ್‌ ಆಗಿದೆ, ಸೀಟ್‌ ಸಂಖ್ಯೆ 21.",
+  "ms": 299
+ },
+ {
+  "file": "test_15_ta.png",
+  "sender": "+91 70XXX X1180",
+  "text": "என் மகன் தவறுதலாக உங்களுக்கு ₹4000 அனுப்பிவிட்டான். தயவுசெய்து திருப்பி அனுப்புங்கள்.",
+  "label": "upi_refund",
+  "lang": "ta",
+  "ocr_raw": "10:46 4G 82%\n+91 70XXX X1180\ntap here for contact info\nToday\nஎன்‌ மகன்‌ தவறுதலாக உங்களுக்கு 4000\nஅனுப்பிவிட்டான்‌. தயவுசெய்து திருப்பி\nஅனுப்புங்கள்‌.\n10:42 am\n\nType a message O\n",
+  "ocr": "என்‌ மகன்‌ தவறுதலாக உங்களுக்கு 4000\nஅனுப்பிவிட்டான்‌. தயவுசெய்து திருப்பி\nஅனுப்புங்கள்‌.",
+  "ms": 413
+ },
+ {
+  "file": "test_16_ta.png",
+  "sender": "Ramesh",
+  "text": "அப்பா, என் போன் ரிப்பேர், இது நண்பனோட நம்பர். காலேஜ்ல அவசரமா ₹7000 கட்டணும், இதுக்கு அனுப்புங்க.",
+  "label": "impersonation",
+  "lang": "ta",
+  "ocr_raw": "10:46 4G 82%\nRamesh\ntap here for contact info\nToday\nஅப்பா, என்‌ போன்‌ ரிப்பேர்‌, இது நண்பனோட\nநம்பர்‌. காலேஜ்ல அவசரமா ₹7000\nகட்டணும்‌, இதுக்கு அனுப்புங்க.\n10:42 am\nType a message O\n",
+  "ocr": "Ramesh\nஅப்பா, என்‌ போன்‌ ரிப்பேர்‌, இது நண்பனோட\nநம்பர்‌. காலேஜ்ல அவசரமா ₹7000\nகட்டணும்‌, இதுக்கு அனுப்புங்க.",
+  "ms": 391
+ },
+ {
+  "file": "test_17_ta.png",
+  "sender": "AD-INFORM",
+  "text": "உங்கள் டிக்கெட் பதிவு செய்யப்பட்டது, இருக்கை எண் 21.",
+  "label": "safe",
+  "lang": "ta",
+  "ocr_raw": "10:46 4G 82%\nAD-INFORM\ntap here for contact info\nToday\nஉங்கள்‌ டிக்கெட்‌ பதிவு செய்யப்பட்டது,\nஇருக்கை எண்‌ 21.\n10:42 am\nType a message O\n",
+  "ocr": "AD-INFORM\nஉங்கள்‌ டிக்கெட்‌ பதிவு செய்யப்பட்டது,\nஇருக்கை எண்‌ 21.",
+  "ms": 343
+ },
+ {
+  "file": "test_18_te.png",
+  "sender": "+91 98XXX X4521",
+  "text": "మీ నీటి బిల్లు బాకీ ఉంది. రేపు కనెక్షన్ కట్ అవుతుంది. వెంటనే ఈ లింక్‌లో చెల్లించండి.",
+  "label": "bill_payment",
+  "lang": "te",
+  "ocr_raw": "10:46 4G 82%\n+91 98XXX X4521\ntap here for contact info\nToday\nSHES చేరిలుబాకి ఊడే, 5\nEIETLD 56 అమలయేదే, పాటనే ఈ\nకు లో BO Sed\n10:42 am\nType a message O\n",
+  "ocr": "SHES చేరిలుబాకి ఊడే, 5\nEIETLD 56 అమలయేదే, పాటనే ఈ\nకు లో BO Sed",
+  "ms": 586
+ },
+ {
+  "file": "test_19_te.png",
+  "sender": "VM-ALERTS",
+  "text": "మీకు ₹3 లక్షల లోన్ సిద్ధంగా ఉంది. ముందుగా ₹2500 GST పంపండి, తర్వాత వెంటనే డబ్బు.",
+  "label": "loan_offer",
+  "lang": "te",
+  "ocr_raw": "10:46 4G 82%\nVM-ALERTS\ntap here for contact info\nToday\nSEIT Ho dD నీస్‌ sored,\nమదు గా 32500 GST పాపాడీ, లోక్‌ పాటి\nపాటి నే Ba,\n10:42 am\n\nType a message O\n",
+  "ocr": "VM-ALERTS\nSEIT Ho dD నీస్‌ sored,\nమదు గా 32500 GST పాపాడీ, లోక్‌ పాటి\nపాటి నే Ba,",
+  "ms": 553
+ },
+ {
+  "file": "test_20_te.png",
+  "sender": "Unknown",
+  "text": "మీ టికెట్ బుక్ అయింది, సీట్ నంబర్ 21.",
+  "label": "safe",
+  "lang": "te",
+  "ocr_raw": "10:46 4G 82%\nUnknown\ntap here for contact info\nToday\nSHA కరి బుక్‌ odd, 58 మాటర్‌ 21.\n10:42 am\nType a message O\n",
+  "ocr": "Unknown\nSHA కరి బుక్‌ odd, 58 మాటర్‌ 21.",
+  "ms": 360
+ }
+]
