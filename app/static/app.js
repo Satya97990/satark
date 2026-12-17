@@ -308,6 +308,8 @@ const PHONE_UI = [
   /^\W*\d{1,2}:\d{2}\b.{0,12}$/, // status bar "17:32 5G 69"
   /\b[A-Z]{2}-[A-Z0-9]{5,6}(-[SPTG])?\b/, // sender id line like VM-NETMED-S
   /^\W*[A-Z]{6,9}\W*$/, // older sender ids like JXTATANU
+  /^\W*report suspected spam|your report helps to protect|detecting spam and unwanted|^\W*report as safe\b/i,
+  /this is an authentic notification from|^\W*copy\s+\W?\d{4,8}\W*$|hold on! you are being redirected/i,
 ];
 
 function cleanOcrText(raw) {
