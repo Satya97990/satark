@@ -1,0 +1,178 @@
+{
+ "what": "20 real SMS screenshots from my phone, read with tesseract.js like the app, then checked by Satark v4",
+ "labels": {
+  "scam": 5,
+  "normal": 11,
+  "ad": 4
+ },
+ "note": "the fixes were made after looking at these screenshots, so 'after' is not a clean test",
+ "flagged": {
+  "before_screenshot": {
+   "scam": "5/5",
+   "normal": "10/11",
+   "ad": "4/4"
+  },
+  "before_typed": {
+   "scam": "5/5",
+   "normal": "5/11",
+   "ad": "4/4"
+  },
+  "after_screenshot": {
+   "scam": "5/5",
+   "normal": "1/11",
+   "ad": "3/4"
+  },
+  "after_typed": {
+   "scam": "5/5",
+   "normal": "1/11",
+   "ad": "3/4"
+  }
+ },
+ "ocr_char_errors_mean": {
+  "en": 0.014,
+  "hinglish": 0.003,
+  "kn": 0.056
+ },
+ "per_screenshot": [
+  {
+   "screenshot": "01_laundrymate_otp",
+   "kind": "normal",
+   "before_screenshot": "suspicious",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "02_job_whatsapp_mobile_number",
+   "kind": "scam",
+   "before_screenshot": "suspicious",
+   "after_screenshot": "suspicious",
+   "after_typed": "suspicious"
+  },
+  {
+   "screenshot": "03_nse_balance_and_sebi",
+   "kind": "normal",
+   "before_screenshot": "suspicious",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "04_rummy_money_bait",
+   "kind": "scam",
+   "before_screenshot": "scam",
+   "after_screenshot": "scam",
+   "after_typed": "scam"
+  },
+  {
+   "screenshot": "05_my11circle_bonus",
+   "kind": "ad",
+   "before_screenshot": "scam",
+   "after_screenshot": "scam",
+   "after_typed": "scam"
+  },
+  {
+   "screenshot": "06_tataneu_promo",
+   "kind": "ad",
+   "before_screenshot": "scam",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "07_careers360_promo",
+   "kind": "ad",
+   "before_screenshot": "scam",
+   "after_screenshot": "scam",
+   "after_typed": "scam"
+  },
+  {
+   "screenshot": "08_job_sloka_whatsapp",
+   "kind": "scam",
+   "before_screenshot": "scam",
+   "after_screenshot": "scam",
+   "after_typed": "scam"
+  },
+  {
+   "screenshot": "09_job_rtanak_bitly",
+   "kind": "scam",
+   "before_screenshot": "scam",
+   "after_screenshot": "scam",
+   "after_typed": "scam"
+  },
+  {
+   "screenshot": "10_eci_electoral_roll",
+   "kind": "normal",
+   "before_screenshot": "suspicious",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "11_job_srk_bitly",
+   "kind": "scam",
+   "before_screenshot": "scam",
+   "after_screenshot": "scam",
+   "after_typed": "scam"
+  },
+  {
+   "screenshot": "12_flipkart_pay_later",
+   "kind": "ad",
+   "before_screenshot": "scam",
+   "after_screenshot": "scam",
+   "after_typed": "scam"
+  },
+  {
+   "screenshot": "13_netmeds_order",
+   "kind": "normal",
+   "before_screenshot": "scam",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "14_shadowfax_delivery_code",
+   "kind": "normal",
+   "before_screenshot": "scam",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "15_cred_card_bill",
+   "kind": "normal",
+   "before_screenshot": "scam",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "16_trai_kannada",
+   "kind": "normal",
+   "before_screenshot": "scam",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "17_bluedart_delivered_arriving",
+   "kind": "normal",
+   "before_screenshot": "scam",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "18_bluedart_delivered",
+   "kind": "normal",
+   "before_screenshot": "safe",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  },
+  {
+   "screenshot": "19_dot_airtel_kannada",
+   "kind": "normal",
+   "before_screenshot": "scam",
+   "after_screenshot": "scam",
+   "after_typed": "scam"
+  },
+  {
+   "screenshot": "20_indusind_emi_safety",
+   "kind": "normal",
+   "before_screenshot": "scam",
+   "after_screenshot": "safe",
+   "after_typed": "safe"
+  }
+ ]
+}

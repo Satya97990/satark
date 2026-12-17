@@ -22,8 +22,10 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 | Fix | Links ending in .live, .shop, .click and similar were not seen as links at all. | They are common in new scam SMS. |
 | Fix | Per-user limits on checks (30/min) and on Adaption calls (8/min, 1,500/day for the whole app). | So nobody can use up the Adaption credits with a script. |
 | Fix | Keep-awake job now really runs (one long run every 3 hours). | GitHub skipped most of the 10-minute runs. |
+| Tested | **20 real SMS screenshots from my own phone.** First run: 5/5 scams caught, but 10 of 11 normal messages flagged. Fixed the two causes (see below): now 1 of 11. | Hand-written test sets are not enough. |
 
-New results: [link check](#link-check-test-43-messages-with-links), [screenshot reading](#screenshot-test-21-screenshots).
+New results: [link check](#link-check-test-43-messages-with-links), [screenshot reading](#screenshot-test-21-screenshots),
+[real SMS screenshots](#real-sms-test-20-screenshots-from-my-own-phone).
 
 <img src="docs/result_hindi.png" width="360" alt="Satark marks a Hindi digital arrest message as a scam">
 
@@ -109,14 +111,40 @@ check was built. None of them are in the training data (`data/link_train.csv` is
 Telugu is not read well by tesseract's Telugu model, so the app tells Telugu users to check the
 text or paste it instead. Reading a screenshot takes about 0.5 s on a laptop, a few seconds on a phone.
 
+### Real SMS test (20 screenshots from my own phone)
+
+`data/real_sms.csv` (names, numbers and tracking codes replaced): 5 scams (4 fake job offers, 1 fake
+"money received" rummy message), 11 normal messages (OTP, NSE, deliveries, bank, CRED bill,
+TRAI/DoT alerts, Election Commission) and 4 ads from real companies.
+
+| | Scams caught | Normal messages flagged | Ads flagged |
+|---|---|---|---|
+| First run, live app, screenshots | 5 / 5 | **10 / 11** | 4 / 4 |
+| After the fix, screenshots | 5 / 5 | 1 / 11 | 3 / 4 |
+
+The first run found two problems:
+1. The phone's own text was read from the screenshot. "Sender can't accept replies" matched the
+   rule for "accept a request to receive money". The app now removes the phone's text (status bar,
+   dates, sender ID, "Tap to load preview", "Sending with Jio" ...).
+2. Real company links (acl.cc for Blue Dart, cred.club, nms.care for Netmeds, sdfx.in for
+   Shadowfax, indusbk.in, tneu.in) were marked risky or unknown. They are now in the list.
+
+The model was not retrained. A v5 with 52 more normal messages (`data/normal_train_extra.csv`) gave
+the same result here and one more false alarm on the test set, so v4 stays.
+
+Honest note: the fixes were made after looking at these screenshots, so the second row is not a
+clean test. Still wrong: a DoT/Airtel alert in Kannada with a bit.ly link, and 3 ads that use
+scam-like words (bonus cash, pre-approved credit, "register free" + bit.ly). Reading the real
+screenshots had about 1% wrong characters in English and 6% in Kannada.
+
 Honest notes:
 - All messages in `data/` were written by us, based on real scam patterns from news and bank advisories.
   The dev set (`data/dev_messages.csv`) was used for error analysis, so its numbers are optimistic.
   The test set (`data/test_messages.csv`) was written later and was not used to tune anything.
 - Numbers per language are small (9-41 messages each). Hindi and Tamil had 1 false alarm each
   (a parent sending money for books).
-- The link test set and the extra link training messages were also written by us.
-  Real messages are still the biggest gap.
+- The link test set and the extra link training messages were also written by us. The only real
+  messages so far are the 20 screenshots from my phone, and they were used to find and fix bugs.
 - Next step: add real messages from our own phones to `data/test_real.csv` and run
   `python evaluate.py --test data/test_real.csv`.
 
