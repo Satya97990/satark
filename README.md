@@ -9,6 +9,8 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 
 **Live app:** https://satark-c3vi.onrender.com (free plan: the first load after a break can take ~30 s)
 
+**Demo video (3 min, semi-final, 17 Dec):** https://www.loom.com/share/431ab7f84edc4085bb397532a38ee92e
+
 **Demo video (3 min, hackathon round):** https://www.loom.com/share/44cb2fe691d145e18d2ed5cdf8b4c255
 
 ## What's new in the semi-final version (17 Dec)
