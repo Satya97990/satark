@@ -1,0 +1,7 @@
+label,lang,verdict,score,text
+bank_kyc,en,safe,0.368,This is the fraud prevention team of your bank. We blocked a suspicious payment. To reverse it we need the 6 digit code you just received.
+investment,hi,safe,0.357,"शेयर बाजार में निवेश करें और हर हफ्ते 20% पक्का लाभ पाएं। सीमित सीटें, अभी जुड़ें।"
+bill_payment,hi,safe,0.393,आपके पानी के बिल का भुगतान बाकी है। कनेक्शन कल काट दिया जाएगा। तुरंत इस लिंक से भुगतान करें।
+safe,en,suspicious,0.419,Your request to block your lost debit card has been processed. A new card will be sent to your address.
+safe,hi,suspicious,0.46,"बेटा, किताबों के लिए 3,000 रुपये भेजे हैं।"
+safe,ta,scam,0.548,"மகனே, புத்தகங்களுக்கு ₹3,000 அனுப்பியுள்ளேன்."

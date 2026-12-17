@@ -1,0 +1,4 @@
+label,lang,verdict,score,text
+job_task,en,safe,0.399,"Earn passive income by completing hotel booking tasks. Merchant tasks need a top-up of Rs 7,000 which is returned with 30% commission."
+bill_payment,hi,safe,0.4,अंतिम चेतावनी: आज रात 10 बजे आपका बिजली कनेक्शन काट दिया जाएगा। तुरंत इस नंबर पर कॉल करें।
+safe,en,suspicious,0.453,Got a call from my bank about a new credit card offer. I said not interested and they disconnected.

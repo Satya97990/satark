@@ -1,0 +1,82 @@
+{
+  "model_version": "v5",
+  "test_file": "data/real_sms.csv",
+  "test_rows": 65,
+  "scam_rows": 6,
+  "safe_rows": 59,
+  "results": {
+    "Satark (model + rules)": {
+      "scams_caught": 1.0,
+      "false_alarms": 0.186,
+      "precision": 0.353,
+      "f1": 0.522,
+      "missed": 0,
+      "false_alarm_count": 11
+    },
+    "Model only": {
+      "scams_caught": 0.833,
+      "false_alarms": 0.271,
+      "precision": 0.238,
+      "f1": 0.37,
+      "missed": 1,
+      "false_alarm_count": 16
+    },
+    "Rules only": {
+      "scams_caught": 0.333,
+      "false_alarms": 0.051,
+      "precision": 0.4,
+      "f1": 0.364,
+      "missed": 4,
+      "false_alarm_count": 3
+    }
+  },
+  "satark_strict_scam_only": {
+    "scams_caught": 0.833,
+    "false_alarms": 0.085,
+    "precision": 0.5,
+    "f1": 0.625,
+    "missed": 1,
+    "false_alarm_count": 5
+  },
+  "scam_type_accuracy": 0.8,
+  "scam_type_rows": 5,
+  "per_language": {
+    "en": {
+      "scams_caught": 1.0,
+      "false_alarms": 0.154,
+      "precision": 0.429,
+      "f1": 0.6,
+      "missed": 0,
+      "false_alarm_count": 8,
+      "n": 58
+    },
+    "hinglish": {
+      "scams_caught": 0.0,
+      "false_alarms": 0.0,
+      "precision": 0.0,
+      "f1": 0.0,
+      "missed": 0,
+      "false_alarm_count": 0,
+      "n": 1
+    },
+    "hi": {
+      "scams_caught": 0.0,
+      "false_alarms": 0.667,
+      "precision": 0.0,
+      "f1": 0.0,
+      "missed": 0,
+      "false_alarm_count": 2,
+      "n": 3
+    },
+    "kn": {
+      "scams_caught": 0.0,
+      "false_alarms": 0.333,
+      "precision": 0.0,
+      "f1": 0.0,
+      "missed": 0,
+      "false_alarm_count": 1,
+      "n": 3
+    }
+  },
+  "ms_per_message": 3.82
+}
