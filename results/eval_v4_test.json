@@ -1,0 +1,100 @@
+{
+  "model_version": "v4",
+  "test_file": "data/test_messages.csv",
+  "test_rows": 100,
+  "scam_rows": 60,
+  "safe_rows": 40,
+  "results": {
+    "Satark (model + rules)": {
+      "scams_caught": 0.967,
+      "false_alarms": 0.05,
+      "precision": 0.967,
+      "f1": 0.967,
+      "missed": 2,
+      "false_alarm_count": 2
+    },
+    "Model only": {
+      "scams_caught": 0.983,
+      "false_alarms": 0.2,
+      "precision": 0.881,
+      "f1": 0.929,
+      "missed": 1,
+      "false_alarm_count": 8
+    },
+    "Rules only": {
+      "scams_caught": 0.35,
+      "false_alarms": 0.0,
+      "precision": 1.0,
+      "f1": 0.519,
+      "missed": 39,
+      "false_alarm_count": 0
+    }
+  },
+  "satark_strict_scam_only": {
+    "scams_caught": 0.683,
+    "false_alarms": 0.025,
+    "precision": 0.976,
+    "f1": 0.804,
+    "missed": 19,
+    "false_alarm_count": 1
+  },
+  "scam_type_accuracy": 0.981,
+  "scam_type_rows": 53,
+  "per_language": {
+    "en": {
+      "scams_caught": 1.0,
+      "false_alarms": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "missed": 0,
+      "false_alarm_count": 0,
+      "n": 41
+    },
+    "hinglish": {
+      "scams_caught": 0.9,
+      "false_alarms": 0.0,
+      "precision": 1.0,
+      "f1": 0.947,
+      "missed": 1,
+      "false_alarm_count": 0,
+      "n": 16
+    },
+    "hi": {
+      "scams_caught": 0.9,
+      "false_alarms": 0.25,
+      "precision": 0.9,
+      "f1": 0.9,
+      "missed": 1,
+      "false_alarm_count": 1,
+      "n": 14
+    },
+    "kn": {
+      "scams_caught": 1.0,
+      "false_alarms": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "missed": 0,
+      "false_alarm_count": 0,
+      "n": 11
+    },
+    "ta": {
+      "scams_caught": 1.0,
+      "false_alarms": 0.333,
+      "precision": 0.857,
+      "f1": 0.923,
+      "missed": 0,
+      "false_alarm_count": 1,
+      "n": 9
+    },
+    "te": {
+      "scams_caught": 1.0,
+      "false_alarms": 0.0,
+      "precision": 1.0,
+      "f1": 1.0,
+      "missed": 0,
+      "false_alarm_count": 0,
+      "n": 9
+    }
+  },
+  "ms_per_message": 2.29
+}

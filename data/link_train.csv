@@ -1,0 +1,46 @@
+label,lang,text
+safe,en,Your Myntra order has been delivered. Rate your purchase: https://myntra.com/my/orders
+safe,en,Meesho: Your order is out for delivery today. Track here https://meesho.com/orders
+safe,en,Uber: Your trip receipt for Rs 286 is ready. View it at https://uber.com/receipts
+safe,en,Your redBus ticket from Bengaluru to Chennai is confirmed. Download it from https://www.redbus.in/myaccount
+safe,en,Your MakeMyTrip booking is confirmed. Manage it on https://www.makemytrip.com/my-trips
+safe,en,Reminder: your appointment with Dr. Rao is tomorrow at 10:30 AM. Details: https://www.practo.com/appointments
+safe,en,NPTEL: Week 6 assignment is now open. Submit before Sunday on https://onlinecourses.nptel.ac.in
+safe,en,The new semester timetable is on the department page: https://cds.iisc.ac.in/timetable
+safe,en,Sharing the Kaggle notebook I made for the competition: https://www.kaggle.com/code/satya/airline-eda
+safe,en,"Bro check this repo, it has all the lecture code: https://github.com/karpathy/nanoGPT"
+safe,en,Found a good tutorial on transformers: https://jalammar.github.io/illustrated-transformer/
+safe,en,The workshop registration form is here: https://forms.gle/Ab12Cd34Ef
+safe,en,Hackathon results are out! See the leaderboard at https://devfolio.co/hackathons
+safe,en,Here's the recording of yesterday's talk: https://www.youtube.com/watch?v=aircAruvnKk
+safe,en,Your DigiLocker documents are now available. Open https://www.digilocker.gov.in to view them.
+safe,en,Your EPF passbook is updated for November. Check it on https://passbook.epfindia.gov.in
+safe,en,BigBasket: Your order of 14 items will arrive between 7 and 9 AM. Track at https://www.bigbasket.com
+safe,en,Paper accepted! Camera ready version is due on Jan 10. Instructions: https://www.iccad.com/camera-ready
+safe,en,Your Airtel bill of Rs 499 is generated. Pay on https://www.airtel.in/pay or the Airtel Thanks app.
+safe,en,"ICICI Bank: Your FD of Rs 50,000 is renewed. View details on https://www.icicibank.com"
+safe,hinglish,"Bhai ye article padh, GNN pe accha likha hai https://distill.pub/2021/gnn-intro"
+safe,hinglish,Kal ke match ke highlights yahan dekh lo https://www.hotstar.com/in/sports/cricket
+safe,hinglish,"Didi ne shaadi ki photos bheji hain, yahan dekho https://photos.app.goo.gl/AbCd123"
+safe,hinglish,"Recipe ka link bhej raha hun, try karna https://www.youtube.com/watch?v=xyz123abc"
+safe,hi,आपका डिजिलॉकर खाता अपडेट हो गया है। https://www.digilocker.gov.in पर देखें।
+safe,hi,कल की मीटिंग का लिंक: https://meet.google.com/abc-xyzw-pqr समय पर आ जाना।
+safe,kn,ನಾಳೆಯ ತರಗತಿಯ ಟಿಪ್ಪಣಿಗಳು ಇಲ್ಲಿವೆ: https://drive.google.com/file/d/1XyZ/view
+safe,ta,உங்கள் மின் கட்டணம் செலுத்தப்பட்டது. ரசீது: https://www.tnebltd.gov.in
+safe,te,మీ టికెట్ బుక్ అయింది. వివరాలు: https://www.irctc.co.in
+safe,te,"ఈ వీడియో చూడండి, చాలా బాగుంది https://youtu.be/AbC123xyz"
+bank_kyc,en,SBI: Your account is temporarily restricted. Complete e-KYC within 24 hours at https://sbi-online-verify.click or it will be closed.
+bank_kyc,en,"Dear user, your HDFC credit card is blocked due to unusual activity. Unblock it here: hdfc-card-unblock.top"
+parcel_courier,en,DTDC: Your shipment is on hold due to a wrong pin code. Pay Rs 25 to update the address: https://dtdc-redelivery.shop
+lottery_prize,en,Flipkart Big Billion: You are selected for a free Samsung TV. Pay only Rs 199 delivery charge: http://flipkrat-offers.in
+bill_payment,en,Electricity Board: Your connection will be cut today at 9 PM. Pay the pending amount now: https://power-bill-update.live
+job_task,en,"Work from home: rate hotels on Google and earn Rs 3,500 a day. Start here: https://wa.me/918888888888"
+investment,en,Double your money in 15 days with our crypto plan. Register now: https://crypto-double-india.online
+loan_offer,en,"Pre-approved loan of Rs 2,00,000. No CIBIL check. Install the app: https://bit.ly/fastloan-apk"
+upi_refund,en,"Your Google Pay refund of Rs 1,850 is ready. Accept it here: https://gpay-refund-claim.in"
+digital_arrest,en,Notice from TRAI: your number will be blocked in 2 hours for illegal use. Talk to the officer now: https://trai-verification.online
+bank_kyc,hinglish,"Paytm KYC pending hai, aaj hi update karo warna wallet band ho jayega: https://paytm-kyc-update.site"
+lottery_prize,hi,बधाई हो! आपने KBC लॉटरी में ₹25 लाख जीते हैं। इनाम पाने के लिए यहाँ क्लिक करें: https://kbc-lottery-winner.in
+parcel_courier,kn,ನಿಮ್ಮ ಪಾರ್ಸೆಲ್ ಹಿಂದಿರುಗಿಸಲಾಗುತ್ತದೆ. ವಿಳಾಸ ನವೀಕರಿಸಲು ₹30 ಪಾವತಿಸಿ: https://indiapost-update.shop
+bank_kyc,ta,உங்கள் SBI YONO கணக்கு முடக்கப்பட்டது. PAN எண்ணை இங்கே புதுப்பிக்கவும்: https://yono-sbi-pan.top
+bill_payment,te,మీ కరెంట్ బిల్ చెల్లించలేదు. ఈ రాత్రి కనెక్షన్ కట్ అవుతుంది. ఇప్పుడే చెల్లించండి: https://tsspdcl-pay.live

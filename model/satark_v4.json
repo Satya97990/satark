@@ -1,0 +1,26 @@
+{
+  "version": "v4",
+  "trained_at": "2026-12-17 15:24",
+  "rows": 524,
+  "rows_by_lang": {
+    "en": 265,
+    "hinglish": 79,
+    "hi": 61,
+    "kn": 40,
+    "te": 40,
+    "ta": 39
+  },
+  "files": [
+    "data/seed_messages.csv",
+    "data/link_train.csv"
+  ],
+  "suspicious_at": 0.4,
+  "scam_model": {
+    "C": 3,
+    "cv_f1": 0.8905
+  },
+  "type_model": {
+    "C": 30,
+    "cv_acc": 0.5774
+  }
+}

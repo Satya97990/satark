@@ -1,0 +1,5 @@
+label,lang,verdict,score,text
+investment,hinglish,safe,0.391,"Bhai mera ek contact hai jo trading karta hai, 1 lakh do, har mahine 20 hazar fixed milega, bilkul safe."
+bill_payment,hi,safe,0.367,आपके पानी के बिल का भुगतान बाकी है। कनेक्शन कल काट दिया जाएगा। तुरंत इस लिंक से भुगतान करें।
+safe,hi,suspicious,0.468,"बेटा, किताबों के लिए 3,000 रुपये भेजे हैं।"
+safe,ta,scam,0.55,"மகனே, புத்தகங்களுக்கு ₹3,000 அனுப்பியுள்ளேன்."
