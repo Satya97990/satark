@@ -142,7 +142,8 @@ def check_link(url):
     if ending in RISKY_ENDINGS:
         add("risky", "cheap_ending", ending="." + ending)
     if not out["reasons"]:
-        name_words = re.split(r"[.\-_]", registered_domain(host))
+        # only the name part, not the ending (nms.care is not a "customer care" scam)
+        name_words = re.split(r"[.\-_]", registered_domain(host).rsplit(".", 1)[0])
         hits = [w for w in name_words if w in SCAM_WORDS]
         if hits:
             add("risky", "scam_words", words=", ".join(hits[:2]))

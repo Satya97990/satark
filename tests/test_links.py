@@ -76,3 +76,12 @@ def test_rate_limit(monkeypatch):
     codes = [client.post("/api/check", json={"text": "hello, reached home safely"}).status_code for _ in range(3)]
     main.hits.clear()
     assert codes == [200, 200, 429]
+
+
+def test_real_company_sms_links():
+    # found with real SMS screenshots on 17 Dec (Blue Dart, CRED, Netmeds, Shadowfax, IndusInd)
+    for url in ["https://acl.cc/BLUDRT/abc", "https://link.cred.club/CREDIN/link/x", "https://nms.care/NTMED/x",
+                "https://sdfx.in/SFXEXP/track", "https://indusbk.in/INDUSB/x"]:
+        assert status(url) == "official", url
+    # the ending is not checked for scam words, the name still is
+    assert status("customer-care-help.in") == "risky"

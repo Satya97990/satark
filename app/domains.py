@@ -23,6 +23,7 @@ BRANDS = {
     "pnb": ("PNB", ["pnbindia.in", "pnb.bank.in", "pnbmetlife.com", "pnbhousing.com"]),
     "canara": ("Canara Bank", ["canarabank.com", "canarabank.bank.in"]),
     "bankofbaroda": ("Bank of Baroda", ["bankofbaroda.in", "bankofbaroda.bank.in"]),
+    "indusind": ("IndusInd Bank", ["indusind.com", "indusind.bank.in", "indusbk.in"]),
     "paytm": ("Paytm", ["paytm.com", "paytm.in"]),
     "phonepe": ("PhonePe", ["phonepe.com"]),
     "gpay": ("Google Pay", ["pay.google.com"]),
@@ -38,6 +39,9 @@ BRANDS = {
     "swiggy": ("Swiggy", ["swiggy.com", "swig.gy"]),
     "zomato": ("Zomato", ["zomato.com", "zoma.to"]),
     "irctc": ("IRCTC", ["irctc.co.in"]),
+    "tataneu": ("Tata Neu", ["tataneu.com", "tneu.in"]),
+    "netmeds": ("Netmeds", ["netmeds.com", "nms.care"]),
+    "shadowfax": ("Shadowfax", ["shadowfax.in", "sdfx.in"]),
     # couriers
     "indiapost": ("India Post", ["indiapost.gov.in"]),
     "bluedart": ("Blue Dart", ["bluedart.com"]),
@@ -66,7 +70,7 @@ BRANDS = {
     "google": ("Google", ["google.com", "google.co.in"]),
 }
 
-BANK_BRANDS = {"sbi", "yono", "hdfc", "icici", "axis", "kotak", "pnb", "canara", "bankofbaroda"}
+BANK_BRANDS = {"sbi", "yono", "hdfc", "icici", "axis", "kotak", "pnb", "canara", "bankofbaroda", "indusind"}
 
 # short brand names only count if a word in the domain starts with them
 # (so "lic" does not match "public", "dhl" does not match "adhlok")
@@ -79,12 +83,16 @@ KNOWN_SITES = [
     "whatsapp.com", "instagram.com", "facebook.com", "x.com", "twitter.com", "zoom.us",
     "makemytrip.com", "redbus.in", "uber.com", "olacabs.com", "bigbasket.com", "blinkit.com",
     "practo.com", "hotstar.com", "jiocinema.com", "netflix.com", "sonyliv.com", "licindia.in",
+    "cred.club", "nseindia.com", "bseindia.com",
+    # link services that registered companies use in their SMS (Blue Dart, banks ...)
+    "acl.cc", "klr.bz",
 ]
 
 # endings anyone can register for almost nothing, very common in scam SMS
 # (.xyz is left out on purpose, lots of normal projects use it)
-RISKY_ENDINGS = ("top", "live", "shop", "click", "online", "site", "icu", "vip", "buzz", "cc",
-                 "link", "club", "rest", "cfd", "sbs", "lol", "tk", "ml", "ga", "cf", "gq", "work")
+# (.cc and .club were taken out on 17 Dec: real SMS from Blue Dart use acl.cc and CRED uses cred.club)
+RISKY_ENDINGS = ("top", "live", "shop", "click", "online", "site", "icu", "vip", "buzz",
+                 "link", "rest", "cfd", "sbs", "lol", "tk", "ml", "ga", "cf", "gq", "work")
 
 SHORTENERS = ("bit.ly", "tinyurl.com", "cutt.ly", "is.gd", "rb.gy", "t.ly", "shorturl.at",
               "tiny.cc", "ow.ly", "rebrand.ly", "s.id")
