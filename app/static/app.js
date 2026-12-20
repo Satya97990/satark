@@ -644,14 +644,16 @@ function cleanOcrText(raw) {
 
 const JSQR_JS = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js";
 
-async function findQrCodes(image) {
+async function findQrCodes(bitmap) {
+  // returns [{ data, box }] with the box in the image's own pixels
   try {
-    const bitmap = await createImageBitmap(image);
     if ("BarcodeDetector" in window) {
       const formats = await BarcodeDetector.getSupportedFormats();
       if (formats.includes("qr_code")) {
         const found = await new BarcodeDetector({ formats: ["qr_code"] }).detect(bitmap);
-        return [...new Set(found.map((c) => c.rawValue).filter(Boolean))].slice(0, 5);
+        const seen = new Set();
+        return found.filter((c) => c.rawValue && !seen.has(c.rawValue) && seen.add(c.rawValue)).slice(0, 5)
+          .map((c) => ({ data: c.rawValue, box: c.boundingBox }));
       }
     }
     if (!window.jsQR) await loadScript(JSQR_JS);
@@ -664,11 +666,32 @@ async function findQrCodes(image) {
     ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const code = jsQR(pixels.data, pixels.width, pixels.height, { inversionAttempts: "attemptBoth" });
-    return code && code.data ? [code.data] : [];
+    if (!code || !code.data) return [];
+    const pts = ["topLeftCorner", "topRightCorner", "bottomLeftCorner", "bottomRightCorner"].map((k) => code.location[k]);
+    const xs = pts.map((pt) => pt.x / scale);
+    const ys = pts.map((pt) => pt.y / scale);
+    const x = Math.min(...xs);
+    const y = Math.min(...ys);
+    return [{ data: code.data, box: { x: x, y: y, width: Math.max(...xs) - x, height: Math.max(...ys) - y } }];
   } catch (err) {
     console.log("qr", err);
     return []; // no QR reader is fine, the text check still works
   }
+}
+
+function hideQrCodes(bitmap, found) {
+  // tesseract reads the QR pattern as junk letters ("[=] नगर My hu ps"), so paint it white first
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(bitmap, 0, 0);
+  ctx.fillStyle = "#fff";
+  found.forEach(({ box }) => {
+    const pad = box.width * 0.12 + 4;
+    ctx.fillRect(box.x - pad, box.y - pad, box.width + 2 * pad, box.height + 2 * pad);
+  });
+  return canvas;
 }
 
 async function readScreenshot(image) {
@@ -677,11 +700,19 @@ async function readScreenshot(image) {
   $("form-error").textContent = "";
   toolStatus("Reading the screenshot...");
   try {
-    const qrSearch = findQrCodes(image);
+    let found = [];
+    let ocrImage = image;
+    try {
+      const bitmap = await createImageBitmap(image);
+      found = await findQrCodes(bitmap);
+      if (found.length) ocrImage = hideQrCodes(bitmap, found);
+    } catch (err) {
+      console.log("qr", err); // an old browser without createImageBitmap, read the text only
+    }
+    const qr = found.map((f) => f.data);
     const worker = await getOcrWorker(OCR_LANGS[$("in-lang").value] || OCR_LANGS.en);
-    const { data } = await worker.recognize(image);
+    const { data } = await worker.recognize(ocrImage);
     const text = cleanOcrText(data.text || "");
-    const qr = await qrSearch;
     if (text.length < 10 && !qr.length) {
       toolStatus("Could not read any message in this image. Try a clearer screenshot, or pick the right language.", true);
       return;

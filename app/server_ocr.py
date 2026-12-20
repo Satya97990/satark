@@ -10,7 +10,7 @@ import logging
 import re
 import threading
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 log = logging.getLogger("satark.ocr")
 
@@ -87,13 +87,25 @@ def _langs_for(img):
     return "+".join(langs)
 
 
-def decode_qr(img):
+def find_qr(img):
+    """QR codes in the image -> [(text, (left, top, right, bottom))]"""
     try:
         import zxingcpp
-        return [r.text for r in zxingcpp.read_barcodes(img) if r.text][:5]
+        found = []
+        for r in zxingcpp.read_barcodes(img):
+            if not r.text:
+                continue
+            pts = [r.position.top_left, r.position.top_right, r.position.bottom_right, r.position.bottom_left]
+            xs, ys = [pt.x for pt in pts], [pt.y for pt in pts]
+            found.append((r.text, (min(xs), min(ys), max(xs), max(ys))))
+        return found[:5]
     except Exception as e:
         log.info("qr read failed: %s", e)
         return []
+
+
+def decode_qr(img):
+    return [text for text, _ in find_qr(img)]
 
 
 def read_image(data):
@@ -101,7 +113,14 @@ def read_image(data):
     import pytesseract
     img = Image.open(io.BytesIO(data))
     img = ImageOps.exif_transpose(img).convert("RGB")
-    qr = decode_qr(img)
+    found = find_qr(img)
+    # tesseract reads the QR pattern as junk letters, so paint it white first
+    if found:
+        img = img.copy()
+        draw = ImageDraw.Draw(img)
+        for _, (x0, y0, x1, y1) in found:
+            pad = int((x1 - x0) * 0.12) + 4
+            draw.rectangle([x0 - pad, y0 - pad, x1 + pad, y1 + pad], fill="white")
     # WhatsApp makes images small. Tesseract reads much better when letters are ~30 px tall
     if img.width < 1000:
         scale = 1000 / img.width
@@ -109,4 +128,4 @@ def read_image(data):
     with _one_at_a_time:
         langs = _langs_for(img)
         raw = pytesseract.image_to_string(img, lang=langs, timeout=60)
-    return {"text": clean_ocr_text(raw), "qr": qr, "langs": langs}
+    return {"text": clean_ocr_text(raw), "qr": [text for text, _ in found], "langs": langs}
