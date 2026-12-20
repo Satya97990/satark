@@ -49,7 +49,8 @@ def clean_ocr_text(raw):
         line = re.sub(r"\s+\d{1,2}[:.]\d{2}\s*(am|pm)?\s*[✓✔vV/]*\s*$", "", line, flags=re.I)
         line = re.sub(r"[|©®]", " ", line)
         line = re.sub(r"\s+", " ", line).strip()
-        if not line or JUNK.search(line) or re.fullmatch(r"[\d\s:.%]+(am|pm)?", line, re.I):
+        if not line or JUNK.search(line) or re.fullmatch(r"[\d\s:.%]+(am|pm)?", line, re.I) \
+                or re.fullmatch(r"(?=\S*\d)[\w'’:.]{3,7}\s?(am|pm)", line, re.I):  # a bubble time read wrong
             continue
         if re.search(r"contact info|last seen", line, re.I) or re.fullmatch(r"\+?[\dxX\s-]{8,}", line):
             continue
