@@ -13,6 +13,23 @@ Built for **Rack It Up 2026** (theme: AI for Everyday India).
 
 **Demo video (3 min, hackathon round):** https://www.loom.com/share/44cb2fe691d145e18d2ed5cdf8b4c255
 
+## New in version 1.3 (20 Dec)
+
+| | What | How |
+|---|---|---|
+| New | **WhatsApp bot.** Forward a message, a screenshot or a voice note to Satark on WhatsApp and get the answer there. Send "trends" to see which scams are rising. | WhatsApp Cloud API (Meta). Screenshots sent to the bot are read on our server with Tesseract and then thrown away. Needs a Meta app, see [setup](docs/setup-new-features.md). |
+| New | **Voice notes and call recordings.** Upload a WhatsApp voice note or a saved call recording. Satark writes down what was said and checks it. | Whisper large v3 on Groq (free key). The phone first makes long or odd files small (16 kHz mono, first 5 minutes). The audio is not kept. |
+| New | **QR code check.** If a screenshot has a QR code, Satark reads it. A UPI QR is said in plain words: "this QR is for PAYING Rs 12,500 to ...". If the message says scan to *receive* money, that is a warning sign. A QR with a link goes through the link check. | BarcodeDetector (Chrome on Android) or jsQR in the browser, zxing-cpp on the server for WhatsApp. Try the "QR refund trick" sample. |
+| New | **Link reputation.** Every link is also looked up in two public phishing lists (OpenPhish community feed, phishunt.io) and we check how old the website is. A website made 5 days ago gets "risky". Google Safe Browsing too, if a key is set. | Lists are downloaded again every 6 hours. Website age comes from RDAP. The link itself is never opened. |
+| New | **Complaint helper.** For people who already lost money: call 1930, block the bank account, complain on cybercrime.gov.in, keep proof. A short form then makes the complaint text (date, amount, UTR, where the money went, the message) to copy into cybercrime.gov.in. | In all 6 languages. It stays on the phone, nothing is sent to us. |
+| New | **"Was this right?"** Yes / No under every result. On No, people can share the message, only if they tick the box. | `pipeline/retrain_from_feedback.py` pulls these into a review file. I check every row by hand, then it trains a new model and keeps it only if it is not worse on our test sets. |
+| New | **Scam trends page** ([/trends](https://satark-c3vi.onrender.com/trends)). Which scam types were checked more this week than last week, per day, by language, website vs WhatsApp. | Only counts are stored (answer, type, language), never the message. |
+| Fix | Reports, feedback and the counter now go to a database (free Neon Postgres), so they survive restarts on Render. Without a database the app uses a local SQLite file. | `DATABASE_URL` |
+
+Each new part switches on with its own key and the app works without it. 48 tests (`pytest -q`), 28 of them new.
+The WhatsApp and Groq parts are tested with recorded API answers, so they need your own keys to run live.
+Steps: [docs/setup-new-features.md](docs/setup-new-features.md).
+
 ## What's new in the semi-final version (17 Dec)
 
 | | What changed | Why |
@@ -293,6 +310,7 @@ What we learned:
 4. **Keeping up with new scams:** users can report a new scam in the app (only with consent).
    `pipeline/adapt_reports.py` translates each report into 6 languages and invents variants of it
    with Adaption, then we retrain (`train.py --version v6` ...) and the app picks up the newest model.
+   Since 1.3 the "Was this right?" answers feed the same loop (`pipeline/retrain_from_feedback.py`).
 
 Scams change every month, so the model has to keep changing too. That is the whole idea behind this loop.
 
@@ -300,7 +318,7 @@ Scams change every month, so the model has to keep changing too. That is the who
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env              # add your ADAPTION_API_KEY (optional)
+cp .env.example .env              # every key is optional, see the comments in the file
 python train.py --extra data/link_train.csv data/promo_train.csv data/normal_train_extra.csv --version v5   # the live model (~10 s)
 python evaluate.py                # results on the test set -> results/
 uvicorn app.main:app --reload     # open http://localhost:8000
@@ -312,6 +330,8 @@ pytest -q                         # basic tests
 Any host that runs Docker works.
 
 - **Render:** New → Blueprint → pick this repo (`render.yaml`). Add `ADAPTION_API_KEY` in the dashboard.
+  For the database, voice notes and the WhatsApp bot add `DATABASE_URL`, `GROQ_API_KEY` and the
+  `WHATSAPP_*` values, see [docs/setup-new-features.md](docs/setup-new-features.md).
 - **Docker:** `docker build -t satark . && docker run -p 8000:8000 -e ADAPTION_API_KEY=... satark`
 
 Note: free hosts sleep when idle, so open the link once before a demo.
@@ -331,13 +351,23 @@ python evaluate.py --test data/dev_messages.csv   # compare with v1 on dev first
 python evaluate.py
 ```
 
+## Retrain from "Was this right?"
+
+```bash
+python pipeline/retrain_from_feedback.py pull --url https://<your-app> --token <ADMIN_TOKEN>
+# open data/feedback/review_<date>.csv, put 1 in "keep" for good rows, fix labels, remove names and numbers
+python pipeline/retrain_from_feedback.py apply data/feedback/review_<date>.csv --url https://<your-app> --token <ADMIN_TOKEN>
+```
+
+The review files are not pushed to GitHub. People agreed to let Satark learn from their message, not to publish it.
+
 ## Project layout
 
 ```
 app/          FastAPI server, model wrapper, rules, link check, advice text, Adaption explainer, frontend
 data/         seed (train), dev and test messages, link test set and link training messages
 model/        trained models (joblib) + info json
-pipeline/     Adaption data scripts (translate, invent, adapt from reports)
+pipeline/     Adaption data scripts (translate, invent, adapt from reports), retrain from feedback
 experiments/  how the 0.6 / 0.4 mix and thresholds were picked (cross validation), OCR test
 results/      evaluation json + charts
 tests/        pytest
@@ -346,10 +376,14 @@ docs/         screenshots and sample chat screenshots to try
 
 ## Privacy
 
-- Messages are not stored when you check them. Only a counter goes up.
+- Messages are not stored when you check them. Only a count goes in the database (answer, scam type, language, website or WhatsApp) for the trends page.
 - Screenshots are read inside the browser. Only the text is sent to the server, same as pasting.
+  Screenshots sent to the WhatsApp bot are read on the server and thrown away.
 - Voice typing uses the browser's own speech service (Google in Chrome). Satark only gets the text.
-- A message is saved only if you press "Report" and tick the consent box.
+- Voice notes go to Groq to get the words. The audio is not kept.
+- A message is saved only if you press "Report" or "Was this right? No" and tick the consent box.
+- The WhatsApp bot does not save phone numbers. The complaint helper stays on the phone.
+- Full page: [/privacy](https://satark-c3vi.onrender.com/privacy) (also the privacy policy URL for the Meta app).
 
 ## Limits
 
@@ -363,7 +397,11 @@ docs/         screenshots and sample chat screenshots to try
   wallet SMS and some cashback ads.
 - v5 misses a few more short written scams than v4 (95% vs 97% on the test set), because some scams
   use the same words as ads. Next step is more real scams for training, not more written ones.
-- On the free Render plan the report file and the counter reset when the app is redeployed.
-- Next: a WhatsApp bot, reading voice notes, and more real messages for testing.
+- Without `DATABASE_URL`, reports, feedback and trends are in a local file that resets when Render restarts.
+- The WhatsApp bot uses Meta's test number until a real number is added. The test number only answers
+  up to 5 phone numbers that are added in the Meta dashboard.
+- The trends page shows what people checked on Satark, not all scams in India. With few users it says little.
+- A QR code is read only when the screenshot is clear and the QR is not cut off.
+- Next: a real number for the WhatsApp bot, and more real messages for testing.
 
 Made by Satyajeet Kumar, IISc Bengaluru.
