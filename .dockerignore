@@ -5,3 +5,6 @@ __pycache__
 pipeline/downloads
 data/reports.jsonl
 data/stats.json
+data/satark.db
+data/feedback
+data/feedback_train.csv

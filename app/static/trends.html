@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scams this week - Satark</title>
+  <meta name="description" content="Which scams people are checking on Satark this week, compared with the week before.">
+  <meta name="theme-color" content="#1B2A4A">
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=1.3">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">स</span>
+        <span>Satark <span class="brand-hi">सतर्क</span></span>
+      </a>
+      <a class="back" href="/">Check a message</a>
+    </header>
+
+    <section class="ask">
+      <h1 id="title">Scams this week</h1>
+      <p class="lead">Which scams people checked on Satark (website and WhatsApp) and reported to us, compared with the week before.
+        Only counts are kept for this page, never the messages.</p>
+      <label class="lang-pick period">
+        <span>Show</span>
+        <select id="days">
+          <option value="7">Last 7 days vs the 7 days before</option>
+          <option value="30">Last 30 days vs the 30 days before</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="body" class="explain" aria-live="polite">
+      <div class="tiles">
+        <div class="tile">
+          <div class="label">Messages checked</div>
+          <div class="value" id="t-checked">-</div>
+          <div class="delta" id="t-checked-d"></div>
+        </div>
+        <div class="tile">
+          <div class="label">Scam or suspicious</div>
+          <div class="value" id="t-flagged">-</div>
+          <div class="delta" id="t-flagged-d"></div>
+        </div>
+      </div>
+
+      <h2>Rising now</h2>
+      <ol id="rising" class="rising"></ol>
+      <p id="rising-empty" class="empty" hidden></p>
+
+      <h2>Scam or suspicious messages per day</h2>
+      <div class="chart" id="chart">
+        <div class="bars" id="bars"></div>
+        <div class="axis" id="axis" aria-hidden="true"></div>
+        <div class="tooltip" id="tooltip" hidden></div>
+      </div>
+      <p class="key"><i></i>last <span class="k-days">7</span> days <i class="old"></i>the <span class="k-days">7</span> days before</p>
+      <details class="table-view">
+        <summary>Show as a table</summary>
+        <table class="types" id="day-table"></table>
+      </details>
+
+      <h2>All scam types</h2>
+      <table class="types" id="types"></table>
+      <p id="types-empty" class="empty" hidden>No scam or suspicious messages in this period yet.</p>
+
+      <h2>How people checked</h2>
+      <div class="mix" id="mix"></div>
+
+      <p class="muted" id="note"></p>
+    </section>
+
+    <footer class="foot">
+      <p>"Rising" means a scam type was seen at least twice in this period and more often than in the period before.
+        A message counts once for each time it was checked.</p>
+      <p><a href="/">Check a message on Satark</a></p>
+    </footer>
+  </main>
+
+  <script src="/static/trends.js?v=1.3"></script>
+</body>
+</html>

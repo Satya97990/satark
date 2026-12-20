@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=1.2">
+  <link rel="stylesheet" href="/static/style.css?v=1.3">
 </head>
 <body>
   <main class="page">
@@ -36,7 +36,8 @@
 
     <section class="ask">
       <h1>Sach ya scam?</h1>
-      <p class="lead">Paste a message you are not sure about, upload a screenshot, or say what the caller said. Satark checks it in about a second.</p>
+      <p class="lead">Paste a message you are not sure about, upload a screenshot or a voice note, or say what the caller said. Satark checks it in about a second.</p>
+      <p id="wa-line" class="wa-line" hidden>Also on WhatsApp: forward the message, screenshot or voice note to <a id="wa-link" href="#" target="_blank" rel="noopener"></a></p>
 
       <form id="check-form">
         <label for="msg" class="visually-hidden">Message to check</label>
@@ -48,6 +49,11 @@
             Check a screenshot
           </label>
           <input id="shot-input" type="file" accept="image/*" hidden>
+          <label class="tool" for="voice-input" id="voice-tool" hidden>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>
+            Voice note or call recording
+          </label>
+          <input id="voice-input" type="file" accept="audio/*,.opus,.ogg,.oga,.m4a,.mp3,.wav,.aac,.amr,.3gp,.webm" hidden>
           <button id="mic-btn" class="tool" type="button" hidden>
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
             <span id="mic-label">Speak</span>
@@ -72,6 +78,7 @@
           <button type="button" class="chip" data-example="job">Part-time job</button>
           <button type="button" class="chip" data-example="upi">UPI refund (Hinglish)</button>
           <button type="button" class="chip" id="sample-shot">Sample screenshot</button>
+          <button type="button" class="chip" id="sample-qr">QR refund trick</button>
         </div>
         <button id="check-btn" class="btn-main" type="submit">Check this message</button>
         <p id="form-error" class="form-error" role="alert"></p>
@@ -98,6 +105,11 @@
           <ul id="links" class="links"></ul>
         </div>
 
+        <div id="qr-box" hidden>
+          <h2 id="qr-title">QR code in the screenshot</h2>
+          <ul id="qr-list" class="links"></ul>
+        </div>
+
         <p id="tip" class="tip"></p>
 
         <div id="steps-box">
@@ -109,6 +121,7 @@
           <button id="listen-btn" class="btn-quiet" type="button" hidden>Listen</button>
           <button id="share-btn" class="btn-quiet" type="button">Share this result</button>
           <button id="report-open" class="btn-quiet" type="button">Report this message</button>
+          <button id="complaint-open" class="btn-quiet" type="button">Lost money? Make a complaint</button>
         </div>
 
         <form id="report-form" class="report" hidden>
@@ -136,17 +149,81 @@
           <button class="btn-main small" type="submit">Send report</button>
           <p id="report-status" class="report-status" role="status"></p>
         </form>
+
+        <div id="fb" class="fb">
+          <span id="fb-q">Was this right?</span>
+          <button id="fb-yes" class="btn-quiet" type="button">Yes</button>
+          <button id="fb-no" class="btn-quiet" type="button">No</button>
+        </div>
+        <form id="fb-form" class="report" hidden>
+          <p id="fb-really" class="fb-really">What is it really?</p>
+          <label class="choice"><input type="radio" name="fb-label" value="scam"> <span id="fb-l-scam">It is a scam</span></label>
+          <label class="choice"><input type="radio" name="fb-label" value="safe"> <span id="fb-l-safe">Not a scam</span></label>
+          <label class="consent">
+            <input type="checkbox" id="fb-consent">
+            <span id="fb-consent-text">Can Satark save this message to learn from it? Only the message is saved. Remove names or account numbers first.</span>
+          </label>
+          <button id="fb-send" class="btn-main small" type="submit">Send</button>
+        </form>
+        <p id="fb-status" class="report-status" role="status"></p>
       </div>
+    </section>
+
+    <section id="help" class="help" hidden>
+      <h2 id="help-title">Lost money or shared your details?</h2>
+      <ol class="steps">
+        <li><span id="help-s1">Call 1930 now. It works day and night. The sooner you call, the better the chance to stop the money.</span>
+          <div class="step-links"><a class="call" href="tel:1930">Call 1930</a></div></li>
+        <li><span id="help-s2">Call your bank (the number on your card or passbook). Block your card, UPI and net banking.</span></li>
+        <li><span id="help-s3">File a complaint on cybercrime.gov.in, or at your nearest police station. Write down the complaint number you get.</span>
+          <div class="step-links"><a href="https://cybercrime.gov.in" target="_blank" rel="noopener">cybercrime.gov.in</a></div></li>
+        <li><span id="help-s4">Keep proof: screenshots of the chat, the caller's number, and the transaction ID (UTR) from your bank SMS or UPI app. Don't delete anything.</span></li>
+      </ol>
+
+      <form id="help-form" class="report">
+        <h3 id="help-write">Write your complaint</h3>
+        <p id="help-note">Fill what you know. Satark makes the complaint text for you to copy into cybercrime.gov.in or take to the police. Nothing here is sent to us.</p>
+        <div class="grid">
+          <label><span data-h="name">Your name</span><input id="h-name" autocomplete="name"></label>
+          <label><span data-h="mobile">Your mobile number</span><input id="h-mobile" type="tel" inputmode="tel" autocomplete="tel"></label>
+          <label><span data-h="when">When did it happen?</span><input id="h-when" type="datetime-local"></label>
+          <label><span data-h="amount">Money lost (₹)</span><input id="h-amount" type="number" min="0" inputmode="numeric"></label>
+          <label><span data-h="mode">How was the money sent?</span>
+            <select id="h-mode">
+              <option value=""></option>
+              <option value="upi">UPI</option>
+              <option value="bank">Net banking / IMPS / NEFT</option>
+              <option value="card">Debit or credit card</option>
+              <option value="wallet">Wallet</option>
+              <option value="none">No money was sent</option>
+            </select></label>
+          <label><span data-h="bank">Your bank or UPI app</span><input id="h-bank"></label>
+          <label><span data-h="utr">Transaction ID / UTR</span><input id="h-utr" autocomplete="off"></label>
+          <label><span data-h="to">Money went to (UPI ID or account)</span><input id="h-to" autocomplete="off"></label>
+          <label class="wide"><span data-h="scammer">Scammer's phone number, website or ID</span><input id="h-scammer" autocomplete="off"></label>
+          <label class="wide"><span data-h="story">What happened? In your own words</span><textarea id="h-story" rows="4"></textarea></label>
+        </div>
+        <button id="help-make" class="btn-main small" type="submit">Make complaint text</button>
+        <div id="help-out" hidden>
+          <textarea id="help-text" rows="14" readonly></textarea>
+          <div class="after">
+            <button id="help-copy" class="btn-quiet" type="button">Copy</button>
+            <button id="help-share" class="btn-quiet" type="button">Share</button>
+          </div>
+        </div>
+      </form>
     </section>
 
     <footer class="foot">
       <p id="counter"></p>
       <p>Satark is a student project and can be wrong. When in doubt, don't pay, and call 1930.</p>
-      <p class="muted">Screenshots are read on your phone, the image is never uploaded. Voice typing uses your browser's speech service.</p>
+      <p><a href="/trends">Which scams are rising this week</a> · <a href="#help" id="help-link">Lost money? Make a complaint</a> · <a href="/privacy">Privacy</a></p>
+      <p class="muted">Screenshots are read on your phone, the image is never uploaded. Voice notes are turned into text by Groq (a speech-to-text service) and are not kept. Voice typing uses your browser's speech service.
+        We keep only counts (scam or not, type, language) for the trends page, not your message, unless you choose to send it.</p>
       <p id="model-line" class="muted"></p>
     </footer>
   </main>
 
-  <script src="/static/app.js?v=1.2"></script>
+  <script src="/static/app.js?v=1.3"></script>
 </body>
 </html>

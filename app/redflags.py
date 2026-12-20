@@ -126,6 +126,14 @@ RULES = [
 ]
 
 TITLES = {
+    "qr_receive": {
+        "en": "Asks you to scan a QR code to get money. A QR code only sends money from you.",
+        "hinglish": "Paise paane ke liye QR scan karne ko keh raha hai. QR se sirf aapke paise jaate hain.",
+        "hi": "पैसे पाने के लिए QR स्कैन करने को कह रहा है। QR से सिर्फ आपके पैसे जाते हैं।",
+        "kn": "ಹಣ ಪಡೆಯಲು QR ಸ್ಕ್ಯಾನ್ ಮಾಡಲು ಹೇಳುತ್ತಿದೆ. QR ನಿಂದ ನಿಮ್ಮ ಹಣ ಮಾತ್ರ ಹೋಗುತ್ತದೆ.",
+        "ta": "பணம் பெற QR ஸ்கேன் செய்யச் சொல்கிறது. QR மூலம் உங்கள் பணம் மட்டுமே போகும்.",
+        "te": "డబ్బు పొందడానికి QR స్కాన్ చేయమంటోంది. QR తో మీ డబ్బే పోతుంది.",
+    },
     "asks_secret": {
         "en": "Asks for your OTP, PIN or card details",
         "hinglish": "OTP, PIN ya card details maang raha hai",

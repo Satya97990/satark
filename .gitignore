@@ -8,6 +8,13 @@ venv/
 # runtime files (reports + counter are created by the server)
 data/reports.jsonl
 data/stats.json
+# local database when DATABASE_URL is not set
+data/satark.db
+
+# messages people shared through "Was this right?" and reports. They agreed to let Satark
+# learn from them, not to publish them, so they never go to GitHub (see pipeline/retrain_from_feedback.py)
+data/feedback/
+data/feedback_train.csv
 
 # raw downloads from adaption, we only keep the cleaned csv
 pipeline/downloads/

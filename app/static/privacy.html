@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy - Satark</title>
+  <meta name="theme-color" content="#1B2A4A">
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=1.3">
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">स</span>
+        <span>Satark <span class="brand-hi">सतर्क</span></span>
+      </a>
+      <a class="back" href="/">Check a message</a>
+    </header>
+
+    <section class="ask explain">
+      <h1>Privacy</h1>
+      <p class="lead">Satark is a student project that checks if a message is a scam. This page says what happens to what you send. Last updated 20 December 2026.</p>
+
+      <h2>What we keep</h2>
+      <ul class="steps">
+        <li>For every check we keep a count: the date, the answer (scam, suspicious or safe), the scam type, the language, and where it came from (website or WhatsApp, typed, screenshot or voice). This is for the <a href="/trends">trends page</a>. We do not keep the message.</li>
+        <li>We keep a message only when you choose to: "Report this message" with the box ticked, or "Was this right? No" with the box ticked (on WhatsApp: "Yes, save it"). These messages are used only to make Satark better at finding scams. A person reads them before they are used for training. They are not published.</li>
+      </ul>
+
+      <h2>Where your message goes</h2>
+      <ul class="steps">
+        <li>Screenshots on the website are read on your own phone. The image is not uploaded, only the text.</li>
+        <li>Screenshots sent to the WhatsApp bot are read on our server and then thrown away.</li>
+        <li>Voice notes and call recordings are sent to Groq, a speech-to-text service, to get the words. Satark does not keep the audio.</li>
+        <li>For scam or suspicious messages, the text is sent to Adaption's AI to write the explanation in your language.</li>
+        <li>Links are never opened. We only look up the website name in public phishing lists and check how old the website is.</li>
+        <li>The WhatsApp bot works through WhatsApp (Meta). Satark does not save your phone number. It is kept in memory for up to a day so the Yes / No buttons work.</li>
+        <li>The complaint helper stays on your phone. Nothing you type there is sent to us.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <p>Open an issue at <a href="https://github.com/Satya97990/satark">github.com/Satya97990/satark</a>. To remove a message you shared, give the date and time you sent it (don't paste the message there).</p>
+    </section>
+  </main>
+</body>
+</html>

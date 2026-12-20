@@ -5,8 +5,9 @@ from pathlib import Path
 
 import joblib
 
+from app import reputation
 from app.linkcheck import check_links
-from app.redflags import find_flags, rule_score
+from app.redflags import TITLES, find_flags, rule_score
 from app.textutils import detect_lang
 
 # final score = 0.6 * model + 0.4 * rules
@@ -35,7 +36,10 @@ def latest_model_path(folder=MODEL_DIR):
 
 
 class Satark:
-    def __init__(self, path=None):
+    def __init__(self, path=None, online=False):
+        # online=True: also ask the internet about links (phishing lists, website age).
+        # The server uses it; train.py, evaluate.py and the tests stay offline.
+        self.online = online
         self.path = path or latest_model_path()
         bundle = joblib.load(self.path)
         self.scam_model = bundle["scam"]
@@ -43,12 +47,18 @@ class Satark:
         self.version = bundle["version"]
         self.suspicious_at = bundle.get("suspicious_at", SUSPICIOUS_AT)
 
-    def predict(self, text, lang=None):
+    def predict(self, text, lang=None, extra_flags=None):
         lang = lang or detect_lang(text)
 
         p_model = float(self.scam_model.predict_proba([text])[0][1])
         links = check_links(text)
+        if self.online:
+            reputation.enrich(links)
         flags = find_flags(text, lang, links)
+        for f in extra_flags or []:  # e.g. a QR code that "gives" money
+            f["title"] = TITLES[f["id"]].get(lang, TITLES[f["id"]]["en"])
+            flags.append(f)
+        flags.sort(key=lambda f: -f["weight"])
         p_rules = rule_score(flags)
         score = MODEL_WEIGHT * p_model + (1 - MODEL_WEIGHT) * p_rules
 

@@ -11,4 +11,21 @@ services:
       - key: ADAPTION_MODEL
         value: gemma-4-26b-a4b-it
       - key: ADMIN_TOKEN
-        generateValue: true  # used to download user reports for retraining
+        generateValue: true  # used to download user reports and feedback for retraining
+      # optional, each one switches on a feature (see docs/setup-new-features.md)
+      - key: DATABASE_URL
+        sync: false          # Neon Postgres connection string
+      - key: GROQ_API_KEY
+        sync: false          # voice notes
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        sync: false
+      - key: WHATSAPP_VERIFY_TOKEN
+        generateValue: true  # copy it into the webhook settings on Meta
+      - key: WHATSAPP_APP_SECRET
+        sync: false
+      - key: WHATSAPP_DISPLAY_NUMBER
+        sync: false
+      - key: GSB_API_KEY
+        sync: false

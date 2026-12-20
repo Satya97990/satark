@@ -308,6 +308,31 @@ REASONS = {
         "ta": "மோசடி இணைப்புகளில் வரும் '{words}' போன்ற சொற்கள் உள்ள தெரியாத இணையதளம்.",
         "te": "మోసం లింక్‌లలో ఉండే '{words}' లాంటి పదాలు ఉన్న తెలియని వెబ్‌సైట్.",
     },
+    # from app/reputation.py (asks the internet, only on the live server)
+    "phish_list": {
+        "en": "This link is on a public list of phishing websites ({source}).",
+        "hinglish": "Ye link phishing websites ki public list mein hai ({source}).",
+        "hi": "यह लिंक फ़िशिंग (धोखे वाली) वेबसाइटों की सार्वजनिक सूची में है ({source})।",
+        "kn": "ಈ ಲಿಂಕ್ ಫಿಶಿಂಗ್ (ವಂಚನೆ) ವೆಬ್‌ಸೈಟ್‌ಗಳ ಸಾರ್ವಜನಿಕ ಪಟ್ಟಿಯಲ್ಲಿದೆ ({source}).",
+        "ta": "இந்த இணைப்பு ஃபிஷிங் (மோசடி) இணையதளங்களின் பொதுப் பட்டியலில் உள்ளது ({source}).",
+        "te": "ఈ లింక్ ఫిషింగ్ (మోసం) వెబ్‌సైట్ల పబ్లిక్ జాబితాలో ఉంది ({source}).",
+    },
+    "new_site": {
+        "en": "This website is only {days} day(s) old. Scam websites are often new.",
+        "hinglish": "Ye website sirf {days} din purani hai. Scam websites aksar nayi hoti hain.",
+        "hi": "यह वेबसाइट सिर्फ {days} दिन पुरानी है। धोखे वाली वेबसाइटें अक्सर नई होती हैं।",
+        "kn": "ಈ ವೆಬ್‌ಸೈಟ್ ಕೇವಲ {days} ದಿನ ಹಳೆಯದು. ವಂಚನೆ ವೆಬ್‌ಸೈಟ್‌ಗಳು ಹೆಚ್ಚಾಗಿ ಹೊಸದಾಗಿರುತ್ತವೆ.",
+        "ta": "இந்த இணையதளம் {days} நாட்கள் மட்டுமே பழையது. மோசடி இணையதளங்கள் பெரும்பாலும் புதியவை.",
+        "te": "ఈ వెబ్‌సైట్ కేవలం {days} రోజుల పాతది. మోసం వెబ్‌సైట్లు తరచుగా కొత్తవి.",
+    },
+    "safe_browsing": {
+        "en": "Google Safe Browsing lists this link as dangerous.",
+        "hinglish": "Google Safe Browsing ke hisaab se ye link khatarnak hai.",
+        "hi": "Google Safe Browsing के अनुसार यह लिंक खतरनाक है।",
+        "kn": "Google Safe Browsing ಪ್ರಕಾರ ಈ ಲಿಂಕ್ ಅಪಾಯಕಾರಿ.",
+        "ta": "Google Safe Browsing இந்த இணைப்பை ஆபத்தானது என்று குறிக்கிறது.",
+        "te": "Google Safe Browsing ప్రకారం ఈ లింక్ ప్రమాదకరం.",
+    },
     "unknown": {
         "en": "We don't know this website. Open it only if you trust the sender.",
         "hinglish": "Ye website hum nahi jaante. Bhejne wale par bharosa ho tabhi kholo.",

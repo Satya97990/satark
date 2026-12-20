@@ -18,6 +18,9 @@
 
 * { box-sizing: border-box; }
 
+/* .tool sets display, so the hidden attribute needs help (the mic button showed in Firefox) */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -169,6 +172,9 @@ textarea:focus { border-color: var(--ink); outline: none; }
 
 .tool-status { min-height: 1.2em; margin: 6px 0 0; font-size: 0.92rem; color: var(--ink-2); }
 .tool-status.error { color: var(--scam); }
+
+.wa-line { margin: -12px 0 20px; font-size: 0.95rem; color: var(--ink-2); }
+.wa-line a { font-weight: 600; white-space: nowrap; }
 
 .examples {
   display: flex;
@@ -437,3 +443,191 @@ textarea:focus { border-color: var(--ink); outline: none; }
   .page { padding-top: 32px; }
   .ask h1 { margin-top: 48px; }
 }
+
+/* QR codes found in a screenshot */
+.link.qr-upi { border-left-color: var(--warn); }
+.link.qr-url, .link.qr-text { border-left-color: var(--line); }
+.link.qr-upi .badge { color: var(--warn); background: var(--warn-wash); }
+.link.qr-url .badge, .link.qr-text .badge { color: var(--ink-2); background: var(--paper); }
+
+/* was this right? */
+.fb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--ink-2);
+}
+
+.fb .btn-quiet { padding: 6px 16px; }
+.fb-really { font-weight: 500; color: var(--ink) !important; }
+
+.choice {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+  font-weight: 400 !important;
+}
+
+.choice input { width: 20px; height: 20px; margin: 0; }
+
+/* complaint helper */
+.help {
+  margin-top: 34px;
+  padding-top: 8px;
+  border-top: 1.5px solid var(--line);
+}
+
+.help h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  margin: 18px 0 10px;
+}
+
+.help h3 { font-family: var(--display); font-size: 1.15rem; margin: 0 0 6px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+
+.grid label { display: flex; flex-direction: column; gap: 3px; margin: 0; font-size: 0.92rem; }
+
+.grid input, .grid select, .grid textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--slip);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 10px;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.grid input:focus, .grid select:focus, .grid textarea:focus { border-color: var(--ink); outline: none; }
+
+#help-out { margin-top: 16px; }
+#help-text { min-height: 0; font-size: 0.95rem; border-radius: 8px; background: var(--paper); }
+#help-out .after { margin-top: 10px; }
+
+@media (min-width: 620px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .grid .wide { grid-column: 1 / -1; }
+}
+
+/* trends page */
+.period { margin: 0 0 18px; }
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0 6px;
+}
+
+.tile {
+  background: var(--slip);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.tile .label { font-size: 0.9rem; color: var(--ink-2); }
+.tile .value { font-weight: 600; font-size: 2rem; line-height: 1.2; }
+.tile .delta { font-size: 0.85rem; color: var(--ink-2); }
+
+.rising { list-style: none; padding: 0; margin: 0; }
+
+.rising li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: var(--slip);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+}
+
+.rising .name { font-weight: 600; }
+.rising .more { font-weight: 600; white-space: nowrap; color: var(--scam); }
+.rising .sub { display: block; font-size: 0.88rem; color: var(--ink-2); font-weight: 400; }
+
+/* bars: one column per day */
+.chart { position: relative; margin-top: 6px; }
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 150px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar-slot {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: default;
+}
+
+.bar-slot .cap { font-size: 0.75rem; font-weight: 600; line-height: 1.4; font-variant-numeric: tabular-nums; }
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  background: var(--ink);
+  border-radius: 4px 4px 0 0;
+  min-height: 0;
+}
+
+.bar-slot.old .bar { background: var(--ink-2); opacity: 0.45; }
+.bar-slot:hover .bar, .bar-slot:focus .bar { opacity: 0.75; }
+.bar-slot:focus { outline: none; }
+.bar-slot:focus-visible .bar { outline: 2px solid #3d6fd8; outline-offset: 2px; }
+
+.axis { display: flex; gap: 2px; font-size: 0.75rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.axis span { flex: 1; text-align: center; white-space: nowrap; overflow: visible; }
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.85rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+}
+
+.tooltip strong { font-size: 1rem; }
+
+.key { font-size: 0.85rem; color: var(--ink-2); margin: 8px 0 0; }
+.key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 4px 0 10px; background: var(--ink); }
+.key i.old { background: var(--ink-2); opacity: 0.45; }
+.key i:first-child { margin-left: 0; }
+
+table.types { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: var(--slip); }
+.types th, .types td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.types th { font-weight: 600; color: var(--ink-2); font-size: 0.85rem; }
+.types td.n, .types th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.types .up { color: var(--scam); font-weight: 600; }
+
+details.table-view { margin-top: 10px; font-size: 0.92rem; }
+details.table-view summary { cursor: pointer; color: var(--ink-2); }
+
+.mix p { margin: 0 0 6px; }
+.empty { padding: 12px 14px; background: var(--slip); border: 1.5px dashed var(--line); border-radius: 8px; color: var(--ink-2); }
+.loading { opacity: 0.55; transition: opacity 0.2s; }
+.back { font-size: 0.95rem; font-weight: 500; }
